@@ -194,7 +194,7 @@ body[data-flow="4"] .viewport .glass {
 .face-screen .label { padding: 10px 12px 0; color: color-mix(in srgb, var(--tint) 75%, var(--muted)); display: flex; justify-content: space-between; gap: 8px; font-size: 10px; }
 .face-screen canvas { width: 100%; height: 100%; display: block; min-height: 110px; }
 .log-screen { display: grid; grid-template-rows: auto auto; align-content: start; gap: 6px; padding: 12px 18px 12px; min-height: min-content; overflow: visible; }
-.crt-text { font-family: var(--f-crt); font-size: clamp(22px, 2.1vw, 30px); line-height: 1.08; color: var(--tint); text-shadow: 0 0 8px color-mix(in srgb, var(--tint) 65%, transparent); min-height: 2.3em; }
+.crt-text { font-family: var(--f-crt); font-size: clamp(22px, 2.1vw, 30px); line-height: 1.08; color: var(--tint); text-shadow: 0 0 8px color-mix(in srgb, var(--tint) 65%, transparent); min-height: 2.3em; text-wrap: pretty; }
 .crt-text .who { opacity: .55; margin-right: .4em; }
 .crt-text .caret, .cine-title .caret { animation: blink 1s steps(1) infinite; }
 .ghost { visibility: hidden; }
@@ -347,8 +347,9 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--seam); border-bottom-w
 .cinema #cineStars { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .cine-inner { position: relative; min-height: 100%; margin: 0 auto; padding: 64px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); display: grid; align-content: center; justify-items: center; gap: 18px; max-width: 900px; text-align: center; }
 .cine-title { font-family: var(--f-display); font-weight: 500; text-transform: uppercase; letter-spacing: .2em; font-size: clamp(19px, 2.6vw, 32px); line-height: 1.45;
-  color: #e3ecf2; width: min(86vw, 920px); min-height: 2.2em; text-align: center; transition: opacity .5s ease; }
+  color: #e3ecf2; width: min(86vw, 920px); min-height: 2.2em; text-align: center; text-wrap: balance; white-space: pre-line; transition: opacity .5s ease; }
 .cine-title.fading { opacity: 0; }
+.cine-title .wd { display: inline-block; white-space: nowrap; }
 .cinema:not(.ora):not(.hub):not(.setup) .cine-inner { padding-top: 90px; }
 .cine-title .ch { opacity: 0; text-shadow: 0 0 22px rgba(200,230,255,.95); transition: opacity .5s ease, text-shadow 1.2s ease; }
 .cine-title .ch.on { opacity: 1; text-shadow: 0 0 8px rgba(200,230,255,.25); }
@@ -361,7 +362,7 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--seam); border-bottom-w
 .cinema.ora .cine-face, .cinema.setup .cine-face { display: block; }
 .cinema.ora .cine-title, .cinema.setup .cine-title { font-family: var(--f-crt); font-weight: 400; text-transform: none; letter-spacing: .02em; font-size: clamp(24px, 3vw, 36px); line-height: 1.15;
   color: var(--phos); text-shadow: 0 0 10px rgba(255,181,71,.6); width: min(84vw, 760px); min-height: 0; }
-.cine-sub { font-family: var(--f-display); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: -10px; }
+.cine-sub { font-family: var(--f-display); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: -10px; text-wrap: balance; }
 .hub-card, .setup-card { width: min(92vw, 560px); padding: 18px 22px; border-radius: 12px; border: 1px solid rgba(111,240,168,.28);
   background: radial-gradient(ellipse at 50% 0%, rgba(12,34,22,.82) 0%, rgba(6,11,9,.9) 85%);
   box-shadow: 0 0 0 4px rgba(10,15,20,.9), 0 20px 60px rgba(0,0,0,.65); display: grid; gap: 14px; text-align: left; }
@@ -371,7 +372,7 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--seam); border-bottom-w
 .hub-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); }
 .hub-stat span { display: block; font-family: var(--f-display); font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
 .hub-stat b { font-size: 15px; color: var(--live); font-variant-numeric: tabular-nums; }
-.hub-chk { font-family: var(--f-crt); font-size: 21px; color: #ffcf8a; }
+.hub-chk { font-family: var(--f-crt); font-size: 21px; color: #ffcf8a; text-wrap: balance; }
 .hub-primary { width: 100%; padding: 11px 16px; font-family: var(--f-display); font-size: 15px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
   border-radius: 8px; border: 1px solid var(--live); background: rgba(111,240,168,.16); color: #eafff3; cursor: pointer;
   box-shadow: 0 0 22px rgba(111,240,168,.22); transition: background .15s, box-shadow .15s; }
@@ -428,7 +429,7 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--seam); border-bottom-w
 .lang-name { font-size: clamp(18px, 2.2vw, 23px); font-weight: 700; letter-spacing: .08em; color: #eefaf3; }
 .lang-opt.en .lang-name { font-family: "Chakra Petch", sans-serif; }
 .lang-opt.uk .lang-name { font-family: "Tektur", sans-serif; }
-.lang-sample { line-height: 1.25; color: #ffcf8a; opacity: .94; }
+.lang-sample { line-height: 1.25; color: #ffcf8a; opacity: .94; text-wrap: balance; }
 .lang-opt.en .lang-sample { font-family: "VT323", monospace; font-size: 22px; }
 .lang-opt.uk .lang-sample { font-family: "Pixelify Sans", monospace; font-size: 18px; }
 .lang-keys { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.08); font-size: 11px; color: var(--muted); }
@@ -466,15 +467,15 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--seam); border-bottom-w
 .card-in::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
 @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.97); } }
 .card-eyebrow { font-size: 20px; letter-spacing: .2em; opacity: .7; }
-.card-title { margin: -6px 0 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(30px, 5vw, 48px); letter-spacing: .2em; color: #e6ffee; text-shadow: 0 0 18px rgba(96,255,150,.55); }
-.card-obj { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 24px; line-height: 1.15; }
+.card-title { margin: -6px 0 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(30px, 5vw, 48px); letter-spacing: .2em; color: #e6ffee; text-shadow: 0 0 18px rgba(96,255,150,.55); text-wrap: balance; }
+.card-obj { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 24px; line-height: 1.15; text-wrap: pretty; }
 .card-obj li::before { content: "▸ "; opacity: .7; }
 .card-obj li.h { font-size: 16px; letter-spacing: .2em; opacity: .6; text-transform: uppercase; }
 .card-obj li.h::before { content: ""; }
 .card-threat { display: flex; gap: 16px; align-items: center; border: 1px solid rgba(96,255,150,.3); border-radius: 8px; padding: 10px; background: rgba(3,16,7,.6); }
 .card-threat canvas { width: 180px; height: 92px; flex: none; }
 .card-threat b { display: block; font-weight: 400; font-size: 26px; color: #ffcf8a; letter-spacing: .06em; }
-.card-threat span { font-size: 21px; line-height: 1.1; }
+.card-threat span { font-size: 21px; line-height: 1.1; text-wrap: pretty; }
 .card-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
 .card-keys kbd { font-size: 16px; border-bottom-color: var(--fc); color: #fff; }
 @media (max-width: 520px) { .card-threat { flex-direction: column; align-items: flex-start; } }
@@ -493,6 +494,12 @@ body[data-station="logs"] { --st: #e8d7a8; }
   box-shadow: inset 0 0 140px color-mix(in srgb, var(--st, #000) 22%, transparent); }
 body[data-station] .ambient { opacity: 1; }
 body.low-hull .ambient { opacity: 1; animation: redAlert 1.1s ease-in-out infinite; }
+body.low-hull .viewport .glass { box-shadow: inset 0 0 55px rgba(255,60,56,.34), inset 0 0 0 3px #000, 0 0 0 4px #4a1414, 0 0 28px rgba(255,70,60,.4); }
+body.low-hull .systems { box-shadow: 0 0 0 1px rgba(255,70,60,.65), 0 0 24px rgba(255,70,60,.22), 0 8px 20px rgba(0,0,0,.35); }
+.hud-cluster { position: relative; border-radius: 9px; border: 1px solid rgba(111,240,168,.2); background: radial-gradient(ellipse at 50% 0%, #091510 0%, #030706 85%);
+  box-shadow: inset 0 0 18px rgba(0,0,0,.85); height: 96px; margin-bottom: 4px; overflow: hidden; }
+.hud-cluster::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+.hud-cluster canvas { display: block; width: 100%; height: 100%; }
 @keyframes redAlert {
   0%, 100% { box-shadow: inset 0 0 120px rgba(255,60,56,.14); }
   50% { box-shadow: inset 0 0 180px rgba(255,60,56,.34); }
@@ -700,7 +707,7 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
 .lg { position: relative; display: grid; gap: 6px; align-content: start; padding: 12px 14px; border-radius: 9px; border: 1px solid #1d2a24; background: rgba(0,0,0,.35); }
 .lg-meta { display: flex; justify-content: space-between; font: 600 10px var(--f-display); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
 .lg b { font: 600 16px var(--f-display); letter-spacing: .06em; color: #e6ffee; }
-.lg p { margin: 0; font: 19px/1.3 var(--f-crt, 'VT323', monospace); color: #9fe8bb; }
+.lg p { margin: 0; font: 19px/1.3 var(--f-crt, 'VT323', monospace); color: #9fe8bb; text-wrap: pretty; }
 .lg p.scr { color: #3f6a52; }
 .lg small { color: var(--muted); font-size: 11px; }
 .lg.locked { opacity: .45; }
@@ -842,13 +849,13 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
           <button type="button" class="lang-opt en" id="pickEN" data-lang="en">
             <div class="lang-top"><span class="lang-tag">QWERTY · SECTOR-A</span><span class="lang-code">[1]</span></div>
             <div class="lang-name">ENGLISH</div>
-            <div class="lang-sample">&gt; Wake up, pilot. ARGO-7 awaits.</div>
+            <div class="lang-sample">&gt; Wake up, pilot.<br>ARGO-7 awaits.</div>
             <div class="lang-keys"><span>HOME ROW</span><span class="kbds"><kbd>F</kbd><kbd>J</kbd></span></div>
           </button>
           <button type="button" class="lang-opt uk" id="pickUK" data-lang="uk">
             <div class="lang-top"><span class="lang-tag">ЙЦУКЕН · СЕКТОР-А</span><span class="lang-code">[2]</span></div>
             <div class="lang-name">УКРАЇНСЬКА</div>
-            <div class="lang-sample">&gt; Прокидайся, пілоте. АРГО-7 чекає.</div>
+            <div class="lang-sample">&gt; Прокидайся, пілоте.<br>АРГО-7 чекає.</div>
             <div class="lang-keys"><span>ОСНОВНИЙ РЯД</span><span class="kbds"><kbd>А</kbd><kbd>О</kbd></span></div>
           </button>
         </div>
@@ -859,6 +866,7 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
         <div class="setup-row"><span class="setup-lbl" id="setupLangLbl">LANGUAGE</span><div class="seg"><button type="button" id="setupEN">EN · QWERTY</button><button type="button" id="setupUK">UA · ЙЦУКЕН</button></div></div>
         <div class="setup-row"><span class="setup-lbl" id="setupCallLbl">CALLSIGN</span><div class="cine-name"><span class="pr">&gt;</span><input id="nameInput" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Your name"></div></div>
         <div class="setup-row"><span class="setup-lbl" id="setupBadgeLbl">PILOT BADGE</span><div class="swatches" id="setupBadges"></div></div>
+        <div class="setup-row"><span class="setup-lbl" id="setupPaceLbl">LESSON DEPTH</span><div class="seg"><button type="button" id="setupPaceQuick">FAST</button><button type="button" id="setupPaceFull">FULL</button><button type="button" id="setupPaceMar">MARATHON</button></div></div>
         <button type="button" class="hub-primary" id="setupGoBtn">LAUNCH MISSION ↵</button>
       </div>
       <div class="cine-hint" id="cineHint"></div>
@@ -919,13 +927,14 @@ const T = {
         replay:'Replay this act', reset:'Reset progress',
         blindMask:'BLIND DRILL · TRUST YOUR FINGERS',
         blindFoot:'Blind drill — type by touch (an error reveals the finger hint)',
-        stages:{ locate:'LOCATE KEY', pairs:'NEW KEY PAIRS', clusters:'KEY CLUSTERS', doubles:'DOUBLED WORDS', words:'WORD DRILL', blind:'BLIND DRILL', text:'TEXT DRILL', code:'BOOT CODE' },
-        stageTabs:{ locate:'LOCATE', pairs:'PAIRS', clusters:'CLUSTERS', doubles:'DOUBLED', words:'WORDS', blind:'BLIND', text:'TEXT', code:'CODE' },
+        stages:{ locate:'LOCATE KEY', pairs:'NEW KEY PAIRS', clusters:'KEY CLUSTERS', doubles:'DOUBLED WORDS', words:'WORD DRILL', blind:'BLIND DRILL', text:'TEXT DRILL', endurance:'MARATHON ENDURANCE', code:'BOOT CODE' },
+        stageTabs:{ locate:'LOCATE', pairs:'PAIRS', clusters:'CLUSTERS', doubles:'DOUBLED', words:'WORDS', blind:'BLIND', text:'TEXT', endurance:'MARATHON', code:'CODE' },
         blindTip:'Keyboard masked! Feel the home bumps (F & J) and type by touch.',
         textTip:'Real sentences now—keep a smooth, even rhythm.',
+        enduranceTip:'Marathon endurance — smooth, steady rhythm all the way through.',
         doublesTip:'Type each word twice to lock the pattern into muscle memory.',
         flow:'FLOW', bestFlow:'Best Flow', weakKeys:'Weak keys', fixWeak:'Fix weak keys',
-        paceLabel:'PACE', paceOff:'OFF', depthFull:'FULL', depthQuick:'QUICK', heatOn:'HEATMAP: ON', heatOff:'HEATMAP',
+        paceLabel:'PACE', paceOff:'OFF', depthFull:'FULL', depthQuick:'FAST', depthMarathon:'MARATHON', heatOn:'HEATMAP: ON', heatOff:'HEATMAP',
         stageClear:'STAGE CLEAR', cleanLine:'CLEAN', hangarSoon:'Hangar opens after Reactor comes online.',
         fastTrack:'FAST-TRACK', bonusPursuit:'▶ BONUS PURSUIT', mapBtn:'MAP',
         mapTitle:'GALAXY STAR MAP', mapSub:'Click any sector to plot jump coordinates.', mapHint:'Click sector to jump · ESC close', mapBest:'Best', mapLocked:'Locked keys',
@@ -949,13 +958,14 @@ const T = {
         replay:'Пройти дію знову', reset:'Скинути прогрес',
         blindMask:'СЛІПИЙ ДРУК · ДОВІРСЯ ПАЛЬЦЯМ',
         blindFoot:'Сліпий друк — друкуй наосліп (помилка підкаже палець)',
-        stages:{ locate:'ЗНАЙДИ КЛАВІШУ', pairs:'ПАРИ КЛАВІШ', clusters:'КОМБІНАЦІЇ', doubles:'ПОДВОЄНІ СЛОВА', words:'ТРЕНУВАННЯ СЛІВ', blind:'СЛІПИЙ ДРУК', text:'ТЕКСТОВИЙ ДРУК', code:'КОД ЗАПУСКУ' },
-        stageTabs:{ locate:'ПОШУК', pairs:'ПАРИ', clusters:'БЛОКИ', doubles:'ДУБЛІ', words:'СЛОВА', blind:'НАОСЛІП', text:'ТЕКСТ', code:'КОД' },
+        stages:{ locate:'ЗНАЙДИ КЛАВІШУ', pairs:'ПАРИ КЛАВІШ', clusters:'КОМБІНАЦІЇ', doubles:'ПОДВОЄНІ СЛОВА', words:'ТРЕНУВАННЯ СЛІВ', blind:'СЛІПИЙ ДРУК', text:'ТЕКСТОВИЙ ДРУК', endurance:'МАРАФОН-ВИТРИВАЛІСТЬ', code:'КОД ЗАПУСКУ' },
+        stageTabs:{ locate:'ПОШУК', pairs:'ПАРИ', clusters:'БЛОКИ', doubles:'ДУБЛІ', words:'СЛОВА', blind:'НАОСЛІП', text:'ТЕКСТ', endurance:'МАРАФОН', code:'КОД' },
         blindTip:'Клавіатуру приховано! Тримай пальці на виступах (А та О) і друкуй наосліп.',
         textTip:'Тепер цілі фрази — зберігай рівний, спокійний ритм.',
+        enduranceTip:'Марафонна витривалість — рівний, впевнений ритм до самого кінця.',
         doublesTip:'Друкуй кожне слово двічі, щоб закріпити рух у мʼязовій памʼяті.',
         flow:'ПОТІК', bestFlow:'Макс. потік', weakKeys:'Слабкі клавіші', fixWeak:'Тренувати слабкі',
-        paceLabel:'ТЕМП', paceOff:'ВИМК', depthFull:'ПОВНИЙ', depthQuick:'ШВИДКИЙ', heatOn:'КАРТА: УВІМК', heatOff:'КАРТА',
+        paceLabel:'ТЕМП', paceOff:'ВИМК', depthFull:'ПОВНИЙ', depthQuick:'ШВИДКИЙ', depthMarathon:'МАРАФОН', heatOn:'КАРТА: УВІМК', heatOff:'КАРТА',
         stageClear:'ЕТАП ПРОЙДЕНО', cleanLine:'ЧИСТО', hangarSoon:'Ангар відкриється після запуску Реактора.',
         fastTrack:'ПРИСКОРЕННЯ', bonusPursuit:'▶ БОНУСНА ПОГОНЯ', mapBtn:'КАРТА',
         mapTitle:'ЗОРЯНА КАРТА ГАЛАКТИКИ', mapSub:'Натисни на будь-який сектор для переходу.', mapHint:'Натисни сектор для переходу · ESC закрити', mapBest:'Рекорд', mapLocked:'Клавіші',
@@ -1025,20 +1035,20 @@ const INTRO = {
   en: [
     { k: 'lang', scene: 'lang', text: 'NEURAL TRANSLATOR // SELECT · ОБЕРИ' },
     { k: 'title', scene: 'argo', autoMs: 2500, text: 'Deep space · Year 2471' },
-    { k: 'title', scene: 'argo', podGlow: true, autoMs: 3200, text: 'ARGO-7 has drifted in silence for 312 years. Crew missing. One cryo pod is still warm.' },
+    { k: 'title', scene: 'argo', podGlow: true, autoMs: 3200, text: 'ARGO-7 has drifted in silence for 312 years.\nCrew missing. One cryo pod is still warm.' },
     { k: 'title', scene: 'ecg', alert: true, fx: 'heartbeat', autoMs: 2800, text: 'POD 04 · THAW SEQUENCE COMPLETE' },
-    { k: 'ora', scene: 'boot', fx: 'boot', text: '...hello? Oh — you are awake! I am ORA, the ship\'s computer. I have been alone out here for 312 years.' },
-    { k: 'setup', scene: 'ora', text: 'Register your callsign, pilot. Let us wake this ship together.' },
-    { k: 'ora', scene: 'ora', autoMs: 1700, text: 'Welcome aboard, {name}. Initializing bridge telemetry...' }
+    { k: 'ora', scene: 'boot', fx: 'boot', text: '...hello? Oh — you are awake!\nI am ORA, the ship\'s computer.\nI have been alone out here for 312 years.' },
+    { k: 'setup', scene: 'ora', text: 'Register your callsign, pilot.\nLet us wake this ship together.' },
+    { k: 'ora', scene: 'ora', autoMs: 1700, text: 'Welcome aboard, {name}.\nInitializing bridge telemetry...' }
   ],
   uk: [
     { k: 'lang', scene: 'lang', text: 'НЕЙРОТРАНСКРИПТОР // ОБЕРИ · SELECT' },
     { k: 'title', scene: 'argo', autoMs: 2500, text: 'Далекий космос · 2471 рік' },
-    { k: 'title', scene: 'argo', podGlow: true, autoMs: 3200, text: 'АРГО-7 дрейфує в тиші вже 312 років. Екіпаж зник. Лише одна кріокапсула ще тепла.' },
+    { k: 'title', scene: 'argo', podGlow: true, autoMs: 3200, text: 'АРГО-7 дрейфує в тиші вже 312 років.\nЕкіпаж зник. Лише одна кріокапсула ще тепла.' },
     { k: 'title', scene: 'ecg', alert: true, fx: 'heartbeat', autoMs: 2800, text: 'КАПСУЛА 04 · РОЗМОРОЖУВАННЯ ЗАВЕРШЕНО' },
-    { k: 'ora', scene: 'boot', fx: 'boot', text: '...агов? Ох — ти прокинувся! Я ОРА, бортовий комп\'ютер. Я була тут сама 312 років.' },
-    { k: 'setup', scene: 'ora', text: 'Зареєструй свій позивний, пілоте. Розбудімо цей корабель разом.' },
-    { k: 'ora', scene: 'ora', autoMs: 1700, text: 'Ласкаво просимо на борт, {name}. Запускаю телеметрію містка...' }
+    { k: 'ora', scene: 'boot', fx: 'boot', text: '...агов? Ох — ти прокинувся!\nЯ ОРА, бортовий комп\'ютер.\nЯ була тут сама 312 років.' },
+    { k: 'setup', scene: 'ora', text: 'Зареєструй свій позивний, пілоте.\nРозбудімо цей корабель разом.' },
+    { k: 'ora', scene: 'ora', autoMs: 1700, text: 'Ласкаво просимо на борт, {name}.\nЗапускаю телеметрію містка...' }
   ]
 };
 const INTRO_HINT = {
@@ -1078,6 +1088,7 @@ const PROF_T = {
     setupLang: 'LANGUAGE',
     setupCall: 'CALLSIGN',
     setupBadge: 'PILOT BADGE',
+    setupPace: 'LESSON DEPTH',
     launch: 'LAUNCH MISSION ↵',
     gauntlet: '⚡ HYPERDRIVE GAUNTLET',
     gauntletBest: 'Gauntlet Best',
@@ -1118,6 +1129,7 @@ const PROF_T = {
     setupLang: 'МОВА / РОЗКЛАДКА',
     setupCall: 'ПОЗИВНИЙ',
     setupBadge: 'ЗНАЧОК ПІЛОТА',
+    setupPace: 'ГЛИБИНА УРОКІВ',
     launch: 'ЗАПУСК МІСІЇ ↵',
     gauntlet: '⚡ ГІПЕРДРАЙВ-ВИПРОБУВАННЯ',
     gauntletBest: 'Рекорд випробування',
@@ -1273,7 +1285,7 @@ function applySaveData(d) {
   if (Array.isArray(d.logsRead)) S.logsRead = d.logsRead;
   if (d.paint && d.paint.owned) S.paint = d.paint;
   if (d.miss && d.miss.words) S.miss = d.miss;
-  if (d.drillPace === 'quick' || d.drillPace === 'full') S.drillPace = d.drillPace;
+  if (['quick', 'full', 'marathon'].includes(d.drillPace)) S.drillPace = d.drillPace;
   if ([0, 25, 40, 60].includes(d.paceWpm)) S.paceWpm = d.paceWpm;
   if (typeof d.heatmap === 'boolean') S.heatmap = d.heatmap;
   if (d.keyHits && typeof d.keyHits === 'object') S.keyHits = d.keyHits;
@@ -1333,7 +1345,7 @@ function resumeActivePilot() {
     if (r.phase === 'drill' && r.lineIdx > 0) {
       clearInterval(S.typer);
       S.lvl = r.lvl; S.ending = 0; S.levelDone = false; S.dec = null; S.speaker = 'ora';
-      if (r.drillPace === 'quick' || r.drillPace === 'full') S.drillPace = r.drillPace;
+      if (['quick', 'full', 'marathon'].includes(r.drillPace)) S.drillPace = r.drillPace;
       resetCombat();
       S.lines = buildLines(L()); S.lineIdx = Math.min(r.lineIdx, Math.max(0, S.lines.length - 1)); S.ch = 0; S.msg = '';
       S.correct = 0; S.total = 0; S.startT = null; S.streak = 0; S.bestStreak = 0; S.wpmHist = []; S.lvlMiss = {}; S.lineStartT = null; S.stageParts = 0;
@@ -1651,9 +1663,10 @@ function advanceDialogue() {
 function remark(text) { S.speaker = 'ora'; typeText(fmt(text), false); }
 
 const NOISE = '#%&@$*▓▒░<>/\\|=+';
+const escBr = s => esc(s).replace(/\n/g, '<br>');
 function typedHtml(full, n, showCaret) {
-  if (n >= full.length) return esc(full) + (showCaret ? '<span class="caret">█</span>' : '');
-  return esc(full.slice(0, n)) + '<span class="caret">█</span><span class="ghost">' + esc(full.slice(n + 1)) + '</span>';
+  if (n >= full.length) return escBr(full) + (showCaret ? '<span class="caret">█</span>' : '');
+  return escBr(full.slice(0, n)) + '<span class="caret">█</span><span class="ghost">' + escBr(full.slice(n + 1)) + '</span>';
 }
 function noise(n) { let s = ''; for (let i = 0; i < n; i++) s += NOISE[(Math.random() * NOISE.length) | 0]; return s; }
 
@@ -1817,13 +1830,14 @@ const view = { cv: null, ctx: null, w: 0, h: 0, stars: [], pw: [0.02, 0, 0, 0, 0
 function initStars() { view.stars = Array.from({ length: 70 }, () => ({ x: Math.random() * view.w, y: Math.random() * view.h, z: 0.4 + Math.random() * 1.4 })); }
 function drawBackdrop(ctx, W, H, now, maxY = H) {
   const a = actOf(S.lvl);
-  const warp = S.phase === 'drill' && S.lvl >= ACTS[1].from ? 1 + S.cadence * 12 + Math.min(10, (S.streak || 0) * 0.25) : 0;
+  const combatWarp = (S.phase === 'combat' || (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet')) && (S.cadence > 0.55 || flowMult() >= 2);
+  const warp = (S.phase === 'drill' && S.lvl >= ACTS[1].from) || combatWarp ? 1 + S.cadence * 12 + Math.min(12, (S.streak || 0) * 0.28) : 0;
   view.stars.forEach(st => {
-    st.x -= st.z * (0.35 + S.cadence * 2.2);
+    st.x -= st.z * (0.35 + S.cadence * 2.4 + (combatWarp ? 0.6 : 0));
     if (st.x < 0) { st.x = W; st.y = Math.random() * maxY; }
     if (st.y < maxY) {
-      ctx.fillStyle = G(0.18 + 0.3 * st.z / 1.8);
-      if (warp > 1.5) ctx.fillRect(st.x, st.y, Math.min(26, st.z * warp), 1.3);
+      ctx.fillStyle = G(0.18 + 0.34 * st.z / 1.8);
+      if (warp > 1.5) ctx.fillRect(st.x, st.y, Math.min(28, st.z * warp), 1.3);
       else ctx.fillRect(st.x, st.y, st.z, st.z);
     }
   });
@@ -1839,13 +1853,18 @@ function drawBackdrop(ctx, W, H, now, maxY = H) {
       line(ctx, [[cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0 * 0.55], [cx + Math.cos(ang) * (r0 + len), cy + Math.sin(ang) * (r0 + len) * 0.55]]);
     }
   }
-  if (a === 1) {
-    ctx.strokeStyle = HOT(.12); ctx.lineWidth = 1;
-    for (let i = 0; i < 3; i++) {
-      const rx = ((W * (0.28 + i * 0.32) - now * (0.012 + i * 0.004)) % (W + 80) + W + 80) % (W + 80) - 40;
-      const ry = 55 + ((i * 67) % Math.max(40, maxY - 90)), rr = 12 + i * 5;
+  if (a === 0) {
+    const mx = W * 0.84, my = maxY * 0.42, mr = Math.min(W, H) * 0.22;
+    ctx.strokeStyle = G(.1); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(mx - mr * 0.2, my - mr * 0.15, mr * 0.22, 0, Math.PI * 2); ctx.stroke();
+  } else if (a === 1) {
+    ctx.strokeStyle = HOT(.14); ctx.lineWidth = 1;
+    for (let i = 0; i < 5; i++) {
+      const rx = ((W * (0.18 + i * 0.21) - now * (0.01 + (i % 3) * 0.006)) % (W + 90) + W + 90) % (W + 90) - 45;
+      const ry = 52 + ((i * 59) % Math.max(40, maxY - 90)), rr = 9 + (i % 3) * 6;
       ctx.beginPath();
-      for (let k = 0; k < 6; k++) { const ang = k * Math.PI / 3 + now * 0.0002; const px = rx + Math.cos(ang) * rr, py = ry + Math.sin(ang) * rr; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+      for (let k = 0; k < 6; k++) { const ang = k * Math.PI / 3 + now * (0.00018 + (i % 2) * 0.00015); const px = rx + Math.cos(ang) * rr, py = ry + Math.sin(ang) * rr; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
       ctx.closePath(); ctx.stroke();
     }
   } else if (a === 2) {
@@ -1855,11 +1874,20 @@ function drawBackdrop(ctx, W, H, now, maxY = H) {
       const hy = 46 + ((now * (0.03 + S.cadence * 0.08) + x) % Math.max(40, maxY - 90));
       vtext(ctx, ['01', 'A9', 'F3', '7C'][Math.floor(x) % 4], x + 4, hy, 12, 'left', 'rgba(96,220,255,0.16)');
     }
+    const gx = W * 0.8, gy = maxY * 0.45, gr = Math.min(W, H) * 0.17;
+    ctx.strokeStyle = 'rgba(96,220,255,0.14)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.stroke();
+    for (let k = 0; k < 4; k++) { const ga = now * 0.0005 + k * Math.PI / 2; line(ctx, [[gx + Math.cos(ga) * gr * 0.78, gy + Math.sin(ga) * gr * 0.78], [gx + Math.cos(ga) * gr * 1.12, gy + Math.sin(ga) * gr * 1.12]]); }
   } else if (a >= 3) {
     const mx = W * 0.83, my = maxY * 0.48, mr = Math.min(W, H) * 0.24;
     ctx.strokeStyle = 'rgba(255,110,140,0.16)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(mx, my, mr * 1.45, mr * 0.36, -0.35 + Math.sin(now * 0.0004) * 0.08, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < 4; i++) {
+      const rx = ((W * (0.2 + i * 0.24) - now * (0.015 + i * 0.005)) % (W + 70) + W + 70) % (W + 70) - 35;
+      const ry = 56 + ((i * 71) % Math.max(40, maxY - 96));
+      line(ctx, [[rx - 6, ry], [rx, ry - 5], [rx + 6, ry + 2], [rx - 6, ry]]);
+    }
   }
   ctx.restore();
 }
@@ -1902,8 +1930,8 @@ const cannon = () => ({ x: view.w * 0.5, y: view.h * 0.8 });
 const perimeterX = () => view.w * 0.13;
 const km = (n) => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ') + ' km';
 const UIW = {
-  en: { status: 'STATUS', comms: 'COMMS', target: 'TARGET', nav: 'NAV', offline: 'OFFLINE', booting: 'BOOTING', low: 'LOW POWER', hull: 'HULL', crew: 'CREW', dist: 'DIST', spd: 'SPD', level: 'Level', freq: 'FREQ', sig: 'SIG', src: 'SRC', unknown: 'UNKNOWN', shields: 'SHIELDS', hostiles: 'HOSTILES', perimeter: 'PERIMETER', lock: 'LOCK', sim: 'SIM', vex: 'PUMPKIN · RAIDER COMMAND', heat: 'HEAT', overcharge: 'OVERCHARGE', flagship: 'FLAGSHIP', hullHit: 'HULL HIT', absorbed: 'HIT ABSORBED', recharge: 'SHIELD +1', repair: 'REPAIR BAY', repaired: 'HULL REPAIRED', ready: 'COMBAT READY', incoming: 'INCOMING', cleared: 'SECTOR CLEARED', sysOnline: 'SYSTEM ONLINE', phase2: 'PHASE 2', flagshipDown: 'FLAGSHIP DOWN', srcUnknown: 'SOURCE UNKNOWN', navOff: 'NAV OFFLINE', bossWarn: 'WARNING // CLASS-IV FLAGSHIP', novaBurst: 'NOVA BURST!', novaReady: 'NOVA READY [ENTER]', pumpkinBombs: 'PUMPKIN BOMBS!', cipherBroken: 'CIPHER BROKEN!', admiralSong: "ADMIRAL'S SONG — BLIND!", intercept: 'COURIER INTERCEPT', gauntlet: 'GAUNTLET' },
-  uk: { status: 'СТАТУС', comms: 'ЗВ\'ЯЗОК', target: 'ЦІЛЬ', nav: 'НАВ', offline: 'ВИМКНЕНО', booting: 'ЗАПУСК', low: 'МАЛО ЖИВЛЕННЯ', hull: 'КОРПУС', crew: 'ЕКІПАЖ', dist: 'ВІДСТ', spd: 'ШВИД', level: 'Рівень', freq: 'ЧАСТ', sig: 'СИГН', src: 'ДЖЕР', unknown: 'НЕВІДОМО', shields: 'ЩИТИ', hostiles: 'ВОРОГИ', perimeter: 'ПЕРИМЕТР', lock: 'ЦІЛЬ', sim: 'СИМ', vex: 'ГАРБУЗ · РЕЙДЕРИ', heat: 'ЗАРЯД', overcharge: 'ПЕРЕЗАРЯД', flagship: 'ФЛАГМАН', hullHit: 'ВЛУЧАННЯ', absorbed: 'ВЛУЧАННЯ ПОГЛИНУТО', recharge: 'ЩИТ +1', repair: 'РЕМОНТ', repaired: 'КОРПУС ВІДНОВЛЕНО', ready: 'ГОТОВИЙ ДО БОЮ', incoming: 'РАКЕТА', cleared: 'СЕКТОР ЗАЧИЩЕНО', sysOnline: 'СИСТЕМА ПРАЦЮЄ', phase2: 'ФАЗА 2', flagshipDown: 'ФЛАГМАН ЗБИТО', srcUnknown: 'ДЖЕРЕЛО НЕВІДОМЕ', navOff: 'НАВ ВИМКНЕНО', bossWarn: 'УВАГА // ФЛАГМАН IV КЛАСУ', novaBurst: 'НОВА-ІМПУЛЬС!', novaReady: 'НОВА ГОТОВА [ENTER]', pumpkinBombs: 'ГАРБУЗОВІ БОМБИ!', cipherBroken: 'ШИФР ЗЛАМАНО!', admiralSong: 'ПІСНЯ АДМІРАЛА — НАОСЛІП!', intercept: 'ПЕРЕХОПЛЕННЯ КУР\'ЄРА', gauntlet: 'ВИПРОБУВАННЯ' }
+  en: { status: 'STATUS', comms: 'COMMS', target: 'TARGET', nav: 'NAV', offline: 'OFFLINE', booting: 'BOOTING', low: 'LOW POWER', hull: 'HULL', crew: 'CREW', dist: 'DIST', spd: 'SPD', level: 'Level', freq: 'FREQ', sig: 'SIG', src: 'SRC', unknown: 'UNKNOWN', shields: 'SHIELDS', hostiles: 'HOSTILES', perimeter: 'PERIMETER', lock: 'LOCK', sim: 'SIM', vex: 'PUMPKIN · RAIDER COMMAND', heat: 'HEAT', overcharge: 'OVERCHARGE', flagship: 'FLAGSHIP', hullHit: 'HULL HIT', absorbed: 'HIT ABSORBED', recharge: 'SHIELD +1', repair: 'REPAIR BAY', repaired: 'HULL REPAIRED', ready: 'COMBAT READY', incoming: 'INCOMING', cleared: 'SECTOR CLEARED', sysOnline: 'SYSTEM ONLINE', phase2: 'PHASE 2', flagshipDown: 'FLAGSHIP DOWN', srcUnknown: 'SOURCE UNKNOWN', navOff: 'NAV OFFLINE', bossWarn: 'WARNING // CLASS-IV FLAGSHIP', novaBurst: 'NOVA BURST!', novaReady: 'NOVA READY [ENTER]', pumpkinBombs: 'PUMPKIN BOMBS!', cipherBroken: 'CIPHER BROKEN!', admiralSong: "ADMIRAL'S SONG — BLIND!", intercept: 'COURIER INTERCEPT', gauntlet: 'GAUNTLET', supply: 'SUPPLY POD', split: 'SPLIT!', doubleKill: 'DOUBLE KILL!', tripleKill: 'TRIPLE KILL!', megaKill: 'MEGA KILL!', unstoppable: 'UNSTOPPABLE!', bossBar: 'FLAGSHIP HULL', paceGhost: 'PACE' },
+  uk: { status: 'СТАТУС', comms: 'ЗВ\'ЯЗОК', target: 'ЦІЛЬ', nav: 'НАВ', offline: 'ВИМКНЕНО', booting: 'ЗАПУСК', low: 'МАЛО ЖИВЛЕННЯ', hull: 'КОРПУС', crew: 'ЕКІПАЖ', dist: 'ВІДСТ', spd: 'ШВИД', level: 'Рівень', freq: 'ЧАСТ', sig: 'СИГН', src: 'ДЖЕР', unknown: 'НЕВІДОМО', shields: 'ЩИТИ', hostiles: 'ВОРОГИ', perimeter: 'ПЕРИМЕТР', lock: 'ЦІЛЬ', sim: 'СИМ', vex: 'ГАРБУЗ · РЕЙДЕРИ', heat: 'ЗАРЯД', overcharge: 'ПЕРЕЗАРЯД', flagship: 'ФЛАГМАН', hullHit: 'ВЛУЧАННЯ', absorbed: 'ВЛУЧАННЯ ПОГЛИНУТО', recharge: 'ЩИТ +1', repair: 'РЕМОНТ', repaired: 'КОРПУС ВІДНОВЛЕНО', ready: 'ГОТОВИЙ ДО БОЮ', incoming: 'РАКЕТА', cleared: 'СЕКТОР ЗАЧИЩЕНО', sysOnline: 'СИСТЕМА ПРАЦЮЄ', phase2: 'ФАЗА 2', flagshipDown: 'ФЛАГМАН ЗБИТО', srcUnknown: 'ДЖЕРЕЛО НЕВІДОМЕ', navOff: 'НАВ ВИМКНЕНО', bossWarn: 'УВАГА // ФЛАГМАН IV КЛАСУ', novaBurst: 'НОВА-ІМПУЛЬС!', novaReady: 'НОВА ГОТОВА [ENTER]', pumpkinBombs: 'ГАРБУЗОВІ БОМБИ!', cipherBroken: 'ШИФР ЗЛАМАНО!', admiralSong: 'ПІСНЯ АДМІРАЛА — НАОСЛІП!', intercept: 'ПЕРЕХОПЛЕННЯ КУР\'ЄРА', gauntlet: 'ВИПРОБУВАННЯ', supply: 'КАПСУЛА ПОСТАЧАННЯ', split: 'РОЗДІЛЕННЯ!', doubleKill: 'ПОДВІЙНЕ ВЛУЧАННЯ!', tripleKill: 'ПОТРІЙНЕ ВЛУЧАННЯ!', megaKill: 'МЕГА-СЕРІЯ!', unstoppable: 'НЕСТРИМНИЙ!', bossBar: 'БРОНЯ ФЛАГМАНА', paceGhost: 'ТЕМП' }
 };
 const uw = (k) => UIW[S.lang][k];
 
@@ -2127,14 +2155,27 @@ function drawStatus(ctx, now, pw) {
     }
     ctx.restore();
   }
-  if (dl && ['words', 'text'].includes(dl.kind)) {
+  const showPace = S.phase === 'drill' && S.paceWpm > 0 && !!S.lineStartT && !!dl;
+  if ((dl && ['words', 'text', 'endurance'].includes(dl.kind)) || showPace) {
     const prog = Math.min(1, S.ch / Math.max(1, dl.text.length));
     const bx = W * 0.25, bw2 = W * 0.5, by = Math.max(top - 10, 42);
     ctx.save(); ctx.strokeStyle = G(.35); ctx.lineWidth = 1;
     line(ctx, [[bx, by], [bx + bw2, by]]);
-    ctx.fillStyle = G(.95); ctx.fillRect(bx + bw2 * prog * 0.86, by - 3, 8, 6);
-    ctx.fillStyle = HOT(.95); ctx.beginPath(); ctx.arc(bx + bw2 * 0.96, by, 4, 0, Math.PI * 2); ctx.fill();
-    vtext(ctx, uw('intercept'), bx - 8, by, 13, 'right', G(.75));
+    if (dl && ['words', 'text', 'endurance'].includes(dl.kind)) {
+      ctx.fillStyle = G(.95); ctx.fillRect(bx + bw2 * prog * 0.86, by - 3, 8, 6);
+      ctx.fillStyle = HOT(.95); ctx.beginPath(); ctx.arc(bx + bw2 * 0.96, by, 4, 0, Math.PI * 2); ctx.fill();
+      vtext(ctx, uw('intercept'), bx - 8, by, 13, 'right', G(.75));
+    } else {
+      ctx.fillStyle = G(.95); ctx.fillRect(bx + bw2 * prog - 4, by - 3, 8, 6);
+      vtext(ctx, 'ARGO-7', bx - 8, by, 13, 'right', G(.75));
+    }
+    if (showPace) {
+      const gp = Math.min(1, ((now - S.lineStartT) / 60000) * S.paceWpm * 5 / Math.max(1, dl.text.length));
+      const gx = bx + bw2 * (['words', 'text', 'endurance'].includes(dl.kind) ? gp * 0.86 : gp);
+      ctx.strokeStyle = '#50dcff'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(gx + 5, by - 4); ctx.lineTo(gx - 4, by - 8); ctx.lineTo(gx - 4, by); ctx.closePath(); ctx.stroke();
+      vtext(ctx, `${uw('paceGhost')} ${S.paceWpm}`, bx + bw2 + 8, by, 12, 'left', '#50dcff');
+    }
     ctx.restore();
   }
   // Acts 2-4 live drill target drone + calibration bolts
@@ -2334,6 +2375,23 @@ function drawShipShape(ctx, type, x, y, sc, col, now) {
     line(ctx, [[0, -12], [2, -20]]); line(ctx, [[0, 12], [2, 20]]); line(ctx, [[16, 0], [24, 0]]);
     ctx.fillStyle = now && Math.floor(now / 160) % 2 ? 'rgba(255,90,82,.95)' : col;
     ctx.beginPath(); ctx.arc(-2, 0, 3.4, 0, Math.PI * 2); ctx.fill();
+  } else if (type === 'splitter') {
+    const hull = [[-22, 0], [-6, -15], [14, -15], [22, -4], [10, 0], [22, 4], [14, 15], [-6, 15], [-22, 0]];
+    fillPoly(ctx, hull, col, 0.16); line(ctx, hull);
+    ctx.save(); ctx.strokeStyle = '#50dcff'; ctx.lineWidth = 2 / sc;
+    line(ctx, [[-14, 0], [10, 0]]);
+    ctx.restore();
+    line(ctx, [[22, -4], [30 + (now ? Math.random() * 5 : 0), -4]]);
+    line(ctx, [[22, 4], [30 + (now ? Math.random() * 5 : 0), 4]]);
+  } else if (type === 'supply') {
+    ctx.save();
+    if (now) ctx.rotate(Math.sin(now * 0.004) * 0.2);
+    const box = [[0, -16], [16, 0], [0, 16], [-16, 0], [0, -16]];
+    fillPoly(ctx, box, '#fde047', 0.2);
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2 / sc; line(ctx, box);
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2 / sc;
+    line(ctx, [[-5, 0], [5, 0]]); line(ctx, [[0, -5], [0, 5]]);
+    ctx.restore();
   } else {
     const hull = [[-18, 0], [4, -10], [16, -14], [10, 0], [16, 14], [4, 10], [-18, 0]];
     fillPoly(ctx, hull, col, 0.14); line(ctx, hull);
@@ -2385,13 +2443,14 @@ function wordLabel(ctx, e, x, y, now, small) {
   const lx = x - (wa + wb) / 2, ly = y;
   ctx.shadowBlur = 0;
   ctx.fillStyle = BG; ctx.fillRect(lx - pad, ly - 12, wa + wb + pad * 2, 24);
-  ctx.strokeStyle = e.jammed ? 'rgba(80,220,255,.95)' : (e.isMine ? '#fde047' : (locked ? G() : HOT(e.kind === 'missile' ? .9 : .55)));
-  ctx.lineWidth = locked || e.jammed ? 1.8 : 1;
+  ctx.strokeStyle = e.type === 'supply' ? '#fde047' : e.jammed ? 'rgba(80,220,255,.95)' : (e.isMine ? '#fde047' : (locked ? G() : HOT(e.kind === 'missile' ? .9 : .55)));
+  ctx.lineWidth = locked || e.jammed || e.type === 'supply' ? 1.8 : 1;
   ctx.strokeRect(lx - pad, ly - 12, wa + wb + pad * 2, 24);
   ctx.fillStyle = G(); ctx.fillText(a, lx, ly);
-  ctx.fillStyle = e.jammed ? '#80eaff' : (e.isMine ? '#fde047' : (locked ? '#ffffff' : HOT()));
+  ctx.fillStyle = e.type === 'supply' ? '#fde047' : e.jammed ? '#80eaff' : (e.isMine ? '#fde047' : (locked ? '#ffffff' : HOT()));
   ctx.fillText(b, lx + wa, ly);
-  if (e.jammed) vtext(ctx, '[SHIFT]', x, ly - 20, 12, 'center', '#50dcff');
+  if (e.type === 'supply') vtext(ctx, '[+ ' + uw('supply') + ']', x, ly - 20, 11, 'center', '#fde047');
+  else if (e.jammed) vtext(ctx, '[SHIFT]', x, ly - 20, 12, 'center', '#50dcff');
   ctx.shadowBlur = 6;
 }
 function reticle(ctx, x, y, e, now) {
@@ -2420,9 +2479,29 @@ function drawTarget(ctx, now) {
     vtext(ctx, uw('perimeter'), perimeterX() + 6, 62, 16, 'left', HOT(.8));
   }
 
-  // flagship
+  // flagship + Boss Bar + Attack Telegraph + Phase-Shift Shockwave
   if (C.boss) {
     const b = C.boss, s = bossScale();
+    const aliveC = b.parts.filter(p => p.alive).length, totC = b.parts.length;
+    const bx = W * 0.5 - 110, bw = 220, by = 48;
+    ctx.save(); ctx.shadowBlur = 0;
+    vtext(ctx, `${uw('bossBar')} · ${b.phase}/2`, W * 0.5, by - 9, 12, 'center', HOT(.9));
+    ctx.strokeStyle = HOT(.65); ctx.lineWidth = 1.2; ctx.strokeRect(bx, by, bw, 7);
+    const segW = (bw - 4) / Math.max(1, totC);
+    for (let i = 0; i < totC; i++) {
+      ctx.fillStyle = i < aliveC ? (b.phase === 2 ? '#ff5a4e' : '#ffb547') : 'rgba(255,255,255,.08)';
+      ctx.fillRect(bx + 2 + i * segW, by + 1.5, Math.max(2, segW - 2), 4);
+    }
+    ctx.restore();
+    if (b.entered && ((b.fireAt - now < 1100 && b.fireAt > now) || ((C.bossSkillAt || 0) - now < 1100 && (C.bossSkillAt || 0) > now))) {
+      const pulse = 0.5 + 0.5 * Math.sin(now * 0.025), cn0 = cannon();
+      ctx.save();
+      ctx.strokeStyle = `rgba(255,90,82,${0.35 + 0.35 * pulse})`; ctx.lineWidth = 1.4;
+      line(ctx, [[b.x - 56 * s, b.y], [cn0.x, cn0.y - 14]], true);
+      ctx.fillStyle = `rgba(255,140,80,${0.6 + 0.35 * pulse})`;
+      ctx.beginPath(); ctx.arc(b.x - 56 * s, b.y, 4 + 4 * pulse, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
     ctx.save(); ctx.setLineDash([7, 7]); ctx.lineDashOffset = -now * (b.phase === 2 ? 0.045 : 0.02);
     ctx.strokeStyle = b.phase === 2 ? HOT(.65) : G(.42); ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.ellipse(b.x, b.y, 74 * s, 40 * s, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
@@ -2436,10 +2515,17 @@ function drawTarget(ctx, now) {
     });
     b.parts.forEach(p => { if (p.alive) { const [px, py] = pos(p); wordLabel(ctx, p, px, py + (p.dy < 0 ? -24 : 24), now); } });
   }
+  const bShiftAge = now - (C.bossShiftT || -1e9);
+  if (bShiftAge >= 0 && bShiftAge < 750 && C.boss) {
+    const sk = bShiftAge / 750;
+    ctx.save(); ctx.strokeStyle = `rgba(255,95,90,${1 - sk})`; ctx.lineWidth = 4 * (1 - sk) + 1;
+    ctx.beginPath(); ctx.arc(C.boss.x, C.boss.y, 20 + sk * Math.max(W, H) * 0.5, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
   // raiders
   C.ships.forEach(s => {
     const y = s.y + Math.sin(now * 0.004 + s.phase) * 4;
-    const col = s.hit > 0 ? '#ffffff' : (s.type === 'kamikaze' && C.lock === s ? 'rgba(255,90,82,.95)' : HOT());
+    const col = s.hit > 0 ? '#ffffff' : (s.type === 'supply' ? '#fde047' : s.type === 'kamikaze' && C.lock === s ? 'rgba(255,90,82,.95)' : HOT());
     if (s.type === 'rock') drawRock(ctx, s, y, s.hit > 0 ? '#ffffff' : G(.85));
     else {
       drawShipShape(ctx, s.type, s.x, y, 1, col, now);
@@ -2467,49 +2553,71 @@ function drawTarget(ctx, now) {
     if (C.lock === m) reticle(ctx, m.x, m.y, m, now);
     wordLabel(ctx, m, m.x, m.y - 24, now, true);
   });
-  // cannon turret, glows with heat + recoil, muzzle flash & visible Hangar upgrades
+  // ARGO-7 defender starfighter, shields & twin thrusters + visible Hangar upgrades
   const cn = cannon(), rec = C.recoil || 0;
   if (C.lock && alive(C.lock)) {
     const [lx, ly] = pos(C.lock);
     ctx.save(); ctx.strokeStyle = G(.22); ctx.lineWidth = 1;
-    line(ctx, [[cn.x, cn.y - 12 + rec], [lx, ly]], true);
+    line(ctx, [[cn.x, cn.y - 20 + rec], [lx, ly]], true);
     ctx.restore();
   }
-  ctx.strokeStyle = C.over ? '#ffffff' : G(); ctx.lineWidth = 2;
+  const shAge = now - (C.shieldHitT || -1e9);
+  if (shAge >= 0 && shAge < 550) {
+    const sk = shAge / 550;
+    ctx.save(); ctx.strokeStyle = C.shieldHitCol || '#ff5a4e'; ctx.globalAlpha = 1 - sk; ctx.lineWidth = 2.6 * (1 - sk) + 1;
+    ctx.beginPath(); ctx.arc(cn.x, cn.y + 4, 34 + sk * 28, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+    ctx.restore();
+  }
+  const fighterCol = C.over ? '#ffffff' : G();
+  ctx.strokeStyle = fighterCol; ctx.lineWidth = 2;
   if (S.up.armor) {
     ctx.save(); ctx.strokeStyle = G(.55); ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.arc(cn.x, cn.y + 4, 34, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cn.x, cn.y + 4, 38, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
     ctx.restore();
   }
   if (S.up.flak) {
-    line(ctx, [[cn.x - 24, cn.y + 8], [cn.x - 32, cn.y + 2], [cn.x - 28, cn.y + 12]]);
-    line(ctx, [[cn.x + 24, cn.y + 8], [cn.x + 32, cn.y + 2], [cn.x + 28, cn.y + 12]]);
+    line(ctx, [[cn.x - 28, cn.y + 10], [cn.x - 36, cn.y + 4], [cn.x - 32, cn.y + 14]]);
+    line(ctx, [[cn.x + 28, cn.y + 10], [cn.x + 36, cn.y + 4], [cn.x + 32, cn.y + 14]]);
   }
   if (S.up.overdrive) {
     ctx.save(); ctx.strokeStyle = HOT(.75);
-    line(ctx, [[cn.x - 20, cn.y + 2], [cn.x - 16, cn.y - 5], [cn.x - 12, cn.y + 2]]);
-    line(ctx, [[cn.x + 12, cn.y + 2], [cn.x + 16, cn.y - 5], [cn.x + 20, cn.y + 2]]);
+    line(ctx, [[cn.x - 22, cn.y + 4], [cn.x - 18, cn.y - 3], [cn.x - 14, cn.y + 4]]);
+    line(ctx, [[cn.x + 14, cn.y + 4], [cn.x + 18, cn.y - 3], [cn.x + 22, cn.y + 4]]);
     ctx.restore();
   }
-  line(ctx, [[cn.x - 30, cn.y + 14], [cn.x - 18, cn.y], [cn.x + 18, cn.y], [cn.x + 30, cn.y + 14]]);
-  line(ctx, [[cn.x - 4, cn.y], [cn.x - 4, cn.y - 12 + rec]]); line(ctx, [[cn.x + 4, cn.y], [cn.x + 4, cn.y - 12 + rec]]);
-  if (S.up.twin) { line(ctx, [[cn.x - 12, cn.y], [cn.x - 12, cn.y - 10 + rec]]); line(ctx, [[cn.x + 12, cn.y], [cn.x + 12, cn.y - 10 + rec]]); }
-  if (S.up.lance) { line(ctx, [[cn.x, cn.y - 4], [cn.x, cn.y - 20 + rec]]); }
+  const hullPts = [[cn.x, cn.y - 22 + rec], [cn.x + 9, cn.y - 6 + rec], [cn.x + 34, cn.y + 14 + rec], [cn.x + 16, cn.y + 16 + rec], [cn.x + 10, cn.y + 11 + rec], [cn.x - 10, cn.y + 11 + rec], [cn.x - 16, cn.y + 16 + rec], [cn.x - 34, cn.y + 14 + rec], [cn.x - 9, cn.y - 6 + rec], [cn.x, cn.y - 22 + rec]];
+  fillPoly(ctx, hullPts, fighterCol, 0.16);
+  line(ctx, hullPts);
+  line(ctx, [[cn.x, cn.y - 13 + rec], [cn.x + 4, cn.y - 3 + rec], [cn.x, cn.y + 4 + rec], [cn.x - 4, cn.y - 3 + rec], [cn.x, cn.y - 13 + rec]]);
+  [-11, 11].forEach(ox => {
+    const fl = 6 + S.cadence * 10 + (C.heat || 0) * 6 + Math.random() * 4;
+    ctx.save(); ctx.strokeStyle = C.over ? '#ffffff' : HOT(.8); ctx.lineWidth = 1.5;
+    line(ctx, [[cn.x + ox - 3, cn.y + 15 + rec], [cn.x + ox, cn.y + 15 + fl + rec], [cn.x + ox + 3, cn.y + 15 + rec]]);
+    ctx.restore();
+  });
+  line(ctx, [[cn.x - 5, cn.y - 5 + rec], [cn.x - 5, cn.y - 16 + rec]]); line(ctx, [[cn.x + 5, cn.y - 5 + rec], [cn.x + 5, cn.y - 16 + rec]]);
+  if (S.up.twin) { line(ctx, [[cn.x - 16, cn.y + 2 + rec], [cn.x - 16, cn.y - 10 + rec]]); line(ctx, [[cn.x + 16, cn.y + 2 + rec], [cn.x + 16, cn.y - 10 + rec]]); }
+  if (S.up.lance) { line(ctx, [[cn.x, cn.y - 8 + rec], [cn.x, cn.y - 28 + rec]]); }
   if (now - (C.muzzleT || 0) < 85) {
     const mk = 1 - (now - C.muzzleT) / 85;
     ctx.save(); ctx.fillStyle = `rgba(255,255,255,${0.85 * mk})`;
-    ctx.beginPath(); ctx.arc(cn.x, cn.y - 14 + rec, 8 * mk + 2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cn.x, cn.y - 21 + rec, 8 * mk + 2, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
-  if (C.heat > 0.05) { ctx.fillStyle = C.over ? `rgba(255,255,255,${0.6 + 0.4 * Math.sin(now * 0.02)})` : G(0.25 + C.heat * 0.6); ctx.fillRect(cn.x - 14, cn.y + 4, 28 * C.heat, 4); }
+  if (C.heat > 0.05) { ctx.fillStyle = C.over ? `rgba(255,255,255,${0.6 + 0.4 * Math.sin(now * 0.02)})` : G(0.25 + C.heat * 0.6); ctx.fillRect(cn.x - 14, cn.y + 5 + rec, 28 * C.heat, 3); }
   // beams, chains, EMP rings, debris, explosions
   C.lasers = C.lasers.filter(l => now - l.t < 170);
   C.lasers.forEach(l => {
     const a = 1 - (now - l.t) / 170, rail = l.kind === 'rail';
+    if (C.over || rail) {
+      ctx.strokeStyle = rail ? `rgba(128,234,255,${a * 0.45})` : `rgba(255,255,255,${a * 0.35})`;
+      ctx.lineWidth = rail ? 8 : 6;
+      line(ctx, [[cn.x + l.off * 0.5, cn.y - 18 + rec], [l.x, l.y]]);
+    }
     ctx.strokeStyle = (C.over || rail) ? `rgba(255,255,255,${a})` : G(a);
-    ctx.lineWidth = rail ? 4.5 : 2.5;
-    line(ctx, [[cn.x + l.off * 0.5, cn.y - 12 + rec], [l.x, l.y]]);
-    if (S.up.twin || rail) line(ctx, [[cn.x - l.off * 0.5, cn.y - 12 + rec], [l.x, l.y]]);
+    ctx.lineWidth = rail ? 4 : 2.4;
+    line(ctx, [[cn.x + l.off * 0.5, cn.y - 18 + rec], [l.x, l.y]]);
+    if (S.up.twin || rail) line(ctx, [[cn.x - l.off * 0.5, cn.y - 18 + rec], [l.x, l.y]]);
     ctx.fillStyle = rail ? `rgba(255,255,255,${a})` : G(a); ctx.beginPath(); ctx.arc(l.x, l.y, (rail ? 7 : 4) * a + 1, 0, Math.PI * 2); ctx.fill();
   });
   C.emps = (C.emps || []).filter(em => now - em.t < 420);
@@ -3137,12 +3245,80 @@ const SIDE = {
                 'Флот бастіону', 'Сітка затемнення', 'Орбітальне кільце', 'АДМІРАЛ'] }
 };
 const row = (k, v, cls = '') => `<div class="drow ${cls}"><span>${esc(k)}</span><b>${v}</b></div>`;
+const hudCv = { cv: null, ctx: null, w: 0, h: 0, wpm: 0 };
+function drawCockpitHud(now) {
+  const c = hudCv.ctx, W = hudCv.w, H = hudCv.h; if (!c || !W) return;
+  c.clearRect(0, 0, W, H);
+  let targetWpm = 0;
+  if (S.startT && S.correct) targetWpm = Math.round((S.correct / 5) / Math.max(0.05, (now - S.startT) / 60000));
+  hudCv.wpm += (targetWpm - hudCv.wpm) * 0.14;
+  const wpm = Math.round(hudCv.wpm), acc = S.total ? Math.round(S.correct / S.total * 100) : 100;
+  const fm = flowMult(), flowCol = fm >= 4 ? 'rgba(232,121,249,0.95)' : fm >= 3 ? HOT(.95) : G(.95);
+  // Left instrument: WPM Arc Speedometer
+  const gx = W * 0.27, gy = H * 0.54, gr = Math.min(H * 0.36, W * 0.19);
+  const a0 = Math.PI * 0.85, a1 = Math.PI * 2.15, span = a1 - a0, frac = Math.min(1, hudCv.wpm / 90);
+  c.strokeStyle = G(.2); c.lineWidth = 4; c.beginPath(); c.arc(gx, gy, gr, a0, a1); c.stroke();
+  if (frac > 0.01) { c.strokeStyle = flowCol; c.lineWidth = 4.5; c.beginPath(); c.arc(gx, gy, gr, a0, a0 + span * frac); c.stroke(); }
+  const na = a0 + span * frac;
+  c.strokeStyle = '#ffffff'; c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + Math.cos(na) * (gr - 4), gy + Math.sin(na) * (gr - 4)); c.stroke();
+  c.fillStyle = flowCol; c.font = `700 18px "Chakra Petch", "Tektur", monospace`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(String(wpm), gx, gy + 1);
+  c.fillStyle = G(.65); c.font = `600 9px "IBM Plex Mono", monospace`;
+  c.fillText(`WPM · ${acc}%`, gx, gy + gr * 0.65);
+
+  // Right instrument: Sweeping Mini-Radar
+  const rx = W * 0.76, ry = H * 0.48, rr = Math.min(H * 0.36, W * 0.17);
+  c.strokeStyle = G(.26); c.lineWidth = 1;
+  c.beginPath(); c.arc(rx, ry, rr, 0, Math.PI * 2); c.stroke();
+  c.beginPath(); c.arc(rx, ry, rr * 0.5, 0, Math.PI * 2); c.stroke();
+  c.beginPath(); c.moveTo(rx - rr, ry); c.lineTo(rx + rr, ry); c.moveTo(rx, ry - rr); c.lineTo(rx, ry + rr); c.stroke();
+  const sw = (now * 0.0028) % (Math.PI * 2);
+  c.strokeStyle = G(.75); c.lineWidth = 1.4;
+  c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + Math.cos(sw) * rr, ry + Math.sin(sw) * rr); c.stroke();
+  if (S.phase === 'combat' || (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet')) {
+    const VW = Math.max(1, view.w), VH = Math.max(1, view.h);
+    C.ships.forEach(s => {
+      const bx = rx + ((s.x / VW) - 0.5) * 1.7 * rr, by = ry + ((s.y / VH) - 0.5) * 1.7 * rr;
+      c.fillStyle = s.type === 'supply' ? '#fde047' : '#ff5a4e';
+      c.beginPath(); c.arc(bx, by, s.type === 'supply' ? 2.6 : 2, 0, Math.PI * 2); c.fill();
+    });
+    C.missiles.forEach(m => {
+      const bx = rx + ((m.x / VW) - 0.5) * 1.7 * rr, by = ry + ((m.y / VH) - 0.5) * 1.7 * rr;
+      c.fillStyle = Math.floor(now / 140) % 2 ? '#ffffff' : HOT(); c.fillRect(bx - 1.5, by - 1.5, 3, 3);
+    });
+    if (C.boss) {
+      const bx = rx + ((C.boss.x / VW) - 0.5) * 1.6 * rr, by = ry;
+      c.fillStyle = '#ff5a4e'; c.fillRect(bx - 3, by - 3, 6, 6);
+    }
+  } else {
+    for (let i = 0; i < 5; i++) {
+      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5, pr = S.done[S.lang][i] ? 0.58 : 0.78;
+      const bx = rx + Math.cos(ang) * rr * pr, by = ry + Math.sin(ang) * rr * pr;
+      c.fillStyle = S.done[S.lang][i] ? 'rgba(111,240,168,0.95)' : (i === S.lvl && Math.floor(now / 350) % 2 ? '#ffb547' : G(.3));
+      c.beginPath(); c.arc(bx, by, 2.2, 0, Math.PI * 2); c.fill();
+    }
+  }
+  // Bottom telemetry strip: Nova/Heat in combat, Flow streak in drill
+  const barW = W - 16, barY = H - 7;
+  c.fillStyle = 'rgba(255,255,255,0.06)'; c.fillRect(8, barY, barW, 3);
+  if (S.phase === 'combat' || (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet')) {
+    const nv = Math.min(1, C.nova || 0), ht = Math.min(1, C.heat || 0);
+    c.fillStyle = C.over ? '#ffffff' : HOT(.9); c.fillRect(8, barY, barW * 0.48 * ht, 3);
+    c.fillStyle = nv >= 1 ? '#fde047' : G(.85); c.fillRect(8 + barW * 0.52, barY, barW * 0.48 * nv, 3);
+  } else {
+    const fk = Math.min(1, (S.streak || 0) / 50);
+    c.fillStyle = flowCol; c.fillRect(8, barY, barW * fk, 3);
+  }
+}
+
 const meter = (n, max, cls = '') => `<span class="meter ${cls}">${'▮'.repeat(Math.max(0, n))}<i>${'▯'.repeat(Math.max(0, max - n))}</i></span>`;
 function renderSystems() {
   const el = $('#systems');
   if (!el.dataset.built) {
-    el.innerHTML = `<div id="sideList"></div><div id="sideDos" hidden><span class="tag" id="sideTag"></span><div class="dos-top"><div class="dos-face"><canvas id="sideFace"></canvas></div><div class="dos-id" id="sideId"></div></div><div class="dos-rows" id="sideInfo"></div></div>`;
+    el.innerHTML = `<div class="hud-cluster"><canvas id="cockpitHud"></canvas></div><div id="sideList"></div><div id="sideDos" hidden><span class="tag" id="sideTag"></span><div class="dos-top"><div class="dos-face"><canvas id="sideFace"></canvas></div><div class="dos-id" id="sideId"></div></div><div class="dos-rows" id="sideInfo"></div></div>`;
     el.dataset.built = '1';
+    requestAnimationFrame(() => fit(hudCv, '#cockpitHud'));
   }
   const mode = sideMode(), W2 = SIDE[S.lang];
   const list = $('#sideList'), dos = $('#sideDos');
@@ -3275,7 +3451,9 @@ function renderChrome() {
   $('#hangarBtn').innerHTML = `${esc(hg('title'))} · ⚙${S.parts}${hangarNews() ? `<i class="badge">${esc(hg('newBadge'))}</i>` : ''}`;
   $('#kbBtn').textContent = (S.lang === 'uk' ? ['СХОВАТИ КЛАВІАТУРУ', 'ПОКАЗАТИ КЛАВІАТУРУ'] : ['HIDE KEYBOARD', 'SHOW KEYBOARD'])[S.kb ? 0 : 1];
   $('#handsBtn').textContent = (S.lang === 'uk' ? ['РУКИ УВІМК', 'РУКИ ВИМК'] : ['HANDS ON', 'HANDS OFF'])[S.hands ? 0 : 1];
-  $('#depthBtn').textContent = S.drillPace === 'quick' ? t('depthQuick') : t('depthFull');
+  $('#depthBtn').textContent = S.drillPace === 'quick' ? t('depthQuick') : S.drillPace === 'marathon' ? t('depthMarathon') : t('depthFull');
+  $('#depthBtn').style.borderColor = S.drillPace === 'marathon' ? 'var(--phos)' : '';
+  $('#depthBtn').style.color = S.drillPace === 'marathon' ? 'var(--phos)' : '';
   $('#paceBtn').textContent = `${t('paceLabel')}: ${S.paceWpm ? S.paceWpm : t('paceOff')}`;
   $('#heatBtn').textContent = S.heatmap ? t('heatOn') : t('heatOff');
   $('#heatBtn').style.borderColor = S.heatmap ? 'var(--live)' : '';
@@ -3312,10 +3490,39 @@ function buildLines(lv) {
       out.push({ kind: 'locate', text: grp.map(c => (charOf(c) || '').repeat(2)).join(' '), code: grp[0] });
     });
   }
+  const hasSp = (lt.pairs && lt.pairs[0] && lt.pairs[0].includes(' ')) || (lt.words && lt.words.length > 0);
   ['pairs', 'clusters', 'doubles', 'words', 'blind', 'text'].forEach(kind => {
     const arr = lt[kind] || [];
-    (S.drillPace === 'quick' ? arr.slice(0, 1) : arr).forEach(text => out.push({ kind, text }));
+    const lines = S.drillPace === 'quick' ? arr.slice(0, 1) : [...arr];
+    if (S.drillPace === 'marathon' && hasSp && arr.length) {
+      if (kind === 'pairs') {
+        const rev = [...arr[arr.length - 1].split(/\s+/).filter(Boolean)].reverse().join(' ');
+        if (rev && !lines.includes(rev)) lines.push(rev);
+      } else if (kind === 'clusters' && arr.length >= 2) {
+        const ext = [...new Set(arr.slice().reverse().join(' ').split(/\s+/).filter(Boolean))].slice(0, 6).join(' ');
+        if (ext && !lines.includes(ext)) lines.push(ext);
+      } else if (kind === 'words' && lt.doubles && lt.doubles.length) {
+        const ext = [...new Set([...(lt.words || []).join(' ').split(/\s+/), ...lt.doubles.join(' ').split(/\s+/)].filter(Boolean))].slice(0, 6).join(' ');
+        if (ext && !lines.includes(ext)) lines.push(ext);
+      }
+    }
+    lines.forEach(text => out.push({ kind, text }));
   });
+  if (S.drillPace === 'marathon') {
+    if (!hasSp) {
+      if (lt.pairs && lt.pairs.length >= 2) out.push({ kind: 'endurance', text: (lt.pairs[lt.pairs.length - 1] + lt.pairs[0]).slice(0, 16) });
+      if (lt.clusters && lt.clusters.length >= 2) out.push({ kind: 'endurance', text: (lt.clusters[1] + lt.clusters[0]).slice(0, 16) });
+    } else if (lt.text && lt.text.length >= 2) {
+      out.push({ kind: 'endurance', text: `${lt.text[0]} ${lt.text[1]}` });
+      out.push({ kind: 'endurance', text: `${lt.text[1]} ${lt.text[0]}` });
+      const mix = [...new Set([...(lt.words || []), ...(lt.doubles || []), ...(lt.blind || [])].join(' ').split(/\s+/).filter(Boolean))];
+      if (mix.length >= 4) out.push({ kind: 'endurance', text: mix.slice(0, 8).join(' ') });
+    } else {
+      const tok = [...new Set([...(lt.words || []), ...(lt.blind || []), ...(lt.doubles || []), ...(lt.clusters || [])].join(' ').split(/\s+/).filter(Boolean))];
+      if (tok.length >= 2) out.push({ kind: 'endurance', text: tok.slice(0, 6).join(' ') });
+      if (tok.length >= 4) out.push({ kind: 'endurance', text: tok.slice().reverse().slice(0, 6).join(' ') });
+    }
+  }
   if (lv.type === 'boot') out.push({ kind: 'code', text: lt.code });
   return out;
 }
@@ -3355,6 +3562,7 @@ function lineRemark() {
   else if (line.kind === 'doubles' && (!prev || prev.kind !== 'doubles')) remark(t('doublesTip'));
   else if (line.kind === 'blind' && (!prev || prev.kind !== 'blind')) remark(t('blindTip'));
   else if (line.kind === 'text' && (!prev || prev.kind !== 'text')) remark(t('textTip'));
+  else if (line.kind === 'endurance' && (!prev || prev.kind !== 'endurance')) remark(t('enduranceTip'));
   else if (S.lineIdx === 0 || (prev && prev.kind === 'locate')) remark(LT().tip);
 }
 
@@ -3416,17 +3624,17 @@ const COMBAT = {
   7:  { fire: 8500,  mspeed: 5000, mlen: 2, mix: { drone: .45, scout: .25, cruiser: .3 } },
   8:  { fire: 7200,  mspeed: 4700, mlen: 3, mix: { drone: .35, scout: .2, cruiser: .2, kamikaze: .25 } },
   9:  { fire: 6800,  mspeed: 4500, mlen: 3, mix: { scout: .5, kamikaze: .5 }, boss: true },
-  10: { fire: 8500,  mspeed: 5000, mlen: 2, mix: { drone: .5, scout: .3, cruiser: .2 } },
+  10: { fire: 8500,  mspeed: 5000, mlen: 2, mix: { drone: .35, scout: .3, cruiser: .2, splitter: .15 } },
   11: { fire: 7800,  mspeed: 4800, mlen: 3, mix: { drone: .4, scout: .3, cruiser: .3 } },
-  12: { fire: 7200,  mspeed: 4600, mlen: 3, mix: { drone: .3, scout: .3, cruiser: .2, kamikaze: .2 } },
-  13: { fire: 6800,  mspeed: 4400, mlen: 3, mix: { drone: .25, scout: .25, cruiser: .25, kamikaze: .25 } },
+  12: { fire: 7200,  mspeed: 4600, mlen: 3, mix: { drone: .15, scout: .3, cruiser: .2, kamikaze: .2, splitter: .15 } },
+  13: { fire: 6800,  mspeed: 4400, mlen: 3, mix: { drone: .1, scout: .25, cruiser: .25, kamikaze: .25, splitter: .15 } },
   14: { fire: 6400,  mspeed: 4200, mlen: 3, mix: { scout: .45, kamikaze: .55 }, boss: true },
-  15: { fire: 7000,  mspeed: 4500, mlen: 3, mix: { drone: .25, scout: .3, cruiser: .25, kamikaze: .2 } },
-  16: { fire: 6800,  mspeed: 4400, mlen: 3, mix: { drone: .2, scout: .3, cruiser: .25, kamikaze: .25 } },
-  17: { fire: 6600,  mspeed: 4300, mlen: 3, mix: { scout: .35, cruiser: .3, kamikaze: .35 } },
+  15: { fire: 7000,  mspeed: 4500, mlen: 3, mix: { drone: .1, scout: .3, cruiser: .25, kamikaze: .2, splitter: .15 } },
+  16: { fire: 6800,  mspeed: 4400, mlen: 3, mix: { drone: .05, scout: .3, cruiser: .25, kamikaze: .25, splitter: .15 } },
+  17: { fire: 6600,  mspeed: 4300, mlen: 3, mix: { scout: .35, cruiser: .3, kamikaze: .2, splitter: .15 } },
   18: { fire: 6000,  mspeed: 4000, mlen: 3, mix: { scout: .4, kamikaze: .6 }, boss: true }
 };
-const SHIP_SPEED = { drone: 1, scout: 1.45, cruiser: 0.72, kamikaze: 1 };
+const SHIP_SPEED = { drone: 1, scout: 1.45, cruiser: 0.72, kamikaze: 1, splitter: 0.92, supply: 0.62 };
 const EASE = { cross: 1.25, fire: 1.35, mspeed: 1000 };   // global difficulty easing
 const TAUNT = {
   en: { prevBad: 'You missed {miss} shots last time, {name}. Nervous?', prevGood: 'Clean shooting last time, {name}. Luck runs out.',
@@ -3488,7 +3696,7 @@ const RT = {
 };
 
 function resetCombat() {
-  Object.assign(C, { ships: [], missiles: [], boss: null, queue: [], lasers: [], booms: [], chains: [], emps: [], debris: [], popups: [], recoil: 0, muzzleT: 0, nova: 0, novaFx: 0, hitstopUntil: 0, score: 0, songUntil: 0, bossSkillAt: 0, lock: null, heat: 0, over: false,
+  Object.assign(C, { ships: [], missiles: [], boss: null, queue: [], lasers: [], booms: [], chains: [], emps: [], debris: [], popups: [], recoil: 0, muzzleT: 0, nova: 0, novaFx: 0, hitstopUntil: 0, score: 0, songUntil: 0, bossSkillAt: 0, supplySpawned: false, nextSupplyAt: performance.now() + 18000, shieldHitT: 0, shieldHitCol: null, bossShiftT: 0, killChain: 0, lastKillT: 0, lock: null, heat: 0, over: false,
     shields: 3 + (S.up.armor ? 1 : 0), maxShields: 3 + (S.up.armor ? 1 : 0), absorb: !!S.up.reactive, total: 0, last: -1e9, said: {}, won: 0 });
 }
 function addPop(x, y, text, col = '#fde047') {
@@ -3517,6 +3725,13 @@ function pickType(mix) {
 function takeWord(pool, used) {
   let idx = pool.findIndex(w => !used.has(w[0])); if (idx < 0) idx = 0;
   return pool.splice(idx, 1)[0];
+}
+function spawnSupply(now) {
+  const W = view.w, H = view.h, lv = L();
+  const word = missileCode(3);
+  if (!word) return;
+  C.ships.push({ kind: 'ship', type: 'supply', word, rest: [], armor: 1, typed: 0, x: W + 36, y: H * (0.28 + Math.random() * 0.36),
+    vx: (W * 0.85) / (lv.cross * EASE.cross) * SHIP_SPEED.supply, hit: 0, phase: Math.random() * 6, fireAt: 1e15 });
 }
 function spawnShip(now, mix) {
   const W = view.w, H = view.h, lv = L(), cfg = COMBAT[S.lvl];
@@ -3574,11 +3789,14 @@ function makeParts(words, phase) {
 }
 
 function loseShield(now, x, y) {
+  C.shieldHitT = now;
   if (C.absorb) {
+    C.shieldHitCol = '#50dcff';
     C.absorb = false;
     C.booms.push({ x, y, t: now, r: Math.random() }); sfx.clang(); banner(uw('absorbed'));
     return false;
   }
+  C.shieldHitCol = '#ff5a4e';
   C.shields--;
   document.body.classList.toggle('low-hull', S.phase === 'combat' && C.shields === 1);
   C.booms.push({ x, y, t: now, r: Math.random(), bad: true, big: true });
@@ -3604,6 +3822,7 @@ function combatTick(now, dt) {
   // spawning
   if (!C.boss) {
     if (C.queue.length && C.ships.length < 3 && now - C.last > lv.gap) { C.last = now; spawnShip(now); renderTerminal(); renderKeyboard(); }
+    if (!C.supplySpawned && C.ships.length >= 1 && C.queue.length <= Math.ceil(C.total / 2)) { C.supplySpawned = true; spawnSupply(now); renderTerminal(); renderKeyboard(); }
   } else {
     const b = C.boss;
     if (!b.entered) { b.x -= (W * 0.5) / 4000 * dt; if (b.x <= W * 0.76) b.entered = true; }
@@ -3642,13 +3861,13 @@ function combatTick(now, dt) {
   for (const s of [...C.ships]) {
     const boost = s.type === 'kamikaze' && C.lock === s ? 2.3 : 1;
     s.x -= s.vx * boost * dt; if (s.hit > 0) s.hit -= dt;
-    if (cfg.fire && now > s.fireAt && s.x < W * 0.9 && s.x > perimeterX() + 60) {
+    if (s.type !== 'supply' && cfg.fire && now > s.fireAt && s.x < W * 0.9 && s.x > perimeterX() + 60) {
       fireMissile(s.x, s.y, now); s.fireAt = now + cfg.fire * EASE.fire * (0.7 + Math.random() * 0.6);
     }
     if (s.x < perimeterX()) {
       C.ships = C.ships.filter(o => o !== s);
       if (C.lock === s) C.lock = null;
-      if (loseShield(now, s.x, s.y)) return;
+      if (s.type !== 'supply' && loseShield(now, s.x, s.y)) return;
       renderTerminal(); renderKeyboard();
     }
   }
@@ -3665,8 +3884,8 @@ function combatTick(now, dt) {
     }
   }
   if (C.boss) C.boss.parts.forEach(p => { if (p.hit > 0) p.hit -= dt; });
-  if (!C.boss && !C.queue.length && !C.ships.length && !C.missiles.length && S.phase === 'combat') {
-    banner(uw('cleared')); C.won = now + 900;
+  if (!C.boss && !C.queue.length && !C.ships.some(s => s.type !== 'supply') && !C.missiles.length && S.phase === 'combat') {
+    C.ships = []; banner(uw('cleared')); C.won = now + 900;
   }
 }
 
@@ -3760,7 +3979,25 @@ function destroyTarget(e, now) {
     addPop(x, y - 14, 'ARMOR CRACK', '#ffb547');
     return;
   }
-  if (e.kind === 'ship') C.ships = C.ships.filter(o => o !== e);
+  if (e.kind === 'ship') {
+    C.ships = C.ships.filter(o => o !== e);
+    if (e.type === 'supply') {
+      const pts = 250 * flowMult(); C.score = (C.score || 0) + pts;
+      if (C.shields < C.maxShields) { C.shields++; banner(uw('recharge')); addPop(x, y - 14, '+1 SHIELD', '#6ff0a8'); }
+      else { C.nova = Math.min(1, (C.nova || 0) + 0.45); C.slowUntil = Math.max(C.slowUntil || 0, now + 2500); addPop(x, y - 14, '+' + pts + ' SUPPLY', '#fde047'); }
+      spawnDebris(x, y, 6, now, false); C.booms.push({ x, y, t: now, r: Math.random() }); sfx.recharge();
+      return;
+    }
+    if (e.type === 'splitter' && !e.isMini) {
+      const lv = L(), W = view.w, H = view.h;
+      [-26, 26].forEach(dy => {
+        const w2 = typeof poolWord === 'function' && S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet' ? poolWord(new Set(targets().map(t2 => t2.word[0]))).slice(0, 3) : missileCode(2);
+        C.ships.push({ kind: 'ship', type: 'scout', isMini: true, word: w2, rest: [], armor: 1, typed: 0, x, y: Math.max(60, Math.min(H - 60, y + dy)),
+          vx: (W * 0.85) / (lv.cross * EASE.cross) * 1.15, hit: 0, phase: Math.random() * 6, fireAt: 1e15 });
+      });
+      addPop(x, y - 24, uw('split'), '#50dcff');
+    }
+  }
   if (e.kind === 'missile') {
     C.missiles = C.missiles.filter(o => o !== e);
     if (e.isMine) { C.nova = Math.min(1, (C.nova || 0) + 0.4); addPop(x, y - 24, 'NOVA +40%', '#fde047'); }
@@ -3776,6 +4013,13 @@ function destroyTarget(e, now) {
   const pts = basePts * flowMult();
   C.score = (C.score || 0) + pts;
   addPop(x, y - 12, '+' + pts + (flowMult() > 1 ? ' ×' + flowMult() : ''), e.kind === 'part' ? '#ff9b92' : '#fde047');
+  C.killChain = now - (C.lastKillT || 0) < 2600 ? (C.killChain || 0) + 1 : 1;
+  C.lastKillT = now;
+  if (C.killChain >= 2) {
+    const chPts = 50 * C.killChain; C.score += chPts;
+    const chTxt = C.killChain === 2 ? uw('doubleKill') : C.killChain === 3 ? uw('tripleKill') : C.killChain === 4 ? uw('megaKill') : uw('unstoppable');
+    addPop(x, y - 34, `${chTxt} +${chPts}`, C.killChain >= 4 ? '#e879f9' : '#6ff0a8');
+  }
   if (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet' && e.kind === 'ship') S.tr.kills++;
   C.streak = (C.streak || 0) + 1;
   if (C.streak >= (S.up.cap ? 3 : 4)) {
@@ -3813,6 +4057,7 @@ function checkBoss(now) {
   }
   if (b.phase === 1) {
     b.phase = 2; b.parts = makeParts(C.p2, 2); b.fireAt = now + 1500;
+    C.bossShiftT = now;
     C.hitstopUntil = now + 45;
     S.bossHurtUntil = now + 520; S.bossReactUntil = now + 3500;
     banner(uw('phase2'), true); taunt(tw('phase2')); view.shake = 300; sfx.breach();
@@ -4360,7 +4605,8 @@ function trainTick(now, dt) {
       const words = [poolWord(new Set()), poolWord(new Set()), poolWord(new Set())];
       C.boss = { x: W + 160, y: H * 0.48, vx: (W * 0.16) / 60000, phase: 2, entered: false, fireAt: now + 3500, escortAt: now + 6000, variant: variants[((tr.wave / 5) - 1) % 3], parts: makeParts(words, 2) };
       C.ships = []; renderTerminal(); renderKeyboard();
-    } else if (!isBossWave && tr.kills >= tr.waveNeed && C.ships.length === 0) {
+    } else if (!isBossWave && tr.kills >= tr.waveNeed && !C.ships.some(s => s.type !== 'supply')) {
+      C.ships = [];
       tr.wave++; tr.kills = 0; tr.waveNeed = 6 + tr.wave;
       banner(`${t('wave')} ${tr.wave}`); sfx.unlock(); renderTerminal();
     }
@@ -4371,16 +4617,19 @@ function trainTick(now, dt) {
       if (b.entered && now > b.fireAt && C.missiles.length < 2) { fireMissile(b.x - 56 * bossScale(), b.y, now); b.fireAt = now + 3600; }
       if (b.x - 62 * bossScale() < perimeterX()) { b.x += W * 0.22; if (loseShield(now, perimeterX() + 10, b.y)) return; }
       C.boss.parts.forEach(p => { if (p.hit > 0) p.hit -= dt; });
-    } else if (tr.kills + C.ships.length < tr.waveNeed && C.ships.length < Math.min(4, 2 + Math.floor(tr.wave / 2)) && now - tr.last > Math.max(1050, 2300 - tr.wave * 110)) {
+    } else if (tr.kills + C.ships.filter(s => s.type !== 'supply').length < tr.waveNeed && C.ships.filter(s => s.type !== 'supply').length < Math.min(4, 2 + Math.floor(tr.wave / 2)) && now - tr.last > Math.max(1050, 2300 - tr.wave * 110)) {
       tr.last = now; spawnGauntletShip(now, tr); renderTerminal(); renderKeyboard();
+    }
+    if (!C.boss && now > (C.nextSupplyAt || 0) && !C.ships.some(s => s.type === 'supply')) {
+      C.nextSupplyAt = now + 18000; spawnSupply(now); renderTerminal(); renderKeyboard();
     }
     for (const s of [...C.ships]) {
       const boost = s.type === 'kamikaze' && C.lock === s ? 2.3 : 1;
       s.x -= s.vx * boost * dt; if (s.hit > 0) s.hit -= dt;
-      if (tr.wave >= 2 && now > s.fireAt && s.x < W * 0.9 && s.x > perimeterX() + 60 && C.missiles.length < 2) {
+      if (s.type !== 'supply' && tr.wave >= 2 && now > s.fireAt && s.x < W * 0.9 && s.x > perimeterX() + 60 && C.missiles.length < 2) {
         fireMissile(s.x, s.y, now); s.fireAt = now + 6800;
       }
-      if (s.x < perimeterX()) { C.ships = C.ships.filter(o => o !== s); if (C.lock === s) C.lock = null; if (loseShield(now, s.x, s.y)) return; renderTerminal(); renderKeyboard(); }
+      if (s.x < perimeterX()) { C.ships = C.ships.filter(o => o !== s); if (C.lock === s) C.lock = null; if (s.type !== 'supply' && loseShield(now, s.x, s.y)) return; renderTerminal(); renderKeyboard(); }
     }
     for (const m of [...C.missiles]) {
       m.p += dt / m.dur; const k = m.p;
@@ -5082,7 +5331,7 @@ function cineType(text, speedMs, isOra, onDone) {
       if (i >= text.length) { clearInterval(CI.typer); CI.typing = false; if (onDone) onDone(); }
     }, speedMs);
   } else {
-    el.innerHTML = [...text].map(c => `<span class="ch">${esc(c)}</span>`).join('');
+    el.innerHTML = text.split('\n').map(ln => ln.split(/(\s+)/).map(tok => /^\s+$/.test(tok) ? esc(tok) : `<span class="wd">${[...tok].map(c => `<span class="ch">${esc(c)}</span>`).join('')}</span>`).join('')).join('<br>');
     const spans = el.querySelectorAll('.ch');
     CI.typer = setInterval(() => {
       if (spans[i]) spans[i].classList.add('on');
@@ -5102,6 +5351,13 @@ function renderSetupCard() {
   $('#setupLangLbl').textContent = pt('setupLang');
   $('#setupCallLbl').textContent = pt('setupCall');
   $('#setupBadgeLbl').textContent = pt('setupBadge');
+  $('#setupPaceLbl').textContent = pt('setupPace');
+  $('#setupPaceQuick').textContent = t('depthQuick');
+  $('#setupPaceFull').textContent = t('depthFull');
+  $('#setupPaceMar').textContent = t('depthMarathon');
+  $('#setupPaceQuick').classList.toggle('on', S.drillPace === 'quick');
+  $('#setupPaceFull').classList.toggle('on', S.drillPace === 'full');
+  $('#setupPaceMar').classList.toggle('on', S.drillPace === 'marathon');
   $('#setupGoBtn').textContent = pt('launch');
   $('#setupEN').classList.toggle('on', S.lang === 'en');
   $('#setupUK').classList.toggle('on', S.lang === 'uk');
@@ -5595,6 +5851,9 @@ $('#pickEN').onclick = () => { initAudio(); pickIntroLang('en'); };
 $('#pickUK').onclick = () => { initAudio(); pickIntroLang('uk'); };
 $('#setupEN').onclick = () => { S.lang = 'en'; renderChrome(); showIntroStep(); };
 $('#setupUK').onclick = () => { S.lang = 'uk'; renderChrome(); showIntroStep(); };
+$('#setupPaceQuick').onclick = () => { sfx.key(); S.drillPace = 'quick'; renderSetupCard(); renderChrome(); };
+$('#setupPaceFull').onclick = () => { sfx.key(); S.drillPace = 'full'; renderSetupCard(); renderChrome(); };
+$('#setupPaceMar').onclick = () => { sfx.key(); S.drillPace = 'marathon'; renderSetupCard(); renderChrome(); };
 $('#setupGoBtn').onclick = () => { initAudio(); confirmSetup(); };
 $('#nameInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); initAudio(); confirmSetup(); }
@@ -5745,7 +6004,7 @@ window.addEventListener('keydown', (e) => {
         S.lineStartT = null; S.lineErrs = 0;
         if (S.lvl < ACTS[1].from || S.repairThen) { sfx.weld(); const np = view.nodePos[Math.min(S.lvl, 4)]; if (np) spawnSparks(np[0], np[1], 14); }
         const nextL = S.lines[S.lineIdx + 1];
-        if (wasClean && lwpm >= 28 && !['locate', 'code', 'repair', 'blind'].includes(line.kind) && nextL && nextL.kind === line.kind) {
+        if (S.drillPace !== 'marathon' && wasClean && lwpm >= 28 && !['locate', 'code', 'repair', 'blind'].includes(line.kind) && nextL && nextL.kind === line.kind) {
           let skipTo = S.lineIdx + 1;
           while (skipTo < S.lines.length && S.lines[skipTo].kind === line.kind) skipTo++;
           S.parts += 2; S.stageParts = (S.stageParts || 0) + 2;
@@ -5821,7 +6080,8 @@ $('#kbBtn').onclick = (e) => { e.currentTarget.blur(); S.kb = !S.kb; save(); ren
 $('#handsBtn').onclick = (e) => { e.currentTarget.blur(); S.hands = !S.hands; save(); renderChrome(); renderKeyboard(); };
 $('#depthBtn').onclick = (e) => {
   e.currentTarget.blur(); initAudio(); sfx.key();
-  S.drillPace = S.drillPace === 'full' ? 'quick' : 'full';
+  const order = ['quick', 'full', 'marathon'];
+  S.drillPace = order[(order.indexOf(S.drillPace) + 1) % order.length];
   save();
   if (S.phase === 'drill' || S.phase === 'dialogue' || S.phase === 'card') {
     S.lines = buildLines(L()); S.lineIdx = 0; S.ch = 0; S.lineStartT = null;
@@ -6289,7 +6549,7 @@ function fit(obj, sel) {
   cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
   obj.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-function resize() { if (S.hangarOpen) requestAnimationFrame(() => fit(hgShip, '#hgShip')); if (S.mapOpen) requestAnimationFrame(() => fit(MAP, '#mapCanvas')); requestAnimationFrame(updatePads); if (document.getElementById('sideFace')) fit(sideFace, '#sideFace'); fit(view, '#view'); fit(face, '#face'); initStars(); if (S.phase === 'intro' || S.phase === 'hub') resizeCine(); }
+function resize() { if (S.hangarOpen) requestAnimationFrame(() => fit(hgShip, '#hgShip')); if (S.mapOpen) requestAnimationFrame(() => fit(MAP, '#mapCanvas')); requestAnimationFrame(updatePads); if (document.getElementById('cockpitHud')) fit(hudCv, '#cockpitHud'); if (document.getElementById('sideFace')) fit(sideFace, '#sideFace'); fit(view, '#view'); fit(face, '#face'); initStars(); if (S.phase === 'intro' || S.phase === 'hub') resizeCine(); }
 window.addEventListener('resize', resize);
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => resize()); ro.observe($('#view')); ro.observe($('#face')); }
 
@@ -6320,6 +6580,7 @@ function loop(now) {
   const target = targetPowers();
   for (let i = 0; i < 5; i++) view.pw[i] += (target[i] - view.pw[i]) * 0.05;
   drawView(now, view.pw);
+  drawCockpitHud(now);
   const bossActive = S.phase === 'combat' && C.boss && (now < (S.bossReactUntil || 0) || C.boss.phase === 2 || S.speaker === 'vex');
   const faceMode = S.phase === 'decrypt' ? 'unknown' : ((bossActive || S.speaker === 'vex') ? enemyMode() : S.speaker);
   const faceTalk = bossActive ? (S.speaking && S.speaker === 'vex') : S.speaking;
