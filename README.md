@@ -1,6 +1,6 @@
 # KeyQuest: Starfighter Edition
 
-> **Story mode** — open [`story.html`](story.html). **Act 1 · Cold Boot**: wake a dark ship and type its five systems back online with ORA, the ship AI (home row, no timer). **Act 2 · First Contact**: Commander Vex attacks — decrypt his transmissions before the signal fades, then type the words on his raiders to shoot them down (top-row keys R U E I W O P Q). EN and UA tracks. `index.html` is the original Starfighter build.
+> **Story mode** — open [`story.html`](story.html). A 4-act, 19-level touch-typing campaign following the 15-lesson TypingStudy.com progression and drill arc (Locate → Key Pairs → Clusters → Doubled Words → Word Drills → Blind Drill → Text Drill → Decrypt & Combat) in both EN (QWERTY) and UA (ЙЦУКЕН): **Act 1 · Cold Boot** (home row), **Act 2 · First Contact** (E/I, R/U, W/O, C/N, `,`/`.`), **Act 3 · Cipher War** (opposite-hand Shift capitals, V/M, T/Y, G/H/`'`/`"`, Q/P), and **Act 4 · Admiral's Armada** (X/B, Z/`?`/`:`/`<`/`>`/`/`, Numbers `1–0`, and all Symbols). `index.html` is the original Starfighter build.
 
 A single-file, browser-based typing trainer that turns touch typing into a space shooter. Type English or Ukrainian words to fire weapons at an incoming armada, while a vinyl-style synth soundtrack speeds up and slows down with your typing tempo.
 
