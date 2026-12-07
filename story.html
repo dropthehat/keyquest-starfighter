@@ -360,12 +360,14 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--seam); border-bottom-w
 .cine-title.big { font-family: var(--f-display); text-align: center; font-size: clamp(34px, 6vw, 64px); letter-spacing: .3em; min-height: 0; color: #cfdbe4; text-shadow: none; }
 .cine-face { width: min(44vw, 240px); aspect-ratio: 20 / 16; display: none; }
 .cinema.ora .cine-face, .cinema.setup .cine-face { display: block; }
-.cinema.ora .cine-title, .cinema.setup .cine-title { font-family: var(--f-crt); font-weight: 400; text-transform: none; letter-spacing: .02em; font-size: clamp(24px, 3vw, 36px); line-height: 1.15;
+.cinema.setup .cine-inner { padding: 38px max(16px, env(safe-area-inset-right, 0px)) 36px max(16px, env(safe-area-inset-left, 0px)); gap: 10px; }
+.cinema.setup .cine-face { width: min(28vw, 148px); }
+.cinema.ora .cine-title, .cinema.setup .cine-title { font-family: var(--f-crt); font-weight: 400; text-transform: none; letter-spacing: .02em; font-size: clamp(22px, 2.7vw, 32px); line-height: 1.15;
   color: var(--phos); text-shadow: 0 0 10px rgba(255,181,71,.6); width: min(84vw, 760px); min-height: 0; }
 .cine-sub { font-family: var(--f-display); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: -10px; text-wrap: balance; }
-.hub-card, .setup-card { width: min(92vw, 560px); padding: 18px 22px; border-radius: 12px; border: 1px solid rgba(111,240,168,.28);
+.hub-card, .setup-card { width: min(94vw, 620px); padding: 14px 20px; border-radius: 12px; border: 1px solid rgba(111,240,168,.28);
   background: radial-gradient(ellipse at 50% 0%, rgba(12,34,22,.82) 0%, rgba(6,11,9,.9) 85%);
-  box-shadow: 0 0 0 4px rgba(10,15,20,.9), 0 20px 60px rgba(0,0,0,.65); display: grid; gap: 14px; text-align: left; }
+  box-shadow: 0 0 0 4px rgba(10,15,20,.9), 0 20px 60px rgba(0,0,0,.65); display: grid; gap: 10px; text-align: left; }
 .hub-pilot { display: flex; align-items: center; gap: 12px; }
 .hub-pilot h3 { margin: 0; font-family: var(--f-display); font-size: 20px; letter-spacing: .12em; color: #fff; }
 .hub-pilot small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -379,14 +381,39 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--seam); border-bottom-w
 .hub-primary:hover { background: rgba(111,240,168,.26); box-shadow: 0 0 28px rgba(111,240,168,.38); }
 .hub-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
 .hub-actions .row-l { display: flex; flex-wrap: wrap; gap: 6px; }
+.hub-depth { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.08); }
 .setup-row { display: grid; gap: 6px; }
 .setup-lbl { font-family: var(--f-display); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.setup-card .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
 .setup-card .cine-name { display: flex; justify-content: flex-start; border-bottom-color: rgba(255,181,71,.5); padding: 2px 6px 4px; }
 .setup-card .cine-name input { text-align: left; width: 100%; font-size: clamp(24px, 3vw, 32px); }
+.badge-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.badge-prev { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--pcol, var(--live)) 60%, transparent);
+  background: rgba(6,12,15,.88); font-family: var(--f-display); font-size: 12px; letter-spacing: .1em; color: #fff;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pcol, var(--live)) 25%, transparent); }
+.setup-note { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.pace-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pace-opt { display: grid; gap: 3px; align-content: start; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--seam);
+  background: rgba(7,12,16,.85); text-align: left; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+.pace-opt .ptop { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.pace-opt b { font-family: var(--f-display); font-size: 13px; letter-spacing: .12em; color: #e6ffee; }
+.pace-opt em { font-style: normal; font-family: var(--f-mono); font-size: 10px; color: var(--muted); white-space: nowrap; }
+.pace-opt small { font-size: 11px; line-height: 1.3; color: var(--muted); text-wrap: pretty; }
+.pace-opt:hover { border-color: rgba(111,240,168,.55); }
+.pace-opt.on { border-color: var(--live); background: rgba(16,44,30,.65); box-shadow: 0 0 18px rgba(111,240,168,.2); }
+.pace-opt.mar.on { border-color: var(--phos); background: rgba(46,32,12,.72); box-shadow: 0 0 18px rgba(255,181,71,.25); }
+.pace-opt.mar.on b { color: var(--phos); }
+.depth-wrap { display: inline-flex; align-items: center; gap: 5px; }
+.depth-lbl { font-family: var(--f-display); font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.seg.mini-seg button { padding: 4px 8px; font-size: 10px; letter-spacing: .1em; }
+.seg.mini-seg button.mar.on { color: var(--phos); box-shadow: inset 0 -2px 0 var(--phos); }
 .swatches { display: flex; gap: 10px; align-items: center; }
 .swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; background: var(--sw); box-shadow: 0 0 10px color-mix(in srgb, var(--sw) 45%, transparent); transition: transform .12s, border-color .12s; }
 .swatch.on { border-color: #fff; transform: scale(1.14); box-shadow: 0 0 14px var(--sw); }
-.pilot-btn { display: inline-flex; align-items: center; gap: 7px; color: var(--text); }
+.pilot-btn { display: inline-flex; align-items: center; gap: 7px; color: var(--text);
+  border-color: color-mix(in srgb, var(--pcol, var(--live)) 50%, var(--seam));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--pcol, var(--live)) 65%, transparent); }
 .pdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--pcol, var(--live)); box-shadow: 0 0 8px var(--pcol, var(--live)); flex: none; }
 .pr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
 .pr-card { display: grid; gap: 8px; padding: 12px 14px; border-radius: 10px; border: 1px solid #1d2a24; background: rgba(0,0,0,.35); }
@@ -402,7 +429,7 @@ kbd { font-family: var(--f-mono); border: 1px solid var(--seam); border-bottom-w
 .pr-rename input:focus { border-color: var(--phos); }
 .pr-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(96,255,150,.18); }
 .pr-msg { margin-left: auto; font-size: 12px; color: var(--phos); }
-@media (max-width: 560px) { .hub-stats { grid-template-columns: 1fr 1fr; } .pr-msg { margin-left: 0; width: 100%; } }
+@media (max-width: 560px) { .hub-stats { grid-template-columns: 1fr 1fr; } .pace-grid { grid-template-columns: 1fr; } .pr-msg { margin-left: 0; width: 100%; } }
 .cine-name { display: none; justify-content: center; align-items: baseline; gap: .4em; font-family: var(--f-crt); font-size: clamp(26px, 3.2vw, 40px); color: #fff;
   border-bottom: 1px solid rgba(255,181,71,.4); padding: 0 12px 4px; }
 .cinema.naming .cine-name { display: flex; }
@@ -497,7 +524,7 @@ body.low-hull .ambient { opacity: 1; animation: redAlert 1.1s ease-in-out infini
 body.low-hull .viewport .glass { box-shadow: inset 0 0 55px rgba(255,60,56,.34), inset 0 0 0 3px #000, 0 0 0 4px #4a1414, 0 0 28px rgba(255,70,60,.4); }
 body.low-hull .systems { box-shadow: 0 0 0 1px rgba(255,70,60,.65), 0 0 24px rgba(255,70,60,.22), 0 8px 20px rgba(0,0,0,.35); }
 .hud-cluster { position: relative; border-radius: 9px; border: 1px solid rgba(111,240,168,.2); background: radial-gradient(ellipse at 50% 0%, #091510 0%, #030706 85%);
-  box-shadow: inset 0 0 18px rgba(0,0,0,.85); height: 96px; margin-bottom: 4px; overflow: hidden; }
+  box-shadow: inset 0 0 18px rgba(0,0,0,.85); height: 82px; margin-bottom: 4px; overflow: hidden; }
 .hud-cluster::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
 .hud-cluster canvas { display: block; width: 100%; height: 100%; }
 @keyframes redAlert {
@@ -725,6 +752,7 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
 .log-done .log-full span { color: var(--muted); }
 @media (max-width: 1340px) { .brand .leds { display: none; } .brand .act { font-size: 11px; letter-spacing: .1em; } .controls { gap: 6px; } }
 @media (max-width: 1260px) { .brand .act { display: none; } }
+@media (max-width: 1140px) { #deckHint { display: none; } }
 </style>
 
 <div class="app">
@@ -768,7 +796,7 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
   <section class="deck plate">
     <div class="deck-head">
       <span class="tag" id="deckLabel">Control deck</span>
-      <span class="deck-right"><span class="label" id="deckHint">Space continues · Tab restarts the line</span><button class="btn mini" id="depthBtn">FULL</button><button class="btn mini" id="paceBtn">PACE: OFF</button><button class="btn mini" id="heatBtn">HEATMAP</button><button class="btn mini" id="handsBtn">HANDS ON</button><button class="btn mini" id="kbBtn">HIDE KEYBOARD</button></span>
+      <span class="deck-right"><span class="label" id="deckHint">Space continues · Tab restarts the line</span><span class="depth-wrap"><span class="depth-lbl" id="depthLbl">DEPTH</span><span class="seg mini-seg" role="group" aria-label="Lesson depth"><button type="button" id="depthQuick">FAST</button><button type="button" id="depthFull">FULL</button><button type="button" id="depthMar" class="mar">MARATHON</button></span></span><button class="btn mini" id="paceBtn">PACE: OFF</button><button class="btn mini" id="heatBtn">HEATMAP</button><button class="btn mini" id="handsBtn">HANDS ON</button><button class="btn mini" id="kbBtn">HIDE KEYBOARD</button></span>
     </div>
     <div class="kb-scroll"><div class="kb-wrap" id="kbWrap"><div class="kb" id="kb"></div><svg class="reach" id="reach"></svg><div class="pads" id="pads"></div><div class="blind-mask" id="blindMask"><span>BLIND DRILL · TRUST YOUR FINGERS</span></div></div></div>
     <div class="fingers" id="fingers"></div>
@@ -865,8 +893,8 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
       <div class="setup-card" id="setupCard" hidden>
         <div class="setup-row"><span class="setup-lbl" id="setupLangLbl">LANGUAGE</span><div class="seg"><button type="button" id="setupEN">EN · QWERTY</button><button type="button" id="setupUK">UA · ЙЦУКЕН</button></div></div>
         <div class="setup-row"><span class="setup-lbl" id="setupCallLbl">CALLSIGN</span><div class="cine-name"><span class="pr">&gt;</span><input id="nameInput" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Your name"></div></div>
-        <div class="setup-row"><span class="setup-lbl" id="setupBadgeLbl">PILOT BADGE</span><div class="swatches" id="setupBadges"></div></div>
-        <div class="setup-row"><span class="setup-lbl" id="setupPaceLbl">LESSON DEPTH</span><div class="seg"><button type="button" id="setupPaceQuick">FAST</button><button type="button" id="setupPaceFull">FULL</button><button type="button" id="setupPaceMar">MARATHON</button></div></div>
+        <div class="setup-row"><span class="setup-lbl" id="setupBadgeLbl">PILOT BADGE</span><div class="badge-row"><div class="swatches" id="setupBadges"></div><span class="badge-prev" id="badgePrev"><i class="pdot" id="badgePrevDot"></i><b id="badgePrevName">ENGINEER</b></span></div><span class="setup-note" id="setupBadgeNote"></span></div>
+        <div class="setup-row"><span class="setup-lbl" id="setupPaceLbl">LESSON DEPTH</span><div class="pace-grid"><button type="button" class="pace-opt" id="setupPaceQuick"><span class="ptop"><b>FAST</b><em>~1 min</em></span><small>Quick warm-up + story</small></button><button type="button" class="pace-opt" id="setupPaceFull"><span class="ptop"><b>FULL</b><em>Balanced</em></span><small>All drill stages + skip</small></button><button type="button" class="pace-opt mar" id="setupPaceMar"><span class="ptop"><b>MARATHON</b><em>Extended</em></span><small>Long prose endurance</small></button></div><span class="setup-note" id="setupPaceNote"></span></div>
         <button type="button" class="hub-primary" id="setupGoBtn">LAUNCH MISSION ↵</button>
       </div>
       <div class="cine-hint" id="cineHint"></div>
@@ -1087,8 +1115,16 @@ const PROF_T = {
     welcomeBack: 'Welcome back, {name}. Resuming at step {a}/{b}.',
     setupLang: 'LANGUAGE',
     setupCall: 'CALLSIGN',
-    setupBadge: 'PILOT BADGE',
+    setupBadge: 'PILOT BADGE & SHIP COLOR',
+    badgeHint: 'Marks your pilot button, Crew Manifest, Star Map beacon, and ARGO-7 cockpit canopy.',
     setupPace: 'LESSON DEPTH',
+    depthLbl: 'DEPTH',
+    paceHint: 'Switch anytime from the Control Deck bar during gameplay.',
+    paceCards: {
+      quick: { meta: '1 line / stage', desc: 'Fast tour for warming up or jumping straight into starfighter combat.' },
+      full: { meta: 'Balanced', desc: 'Every core typing stage with Fast-Track skip if you hit ≥ 28 WPM cleanly.' },
+      marathon: { meta: 'Full endurance', desc: 'Extra drills + long multi-sentence prose with no Fast-Track skip.' }
+    },
     launch: 'LAUNCH MISSION ↵',
     gauntlet: '⚡ HYPERDRIVE GAUNTLET',
     gauntletBest: 'Gauntlet Best',
@@ -1128,8 +1164,16 @@ const PROF_T = {
     welcomeBack: 'З поверненням, {name}. Продовжуємо з кроку {a}/{b}.',
     setupLang: 'МОВА / РОЗКЛАДКА',
     setupCall: 'ПОЗИВНИЙ',
-    setupBadge: 'ЗНАЧОК ПІЛОТА',
+    setupBadge: 'КОЛІР ПІЛОТА І КОРАБЛЯ',
+    badgeHint: 'Відображається у кнопці пілота, реєстрі, на Зоряній карті та кабіні АРГО-7.',
     setupPace: 'ГЛИБИНА УРОКІВ',
+    depthLbl: 'ГЛИБИНА',
+    paceHint: 'Можна перемкнути будь-коли на панелі керування під час гри.',
+    paceCards: {
+      quick: { meta: '1 рядок / етап', desc: 'Швидка розминка, щоб швидше перейти до дешифрування та боїв.' },
+      full: { meta: 'Баланс', desc: 'Усі етапи тренування з прискоренням за чистий ритм ≥ 28 WPM.' },
+      marathon: { meta: 'Витривалість', desc: 'Додаткові вправи й довгі тексти без автопропуску етапів.' }
+    },
     launch: 'ЗАПУСК МІСІЇ ↵',
     gauntlet: '⚡ ГІПЕРДРАЙВ-ВИПРОБУВАННЯ',
     gauntletBest: 'Рекорд випробування',
@@ -2125,10 +2169,12 @@ function drawStatus(ctx, now, pw) {
     ctx.setLineDash(off(3) ? [4, 4] : []); line(ctx, [[bx, by], [tx, ty]]);
     ctx.beginPath(); ctx.arc(tx, ty, .28 * s, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); ctx.setLineDash([]);
     if (on(3)) { const k = (now % 1200) / 1200; ctx.strokeStyle = G(1 - k); ctx.beginPath(); ctx.arc(tx, ty - .1 * s, (.35 + k * .7) * s, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke(); ctx.strokeStyle = G(.95); } }
-  // navigation: cockpit window
-  { ctx.setLineDash(off(4) ? [4, 4] : []);
+  // navigation: cockpit window (tinted with Pilot Badge color once online)
+  { const bCol = S.badge || BADGES[0];
+    ctx.setLineDash(off(4) ? [4, 4] : []);
+    if (on(4)) fillPoly(ctx, [P(8.75, 1.55), P(9.5, 1.85), P(9.5, 2.15), P(8.75, 2.45)], bCol, 0.38);
     line(ctx, [P(8.75, 1.55), P(9.5, 1.85), P(9.5, 2.15), P(8.75, 2.45), P(8.75, 1.55)]); ctx.setLineDash([]);
-    if (on(4) && Math.floor(now / 600) % 2) { const [cx, cy] = P(9.1, 2); ctx.fillStyle = G(); ctx.fillRect(cx - 2, cy - 2, 4, 4); } }
+    if (on(4) && Math.floor(now / 600) % 2) { const [cx, cy] = P(9.1, 2); ctx.fillStyle = bCol; ctx.fillRect(cx - 2, cy - 2, 4, 4); } }
 
   drawUpgrades(ctx, P, s, now, false);
   // a system snapping into place: flash ring + sparks + clunk; record clickable module hitboxes
@@ -2588,7 +2634,13 @@ function drawTarget(ctx, now) {
   const hullPts = [[cn.x, cn.y - 22 + rec], [cn.x + 9, cn.y - 6 + rec], [cn.x + 34, cn.y + 14 + rec], [cn.x + 16, cn.y + 16 + rec], [cn.x + 10, cn.y + 11 + rec], [cn.x - 10, cn.y + 11 + rec], [cn.x - 16, cn.y + 16 + rec], [cn.x - 34, cn.y + 14 + rec], [cn.x - 9, cn.y - 6 + rec], [cn.x, cn.y - 22 + rec]];
   fillPoly(ctx, hullPts, fighterCol, 0.16);
   line(ctx, hullPts);
-  line(ctx, [[cn.x, cn.y - 13 + rec], [cn.x + 4, cn.y - 3 + rec], [cn.x, cn.y + 4 + rec], [cn.x - 4, cn.y - 3 + rec], [cn.x, cn.y - 13 + rec]]);
+  const canopyPts = [[cn.x, cn.y - 13 + rec], [cn.x + 4, cn.y - 3 + rec], [cn.x, cn.y + 4 + rec], [cn.x - 4, cn.y - 3 + rec], [cn.x, cn.y - 13 + rec]];
+  const badgeCol = S.badge || BADGES[0];
+  fillPoly(ctx, canopyPts, badgeCol, 0.65);
+  ctx.save(); ctx.strokeStyle = badgeCol; ctx.lineWidth = 1.6;
+  line(ctx, canopyPts);
+  ctx.restore();
+  ctx.strokeStyle = fighterCol; ctx.lineWidth = 2;
   [-11, 11].forEach(ox => {
     const fl = 6 + S.cadence * 10 + (C.heat || 0) * 6 + Math.random() * 4;
     ctx.save(); ctx.strokeStyle = C.over ? '#ffffff' : HOT(.8); ctx.lineWidth = 1.5;
@@ -3451,9 +3503,11 @@ function renderChrome() {
   $('#hangarBtn').innerHTML = `${esc(hg('title'))} · ⚙${S.parts}${hangarNews() ? `<i class="badge">${esc(hg('newBadge'))}</i>` : ''}`;
   $('#kbBtn').textContent = (S.lang === 'uk' ? ['СХОВАТИ КЛАВІАТУРУ', 'ПОКАЗАТИ КЛАВІАТУРУ'] : ['HIDE KEYBOARD', 'SHOW KEYBOARD'])[S.kb ? 0 : 1];
   $('#handsBtn').textContent = (S.lang === 'uk' ? ['РУКИ УВІМК', 'РУКИ ВИМК'] : ['HANDS ON', 'HANDS OFF'])[S.hands ? 0 : 1];
-  $('#depthBtn').textContent = S.drillPace === 'quick' ? t('depthQuick') : S.drillPace === 'marathon' ? t('depthMarathon') : t('depthFull');
-  $('#depthBtn').style.borderColor = S.drillPace === 'marathon' ? 'var(--phos)' : '';
-  $('#depthBtn').style.color = S.drillPace === 'marathon' ? 'var(--phos)' : '';
+  $('#depthLbl').textContent = pt('depthLbl');
+  const pc = pt('paceCards');
+  $('#depthQuick').textContent = t('depthQuick'); $('#depthQuick').classList.toggle('on', S.drillPace === 'quick'); $('#depthQuick').title = pc.quick.desc;
+  $('#depthFull').textContent = t('depthFull'); $('#depthFull').classList.toggle('on', S.drillPace === 'full'); $('#depthFull').title = pc.full.desc;
+  $('#depthMar').textContent = t('depthMarathon'); $('#depthMar').classList.toggle('on', S.drillPace === 'marathon'); $('#depthMar').title = pc.marathon.desc;
   $('#paceBtn').textContent = `${t('paceLabel')}: ${S.paceWpm ? S.paceWpm : t('paceOff')}`;
   $('#heatBtn').textContent = S.heatmap ? t('heatOn') : t('heatOff');
   $('#heatBtn').style.borderColor = S.heatmap ? 'var(--live)' : '';
@@ -3461,7 +3515,9 @@ function renderChrome() {
   $('#langEN').classList.toggle('on', S.lang === 'en');
   $('#langUK').classList.toggle('on', S.lang === 'uk');
   $('#pilotName').textContent = S.name || INTRO_HINT[S.lang].defName;
-  const pd = $('#pilotDot'); if (pd) pd.style.setProperty('--pcol', S.badge || BADGES[0]);
+  const bCol = S.badge || BADGES[0];
+  const pd = $('#pilotDot'); if (pd) pd.style.setProperty('--pcol', bCol);
+  const pb = $('#pilotBtn'); if (pb) pb.style.setProperty('--pcol', bCol);
   document.documentElement.lang = S.lang === 'uk' ? 'uk' : 'en';
   MONO = S.lang === 'uk' ? '"Pixelify Sans", "IBM Plex Mono", monospace' : '"VT323", "Pixelify Sans", "IBM Plex Mono", monospace';
   const A = ACTS[a], leds = $('#leds');
@@ -5283,7 +5339,8 @@ function renderHub() {
         <button type="button" class="btn mini" id="hubReplay">${esc(pt('replayIntro'))}</button>
       </div>
       <div class="seg"><button type="button" id="hubEN" class="${S.lang === 'en' ? 'on' : ''}">EN</button><button type="button" id="hubUK" class="${S.lang === 'uk' ? 'on' : ''}">UA</button></div>
-    </div>`;
+    </div>
+    <div class="hub-depth"><span class="depth-lbl">${esc(pt('depthLbl'))}</span><div class="seg mini-seg"><button type="button" id="hubPaceQuick" class="${S.drillPace === 'quick' ? 'on' : ''}">${esc(t('depthQuick'))}</button><button type="button" id="hubPaceFull" class="${S.drillPace === 'full' ? 'on' : ''}">${esc(t('depthFull'))}</button><button type="button" id="hubPaceMar" class="mar ${S.drillPace === 'marathon' ? 'on' : ''}">${esc(t('depthMarathon'))}</button></div></div>`;
   $('#hubContinue').onclick = () => { initAudio(); continueFromHub(); };
   $('#hubGauntlet').onclick = () => {
     initAudio();
@@ -5297,6 +5354,9 @@ function renderHub() {
   $('#hubReplay').onclick = () => { initAudio(); openIntro({ isNew: false }); };
   $('#hubEN').onclick = () => { S.lang = 'en'; save(); renderChrome(); renderHub(); };
   $('#hubUK').onclick = () => { S.lang = 'uk'; save(); renderChrome(); renderHub(); };
+  $('#hubPaceQuick').onclick = () => { sfx.key(); setDrillPace('quick', false); renderHub(); };
+  $('#hubPaceFull').onclick = () => { sfx.key(); setDrillPace('full', false); renderHub(); };
+  $('#hubPaceMar').onclick = () => { sfx.key(); setDrillPace('marathon', false); renderHub(); };
 }
 function continueFromHub() {
   if (S.phase !== 'hub') return;
@@ -5348,20 +5408,31 @@ function titleSwell(alert) {
   vox(master, 'sine', alert ? 1318 : 1760, t + 0.1, 2.2, 0.006, 1.2);
 }
 function renderSetupCard() {
+  const bCol = S.badge || BADGES[0];
+  const liveName = ($('#nameInput').value || '').trim() || S.name || INTRO_HINT[S.lang].defName;
   $('#setupLangLbl').textContent = pt('setupLang');
   $('#setupCallLbl').textContent = pt('setupCall');
   $('#setupBadgeLbl').textContent = pt('setupBadge');
+  $('#setupBadgeNote').textContent = pt('badgeHint');
+  $('#badgePrev').style.setProperty('--pcol', bCol);
+  $('#badgePrevName').textContent = liveName.toUpperCase();
   $('#setupPaceLbl').textContent = pt('setupPace');
-  $('#setupPaceQuick').textContent = t('depthQuick');
-  $('#setupPaceFull').textContent = t('depthFull');
-  $('#setupPaceMar').textContent = t('depthMarathon');
-  $('#setupPaceQuick').classList.toggle('on', S.drillPace === 'quick');
-  $('#setupPaceFull').classList.toggle('on', S.drillPace === 'full');
-  $('#setupPaceMar').classList.toggle('on', S.drillPace === 'marathon');
+  $('#setupPaceNote').textContent = pt('paceHint');
+  const pc = pt('paceCards');
+  const fillPace = (id, key, title) => {
+    const el = $(id);
+    el.querySelector('b').textContent = title;
+    el.querySelector('em').textContent = pc[key].meta;
+    el.querySelector('small').textContent = pc[key].desc;
+    el.classList.toggle('on', S.drillPace === key);
+  };
+  fillPace('#setupPaceQuick', 'quick', t('depthQuick'));
+  fillPace('#setupPaceFull', 'full', t('depthFull'));
+  fillPace('#setupPaceMar', 'marathon', t('depthMarathon'));
   $('#setupGoBtn').textContent = pt('launch');
   $('#setupEN').classList.toggle('on', S.lang === 'en');
   $('#setupUK').classList.toggle('on', S.lang === 'uk');
-  $('#setupBadges').innerHTML = BADGES.map(col => `<button type="button" class="swatch ${(S.badge || BADGES[0]) === col ? 'on' : ''}" data-col="${col}" style="--sw:${col}" aria-label="Badge"></button>`).join('');
+  $('#setupBadges').innerHTML = BADGES.map(col => `<button type="button" class="swatch ${bCol === col ? 'on' : ''}" data-col="${col}" style="--sw:${col}" aria-label="Badge"></button>`).join('');
   $('#setupBadges').querySelectorAll('.swatch').forEach(b => {
     b.onclick = () => { sfx.key(); S.badge = b.dataset.col; renderSetupCard(); renderChrome(); };
   });
@@ -5809,7 +5880,7 @@ function drawStarMap(now) {
   MAP.nodes.forEach(n => {
     const a = actOf(n.i), col = MAP_COLS[a], done = S.done[S.lang][n.i] > 0, isCur = n.i === S.lvl, isHov = n.i === MAP.hover, isBoss = [9, 14, 18].includes(n.i);
     if (isCur || isHov) {
-      c.strokeStyle = `rgba(${col},${0.55 + 0.35 * Math.sin(now * 0.008)})`; c.lineWidth = 1.6;
+      c.strokeStyle = isCur ? (S.badge || BADGES[0]) : `rgba(${col},${0.55 + 0.35 * Math.sin(now * 0.008)})`; c.lineWidth = isCur ? 2.2 : 1.6;
       c.beginPath(); c.arc(n.x, n.y, n.r + 6, 0, Math.PI * 2); c.stroke();
     }
     c.fillStyle = done ? `rgb(${col})` : (isCur ? '#ffffff' : 'rgba(20,28,36,0.95)');
@@ -5820,7 +5891,7 @@ function drawStarMap(now) {
     c.fill(); c.stroke();
     const rk = (S.ranks && S.ranks[S.lang] && S.ranks[S.lang][n.i]) || '';
     if (rk) { c.font = `bold 11px "IBM Plex Mono", monospace`; c.fillStyle = rk === 'S' ? '#fde047' : '#e6ffee'; c.textAlign = 'center'; c.fillText(rk, n.x, n.y - n.r - 7); }
-    if (isCur) { c.font = `10px "Chakra Petch", "Tektur", sans-serif`; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('▲ ARGO', n.x, n.y + n.r + 14); }
+    if (isCur) { c.font = `700 10px "Chakra Petch", "Tektur", sans-serif`; c.fillStyle = S.badge || BADGES[0]; c.textAlign = 'center'; c.fillText('▲ ARGO', n.x, n.y + n.r + 14); }
   });
 }
 $('#mapCanvas').addEventListener('mousemove', (e) => {
@@ -5855,6 +5926,10 @@ $('#setupPaceQuick').onclick = () => { sfx.key(); S.drillPace = 'quick'; renderS
 $('#setupPaceFull').onclick = () => { sfx.key(); S.drillPace = 'full'; renderSetupCard(); renderChrome(); };
 $('#setupPaceMar').onclick = () => { sfx.key(); S.drillPace = 'marathon'; renderSetupCard(); renderChrome(); };
 $('#setupGoBtn').onclick = () => { initAudio(); confirmSetup(); };
+$('#nameInput').addEventListener('input', () => {
+  const bn = $('#badgePrevName');
+  if (bn) bn.textContent = (($('#nameInput').value || '').trim() || INTRO_HINT[S.lang].defName).toUpperCase();
+});
 $('#nameInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); initAudio(); confirmSetup(); }
 });
@@ -6078,17 +6153,22 @@ $('#popup').onclick = () => closePopup();
 $('#musicBtn').onclick = (e) => { e.currentTarget.blur(); initAudio(); S.music = !S.music; save(); renderChrome(); };
 $('#kbBtn').onclick = (e) => { e.currentTarget.blur(); S.kb = !S.kb; save(); renderChrome(); requestAnimationFrame(resize); };
 $('#handsBtn').onclick = (e) => { e.currentTarget.blur(); S.hands = !S.hands; save(); renderChrome(); renderKeyboard(); };
-$('#depthBtn').onclick = (e) => {
-  e.currentTarget.blur(); initAudio(); sfx.key();
-  const order = ['quick', 'full', 'marathon'];
-  S.drillPace = order[(order.indexOf(S.drillPace) + 1) % order.length];
+function setDrillPace(pace, announce = false) {
+  S.drillPace = pace;
   save();
   if (S.phase === 'drill' || S.phase === 'dialogue' || S.phase === 'card') {
     S.lines = buildLines(L()); S.lineIdx = 0; S.ch = 0; S.lineStartT = null;
     if (S.phase === 'drill') lineRemark();
     renderAll();
   } else renderChrome();
-};
+  if (announce && typeof showLineToast === 'function') {
+    const lbl = pace === 'quick' ? t('depthQuick') : pace === 'marathon' ? t('depthMarathon') : t('depthFull');
+    showLineToast(`${pt('depthLbl')}: ${lbl} · ${S.lines.length}`, pace === 'marathon' ? '#ffb547' : '#6ff0a8');
+  }
+}
+$('#depthQuick').onclick = (e) => { e.currentTarget.blur(); initAudio(); sfx.key(); setDrillPace('quick', true); };
+$('#depthFull').onclick = (e) => { e.currentTarget.blur(); initAudio(); sfx.key(); setDrillPace('full', true); };
+$('#depthMar').onclick = (e) => { e.currentTarget.blur(); initAudio(); sfx.key(); setDrillPace('marathon', true); };
 $('#paceBtn').onclick = (e) => {
   e.currentTarget.blur(); initAudio(); sfx.key();
   const opts = [0, 25, 40, 60];
@@ -6551,7 +6631,7 @@ function fit(obj, sel) {
 }
 function resize() { if (S.hangarOpen) requestAnimationFrame(() => fit(hgShip, '#hgShip')); if (S.mapOpen) requestAnimationFrame(() => fit(MAP, '#mapCanvas')); requestAnimationFrame(updatePads); if (document.getElementById('cockpitHud')) fit(hudCv, '#cockpitHud'); if (document.getElementById('sideFace')) fit(sideFace, '#sideFace'); fit(view, '#view'); fit(face, '#face'); initStars(); if (S.phase === 'intro' || S.phase === 'hub') resizeCine(); }
 window.addEventListener('resize', resize);
-if (window.ResizeObserver) { const ro = new ResizeObserver(() => resize()); ro.observe($('#view')); ro.observe($('#face')); }
+if (window.ResizeObserver) { let roRaf = 0; const ro = new ResizeObserver(() => { if (!roRaf) roRaf = requestAnimationFrame(() => { roRaf = 0; resize(); }); }); ro.observe($('#view')); ro.observe($('#face')); }
 
 let lastNow = performance.now(), lastNoise = 0, lastSig = 0;
 function loop(now) {
