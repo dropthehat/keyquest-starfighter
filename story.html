@@ -700,6 +700,45 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
 /* audio toggles: one compact group */
 .audio-seg { display: inline-flex; gap: 4px; }
 .audio-seg .btn.off { opacity: .5; text-decoration: line-through; }
+/* warp-jump overlay & ending choices */
+.warp-overlay { position: fixed; inset: 0; z-index: 52; background: #02050a; display: grid; place-items: center; opacity: 0; transition: opacity .35s ease; }
+.warp-overlay.on { opacity: 1; }
+.warp-overlay canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.warp-txt { position: relative; z-index: 1; text-align: center; display: grid; gap: 10px; padding: 24px; }
+.warp-txt span { font-family: var(--f-display); font-size: 12px; letter-spacing: .34em; color: var(--phos); text-transform: uppercase; }
+.warp-txt h2 { margin: 0; font-family: var(--f-display); font-size: clamp(24px, 4.2vw, 46px); letter-spacing: .22em; color: #fff; text-wrap: balance;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--wcol, #6ff0a8) 75%, transparent); }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 4px 0; }
+.choice-btn { display: grid; gap: 3px; text-align: left; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(111,240,168,.35);
+  background: rgba(8,18,14,.85); cursor: pointer; min-width: 170px; transition: border-color .15s, transform .12s, box-shadow .15s; }
+.choice-btn:hover, .choice-btn.hit { border-color: var(--phos); transform: translateY(-1px); box-shadow: 0 0 14px rgba(255,181,71,.25); }
+.choice-btn .cw { font-family: var(--f-mono); font-size: 15px; font-weight: 700; letter-spacing: .12em; color: #cfe9d8; }
+.choice-btn .cw b.ok { color: var(--live); text-shadow: 0 0 8px var(--live); }
+.choice-btn small { font-size: 11px; color: var(--muted); }
+/* Roguelike Relics & Custom Mission Studio */
+.relic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+@media (max-width: 720px) { .relic-grid { grid-template-columns: 1fr; } }
+.relic-card { position: relative; display: grid; gap: 8px; align-content: start; padding: 14px 16px; border-radius: 10px;
+  border: 1px solid rgba(111,240,168,.35); background: radial-gradient(ellipse at 50% 0%, rgba(16,42,28,.75), rgba(5,10,8,.92));
+  color: var(--text); text-align: left; cursor: pointer; transition: border-color .15s, transform .14s, box-shadow .15s; }
+.relic-card:hover { border-color: #fde047; transform: translateY(-2px); box-shadow: 0 0 24px rgba(253,224,71,.28); }
+.relic-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.relic-ic { font-size: 24px; color: #fde047; text-shadow: 0 0 12px rgba(253,224,71,.5); }
+.relic-key { font-family: "IBM Plex Mono", monospace; font-size: 11px; padding: 2px 7px; border-radius: 5px;
+  border: 1px solid rgba(255,181,71,.45); background: rgba(255,181,71,.1); color: var(--phos); }
+.relic-card b { font-family: var(--f-display); font-size: 15px; letter-spacing: .08em; color: #eefaf3; }
+.relic-card small { font-size: 12px; line-height: 1.4; color: #b7d2c2; text-wrap: pretty; }
+.relic-stack { font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--live); letter-spacing: .1em; }
+.custom-packs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.custom-ta { width: 100%; min-height: 128px; resize: vertical; background: #050a0d; color: #dff8ea;
+  border: 1px solid rgba(111,240,168,.32); border-radius: 8px; padding: 10px 12px;
+  font-family: var(--f-mono); font-size: 14px; line-height: 1.45; outline: none; user-select: text; }
+.custom-ta:focus { border-color: var(--phos); box-shadow: 0 0 14px rgba(255,181,71,.2); }
+.custom-acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.custom-err { font-size: 12px; color: var(--alert); min-height: 16px; }
+.studio-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 9px; border: 1px solid rgba(80,220,255,.38);
+  background: linear-gradient(90deg, rgba(10,32,42,.65), rgba(12,24,18,.65)); margin-bottom: 4px; }
 /* reveal + spotlight for newly unlocked buttons */
 .reveal-btn:not([hidden]) { animation: btnIn .5s cubic-bezier(.2,1.4,.4,1) both; }
 @keyframes btnIn { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -729,6 +768,30 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
 .sw.dec-stripe::after { content: ''; position: absolute; left: 8%; right: 8%; top: 9px; height: 7px; border-top: 2px solid #60ff96; border-bottom: 2px solid #60ff96; }
 .sw.dec-flame::after { content: '≈≈≈'; position: absolute; right: 10px; top: 0; color: #ffbe5a; font-size: 18px; }
 .sw.dec-stars::after { content: '★★★★'; position: absolute; left: 10px; top: 3px; color: #60ff96; font-size: 14px; }
+.sw.tr { border: 1px solid rgba(255,255,255,.2); position: relative; overflow: hidden; }
+.sw.tr-plasma { background: linear-gradient(90deg, rgba(255,190,90,.12), rgba(255,190,90,.9)); }
+.sw.tr-ion { background: linear-gradient(90deg, rgba(80,220,255,.12), rgba(80,220,255,.95)); }
+.sw.tr-solar { background: linear-gradient(90deg, rgba(253,224,71,.12), rgba(255,150,55,.95)); }
+.sw.tr-prism { background: linear-gradient(90deg, #ff5f87, #fde047, #60ff96, #50dcff, #c084fc); }
+.sw.tr-void { background: linear-gradient(90deg, rgba(168,85,247,.15), rgba(192,132,252,.95)); }
+/* Debrief bigrams + PB badge + Medals */
+.bi-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.bi-pill { font-family: var(--f-mono); font-size: 11px; padding: 2px 7px; border-radius: 5px; border: 1px solid rgba(255,181,71,.42); background: rgba(255,181,71,.08); color: #ffdca6; }
+.pb-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 5px; font: 700 11px var(--f-display); letter-spacing: .12em; color: #191202; background: #fde047; box-shadow: 0 0 14px rgba(253,224,71,.45); }
+.hg-medals { display: grid; gap: 10px; }
+.medals-head { display: flex; justify-content: space-between; align-items: center; font: 700 12px var(--f-display); letter-spacing: .16em; color: var(--phos); text-transform: uppercase; }
+.medal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; max-height: 410px; overflow-y: auto; padding-right: 4px; }
+.medal-card { display: grid; grid-template-columns: 32px 1fr; gap: 8px; align-items: start; padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(116,131,143,.24); background: rgba(0,0,0,.34); opacity: .55; }
+.medal-card.earned { opacity: 1; border-color: rgba(253,224,71,.5); background: radial-gradient(ellipse at 20% 0%, rgba(46,38,10,.55), rgba(6,10,8,.85)); }
+.medal-ic { font-size: 22px; text-align: center; line-height: 1.1; filter: grayscale(1); }
+.medal-card.earned .medal-ic { filter: none; text-shadow: 0 0 10px rgba(253,224,71,.55); }
+.medal-card b { display: block; font: 700 12px var(--f-display); letter-spacing: .06em; color: #eafaf0; }
+.medal-card small { display: block; font-size: 11px; line-height: 1.3; color: var(--muted); margin-top: 2px; }
+.medal-toast { position: fixed; top: 58px; right: 18px; z-index: 75; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid rgba(253,224,71,.65); background: linear-gradient(135deg, rgba(24,20,6,.96), rgba(8,14,10,.96));
+  box-shadow: 0 12px 34px rgba(0,0,0,.7), 0 0 22px rgba(253,224,71,.25); animation: popIn .3s cubic-bezier(.2,1.3,.4,1); }
+.medal-toast b { display: block; font: 700 12px var(--f-display); letter-spacing: .12em; color: #fde047; }
+.medal-toast small { display: block; font-size: 12px; color: #e8fff1; }
 /* ship's logs */
 .lg-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 14px; }
 .lg { position: relative; display: grid; gap: 6px; align-content: start; padding: 12px 14px; border-radius: 9px; border: 1px solid #1d2a24; background: rgba(0,0,0,.35); }
@@ -768,7 +831,7 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
       <button class="btn" id="introBtn">INTRO</button>
       <button class="btn hangar-btn reveal-btn" id="hangarBtn" hidden>HANGAR</button>
       <button class="btn hangar-btn reveal-btn" id="logsBtn" hidden>LOGS</button>
-      <span class="audio-seg"><button class="btn mini" id="musicBtn" title="Music">♪</button><button class="btn mini" id="soundBtn" title="Sound effects">SFX</button><button class="btn mini" id="voiceBtn" title="Voice-over" hidden>VO</button></span>
+      <span class="audio-seg"><button class="btn mini" id="musicBtn" title="Music">♪</button><button class="btn mini" id="soundBtn" title="Sound effects">SFX</button><button class="btn mini" id="keySoundBtn" title="Key switch profile">SCIFI</button><button class="btn mini" id="voiceBtn" title="Voice-over" hidden>VO</button></span>
     </div>
     <div class="readout">
       <div><span>WPM</span><b id="rWpm">0</b></div>
@@ -810,7 +873,7 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
     <div class="hg-head"><h2 id="hgTitle">HANGAR</h2><span class="hg-parts" id="hgParts"></span><button class="btn" id="hgCloseBtn">✕</button></div>
     <div class="hg-grid">
       <section class="hg-ship"><span class="tag" id="hgShipTag"></span><canvas id="hgShip"></canvas><span class="tag" id="hgStatsTag"></span><div class="hg-stats" id="hgStats"></div></section>
-      <section class="hg-right"><div class="hg-tabs" id="hgTabs"></div><div class="hg-tree" id="hgTree"></div><div class="hg-paint" id="hgPaint" hidden></div><div class="hg-modes" id="hgModes" hidden></div></section>
+      <section class="hg-right"><div class="hg-tabs" id="hgTabs"></div><div class="hg-tree" id="hgTree"></div><div class="hg-paint" id="hgPaint" hidden></div><div class="hg-modes" id="hgModes" hidden></div><div class="hg-medals" id="hgMedals" hidden></div></section>
     </div>
     <div class="cine-hint" id="hgClose"></div>
   </div>
@@ -843,7 +906,30 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
     <div class="map-tip" id="mapTip"></div>
     <div class="pr-foot">
       <button class="btn gauntlet-btn" id="mapGauntletBtn">⚡ HYPERDRIVE GAUNTLET</button>
+      <button class="btn" id="mapDailyBtn" style="border-color:rgba(253,224,71,.5);color:#fde047">✦ DAILY RUN</button>
+      <button class="btn" id="mapCustomBtn" style="border-color:rgba(80,220,255,.45);color:#80eaff">📜 CUSTOM MISSION</button>
       <div class="cine-hint" id="mapClose" style="margin-left:auto"></div>
+    </div>
+  </div>
+</div>
+<div class="hangar" id="relicModal" hidden>
+  <div class="hg-in" style="max-width:780px">
+    <div class="hg-head"><h2 id="relicTitle">CHOOSE A RELIC</h2><span class="hg-parts" id="relicWaveTag"></span></div>
+    <div class="label" id="relicSub" style="color:var(--muted)">PRESS [1] [2] OR [3] — OR CLICK TO INSTALL</div>
+    <div class="relic-grid" id="relicGrid"></div>
+  </div>
+</div>
+<div class="hangar" id="customModal" hidden>
+  <div class="hg-in" style="max-width:740px">
+    <div class="hg-head"><h2 id="customTitle">CUSTOM MISSION STUDIO</h2><button class="btn" id="customCloseBtn" style="margin-left:auto">✕</button></div>
+    <div class="label" id="customSub" style="color:var(--muted)">PASTE ANY EN/UA TEXT OR PICK A PACK BELOW</div>
+    <div class="custom-packs" id="customPacks"></div>
+    <textarea class="custom-ta" id="customText" placeholder="Paste any paragraph, code snippet, lyrics, or vocabulary list..."></textarea>
+    <div class="custom-err" id="customErr"></div>
+    <div class="custom-acts">
+      <button type="button" class="btn" id="customGoDrill" style="border-color:var(--live);color:#eafff3">▶ PLAY AS DRILL</button>
+      <button type="button" class="btn gauntlet-btn" id="customGoCombat">⚡ PLAY AS STARFIGHTER WAVE</button>
+      <div class="cine-hint" id="customClose" style="margin-left:auto">Esc · close</div>
     </div>
   </div>
 </div>
@@ -863,6 +949,8 @@ body.sim-full .app, body.sim-type .app { grid-template-rows: max-content minmax(
     <div class="cine-hint" id="cardHint"></div>
   </div>
 </div>
+<div class="warp-overlay" id="warpOverlay" hidden><canvas id="warpCv"></canvas><div class="warp-txt"><span id="warpSub">HYPERSPACE JUMP</span><h2 id="warpTitle">ACT 2 · FIRST CONTACT</h2></div></div>
+<div class="medal-toast" id="medalToast" hidden></div>
 <div class="cinema" id="cinema" hidden>
   <div class="bar"></div>
   <div class="stage">
@@ -962,6 +1050,7 @@ const T = {
         enduranceTip:'Marathon endurance — smooth, steady rhythm all the way through.',
         doublesTip:'Type each word twice to lock the pattern into muscle memory.',
         flow:'FLOW', bestFlow:'Best Flow', weakKeys:'Weak keys', fixWeak:'Fix weak keys',
+        slowBi:'Slow bigrams', drillBi:'⚡ Drill weak bigrams', newPb:'✦ NEW PB', pbGhost:'PB GHOST', medalPop:'MEDAL UNLOCKED',
         paceLabel:'PACE', paceOff:'OFF', depthFull:'FULL', depthQuick:'FAST', depthMarathon:'MARATHON', heatOn:'HEATMAP: ON', heatOff:'HEATMAP',
         stageClear:'STAGE CLEAR', cleanLine:'CLEAN', hangarSoon:'Hangar opens after Reactor comes online.',
         fastTrack:'FAST-TRACK', bonusPursuit:'▶ BONUS PURSUIT', mapBtn:'MAP',
@@ -993,6 +1082,7 @@ const T = {
         enduranceTip:'Марафонна витривалість — рівний, впевнений ритм до самого кінця.',
         doublesTip:'Друкуй кожне слово двічі, щоб закріпити рух у мʼязовій памʼяті.',
         flow:'ПОТІК', bestFlow:'Макс. потік', weakKeys:'Слабкі клавіші', fixWeak:'Тренувати слабкі',
+        slowBi:'Повільні біграми', drillBi:'⚡ Тренувати слабкі біграми', newPb:'✦ НОВИЙ РЕКОРД', pbGhost:'ПРИВИД PB', medalPop:'МЕДАЛЬ ОТРИМАНО',
         paceLabel:'ТЕМП', paceOff:'ВИМК', depthFull:'ПОВНИЙ', depthQuick:'ШВИДКИЙ', depthMarathon:'МАРАФОН', heatOn:'КАРТА: УВІМК', heatOff:'КАРТА',
         stageClear:'ЕТАП ПРОЙДЕНО', cleanLine:'ЧИСТО', hangarSoon:'Ангар відкриється після запуску Реактора.',
         fastTrack:'ПРИСКОРЕННЯ', bonusPursuit:'▶ БОНУСНА ПОГОНЯ', mapBtn:'КАРТА',
@@ -1083,6 +1173,48 @@ const INTRO_HINT = {
   en: { start: 'Press Space to begin', next: 'Space ␣ continue', setup: 'Pick layout, callsign & badge · Enter ↵ to launch', defName: 'Engineer', skip: 'SKIP' },
   uk: { start: 'Натисни пробіл, щоб почати', next: 'Пробіл ␣ далі', setup: 'Обери розкладку, позивний і значок · Enter ↵ старт', defName: 'Інженер', skip: 'ПРОПУСТИТИ' }
 };
+/* ---------- Seeded PRNG, Roguelike Relics & Custom Packs ---------- */
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function hashDate(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a) {
+  return function () {
+    let t = a += 0x6D2B79F5;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const trRand = () => (S.tr && S.tr.rng) ? S.tr.rng() : Math.random();
+const isSimCombat = () => S.phase === 'train' && S.tr && (S.tr.mode === 'gauntlet' || S.tr.mode === 'customWave');
+const relicCount = (id) => (S.tr && S.tr.relics && S.tr.relics[id]) || 0;
+const RELICS = {
+  cryo:      { icon: '❄', en: ['Cryo Rounds', 'Shots chill raiders (-25% speed per stack).'], uk: ['Кріо-набої', 'Постріли сповільнюють ворогів (-25% швидкості).'] },
+  arc:       { icon: '⚡', en: ['Arc Splitter', 'Every kill arcs lightning to destroy a nearby target.'], uk: ['Дуговий розрядник', 'Кожне знищення бʼє блискавкою у сусідню ціль.'] },
+  vamp:      { icon: '♥', en: ['Vampiric Streak', 'Clean streak restores +1 shield faster & heals 1 shield now.'], uk: ['Вампірська серія', 'Чисті серії швидше відновлюють +1 щит (+1 щит зараз).'] },
+  nova2:     { icon: '✦', en: ['Twin Nova', '+80% faster Nova Burst charge per hit.'], uk: ['Подвійна Нова', '+80% до швидкості заряду Нова-імпульсу.'] },
+  overclock: { icon: '🔥', en: ['Overclock Barrel', '+50% faster cannon Overcharge heat build.'], uk: ['Розгін ствола', '+50% до швидкості нагріву перевантаження.'] },
+  magnet:    { icon: '🧲', en: ['Supply Magnet', 'Gold Supply Pods spawn twice as often between waves.'], uk: ['Магніт постачання', 'Золоті капсули постачання зʼявляються вдвічі частіше.'] },
+  chrono:    { icon: '⏳', en: ['Chrono Field', 'Slows all enemy ships and missiles by 18%.'], uk: ['Хроно-поле', 'Сповільнює всі ворожі кораблі й ракети на 18%.'] },
+  glass:     { icon: '💎', en: ['Glass Cannon', '2x score multiplier forever — but max shields capped at 1.'], uk: ['Кришталева гармата', '2x до всіх очок — але максимум щитів стає 1.'] },
+  rail5:     { icon: '⌁', en: ['Rail Mastery', 'Every 5th keystroke fires a screen-shaking Rail Beam!'], uk: ['Майстер рельси', 'Кожен 5-й постріл бʼє потужним рельсовим променем!'] },
+  nano:      { icon: '🛡', en: ['Nano Plating', 'Refreshes free 1-hit shield armor at the start of every wave.'], uk: ['Нано-броня', 'На початку кожної хвилі відновлює безкоштовний захисний щит.'] }
+};
+const CUSTOM_PACKS = [
+  { id: 'scifi', lang: 'en', title: 'Sci-Fi Bridge', text: 'Engines calibrated at orbital sector 7. Sensors detect ionized plasma trails beyond the asteroid belt. Engage warp thrusters when shields hold steady.' },
+  { id: 'code', lang: 'en', title: 'JS / Python Code', text: 'const scan = (nodes) => nodes.filter((n) => n.power > 0).map((n) => n.id); if (status === 200) return { ok: true, latency: 14 };' },
+  { id: 'pangram', lang: 'en', title: 'Speed Pangrams', text: 'Pack my box with five dozen liquor jugs. Sphinx of black quartz, judge my vow! Quick zephyrs blow, vexing daft Jim.' },
+  { id: 'nums', lang: 'en', title: 'Numbers & Ops', text: '2026-12-08 [Sector #4] temp=36.8C; velocity=14,890 km/s; power=(95+5)%; alert@port:8766 -> OK!' },
+  { id: 'uapoem', lang: 'uk', title: 'Українська поезія', text: 'Реве та стогне Дніпр широкий, сердитий вітер завива, додолу верби гне високі, горами хвилю підійма.' },
+  { id: 'uasci', lang: 'uk', title: 'Космічна місія', text: 'Корабель АРГО-7 тримає курс крізь туманність Оріона. Навігація в нормі, реактор працює на 100 відсотків, попереду зоряна брама.' }
+];
+
 const PROF_T = {
   en: {
     sub: 'ARGO-7 · CRYO BRIDGE & FLIGHT LOGBOOK',
@@ -1128,6 +1260,8 @@ const PROF_T = {
     launch: 'LAUNCH MISSION ↵',
     gauntlet: '⚡ HYPERDRIVE GAUNTLET',
     gauntletBest: 'Gauntlet Best',
+    dailyBtn: '✦ DAILY RUN',
+    customBtn: '📜 CUSTOM TEXT',
     justNow: 'just now',
     agoM: '{n}m ago',
     agoH: '{n}h ago',
@@ -1177,6 +1311,8 @@ const PROF_T = {
     launch: 'ЗАПУСК МІСІЇ ↵',
     gauntlet: '⚡ ГІПЕРДРАЙВ-ВИПРОБУВАННЯ',
     gauntletBest: 'Рекорд випробування',
+    dailyBtn: '✦ ЩОДЕННИЙ ЗАБІГ',
+    customBtn: '📜 СВІЙ ТЕКСТ',
     justNow: 'щойно',
     agoM: '{n} хв тому',
     agoH: '{n} год тому',
@@ -1200,12 +1336,15 @@ const S = {
   lines: [], lineIdx: 0, ch: 0, levelDone: false, ending: 0, speaker: 'ora',
   correct: 0, total: 0, startT: null, lastStars: 0, lastWpm: 0, lastAcc: 100, lastRank: '', lastScore: 0,
   msg: '', done: { en: blank(), uk: blank() }, ranks: { en: blankRank(), uk: blankRank() },
-  sound: true, music: true, hands: true, kb: true, played: [], parts: 0, up: blankUp(), hgTab: 'up', voice: true, pops: [], logsRead: [], paint: { phos: 'green', decal: 'none', owned: ['green', 'none'] }, train: {}, best: {}, seen: [], miss: null, cadence: 0, lastKey: 0,
+  sound: true, music: true, hands: true, kb: true, played: [], parts: 0, up: blankUp(), hgTab: 'up', voice: true, pops: [], logsRead: [], paint: { phos: 'green', decal: 'none', trail: 'plasma', owned: ['green', 'none', 'plasma'] }, train: {}, best: {}, seen: [], miss: null, cadence: 0, lastKey: 0,
   dlg: [], dlgIdx: 0, dlgCb: null, full: '', shown: '', speaking: false, typer: null, blocking: false,
   dec: null, name: '', badge: BADGES[0], resume: null, profilesOpen: false, mapOpen: false,
   streak: 0, bestStreak: 0, wpmHist: [], lvlMiss: {}, lineStartT: null, lineErrs: 0, stageParts: 0,
   oraMood: 'idle', oraMoodUntil: 0, drillPace: 'full', paceWpm: 0,
-  heatmap: false, keyHits: {}, bossHurtUntil: 0, bossReactUntil: 0, lastActTheme: -1
+  heatmap: false, keyHits: {}, bossHurtUntil: 0, bossReactUntil: 0, lastActTheme: -1,
+  keySound: 'scifi', trait: '', choiceBuf: '', warping: false,
+  dailyBest: {}, relicOpen: false, customOpen: false,
+  bi: {}, lvlBi: {}, prevCh: '', prevChT: 0, pb: { en: {}, uk: {} }, lastNewPb: false, lastPbDelta: 0, medals: []
 };
 const C = { ships: [], missiles: [], boss: null, queue: [], last: 0, lasers: [], booms: [], chains: [], emps: [], debris: [], popups: [], recoil: 0, muzzleT: 0, nova: 0, novaFx: 0, hitstopUntil: 0, score: 0, songUntil: 0, bossSkillAt: 0, lock: null, heat: 0, over: false, shields: 3, maxShields: 3, total: 0, said: {}, won: 0 };
 
@@ -1282,7 +1421,8 @@ function snapshotState() {
     done: S.done, ranks: S.ranks, lang: S.lang, name: S.name, badge: S.badge, music: S.music, hands: S.hands, kb: S.kb,
     miss: S.miss, parts: S.parts, up: S.up, train: S.train, best: S.best, seen: S.seen, played: S.played,
     hgTab: S.hgTab, voice: S.voice, pops: S.pops, logsRead: S.logsRead, paint: S.paint,
-    drillPace: S.drillPace, paceWpm: S.paceWpm, heatmap: S.heatmap, keyHits: S.keyHits, resume: S.resume
+    drillPace: S.drillPace, paceWpm: S.paceWpm, heatmap: S.heatmap, keyHits: S.keyHits, keySound: S.keySound, trait: S.trait, dailyBest: S.dailyBest,
+    bi: S.bi, pb: S.pb, medals: S.medals, resume: S.resume
   };
 }
 function resetProfileState(keepPrefs = true) {
@@ -1292,15 +1432,18 @@ function resetProfileState(keepPrefs = true) {
   const keepKb = keepPrefs ? S.kb : true;
   const keepVoice = keepPrefs ? S.voice : true;
   const keepPace = keepPrefs ? S.drillPace : 'full';
+  const keepKS = keepPrefs ? S.keySound : 'scifi';
   Object.assign(S, {
     lang: keepLang, lvl: 0, phase: 'dialogue', lines: [], lineIdx: 0, ch: 0, levelDone: false, ending: 0, speaker: 'ora',
     correct: 0, total: 0, startT: null, lastStars: 0, lastWpm: 0, lastAcc: 100, msg: '',
     done: { en: blank(), uk: blank() }, ranks: { en: blankRank(), uk: blankRank() }, music: keepMusic, hands: keepHands, kb: keepKb,
     played: [], parts: 0, up: blankUp(), hgTab: 'up', voice: keepVoice, pops: [], logsRead: [],
-    paint: { phos: 'green', decal: 'none', owned: ['green', 'none'] }, train: {}, best: {}, seen: [],
+    paint: { phos: 'green', decal: 'none', trail: 'plasma', owned: ['green', 'none', 'plasma'] }, train: {}, best: {}, seen: [],
     miss: null, cadence: 0, lastKey: 0, dec: null, name: '', badge: BADGES[0], resume: null,
     streak: 0, bestStreak: 0, wpmHist: [], lvlMiss: {}, lineStartT: null, stageParts: 0,
-    drillPace: keepPace, paceWpm: 0, heatmap: false, keyHits: {}, lastActTheme: -1
+    drillPace: keepPace, paceWpm: 0, heatmap: false, keyHits: {}, lastActTheme: -1,
+    keySound: keepKS, trait: '', choiceBuf: '', warping: false, dailyBest: {}, relicOpen: false, customOpen: false,
+    bi: {}, lvlBi: {}, prevCh: '', prevChT: 0, pb: { en: {}, uk: {} }, lastNewPb: false, lastPbDelta: 0, medals: []
   });
   view.assembled = [];
   resetCombat();
@@ -1323,13 +1466,23 @@ function applySaveData(d) {
   if (d.best) S.best = d.best;
   if (Array.isArray(d.seen)) S.seen = d.seen;
   if (Array.isArray(d.played)) S.played = d.played;
-  if (['sim', 'up', 'paint'].includes(d.hgTab)) S.hgTab = d.hgTab;
+  if (['sim', 'up', 'paint', 'medals'].includes(d.hgTab)) S.hgTab = d.hgTab;
   if (typeof d.voice === 'boolean') S.voice = d.voice;
   if (Array.isArray(d.pops)) S.pops = d.pops;
   if (Array.isArray(d.logsRead)) S.logsRead = d.logsRead;
-  if (d.paint && d.paint.owned) S.paint = d.paint;
+  if (d.paint && d.paint.owned) {
+    S.paint = d.paint;
+    if (!S.paint.trail) S.paint.trail = 'plasma';
+    if (!S.paint.owned.includes('plasma')) S.paint.owned.push('plasma');
+  }
   if (d.miss && d.miss.words) S.miss = d.miss;
+  if (d.bi && typeof d.bi === 'object') S.bi = d.bi;
+  if (d.pb && typeof d.pb === 'object') S.pb = { en: d.pb.en || {}, uk: d.pb.uk || {} };
+  if (Array.isArray(d.medals)) S.medals = d.medals;
   if (['quick', 'full', 'marathon'].includes(d.drillPace)) S.drillPace = d.drillPace;
+  if (['scifi', 'mech', 'typewriter', 'classic'].includes(d.keySound)) S.keySound = d.keySound;
+  if (typeof d.trait === 'string') S.trait = d.trait;
+  if (d.dailyBest && typeof d.dailyBest === 'object') S.dailyBest = d.dailyBest;
   if ([0, 25, 40, 60].includes(d.paceWpm)) S.paceWpm = d.paceWpm;
   if (typeof d.heatmap === 'boolean') S.heatmap = d.heatmap;
   if (d.keyHits && typeof d.keyHits === 'object') S.keyHits = d.keyHits;
@@ -1463,11 +1616,36 @@ function blip(type, f0, f1, dur, vol, delay = 0) {
   o.connect(g); g.connect(master); o.start(tt); o.stop(tt + dur + 0.03);
 }
 const flowMult = () => S.streak >= 50 ? 4 : S.streak >= 25 ? 3 : S.streak >= 10 ? 2 : 1;
-const FLOW_NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+const ACT_SCALES = [
+  [440, 523.25, 587.33, 659.25, 783.99, 880],
+  [587.33, 659.25, 698.46, 880, 987.77, 1174.66],
+  [659.25, 698.46, 783.99, 987.77, 1046.5, 1318.5],
+  [523.25, 587.33, 622.25, 783.99, 932.33, 1046.5]
+];
 const sfx = {
   key: () => {
-    blip('triangle', 900 + Math.random() * 80, 620, 0.04, 0.05);
-    if (S.streak >= 5) blip('sine', FLOW_NOTES[S.streak % FLOW_NOTES.length], null, 0.09, 0.022);
+    const ks = S.keySound || 'scifi';
+    if (ks === 'mech') {
+      blip('sine', 195 + Math.random() * 25, 68, 0.045, 0.085);
+      if (AC && S.sound && MUS.noise) noiseHit(master, AC.currentTime, 0.018, 0.03, 0, 1400);
+    } else if (ks === 'typewriter') {
+      if (AC && S.sound && MUS.noise) noiseHit(master, AC.currentTime, 0.022, 0.042, 3200);
+      blip('square', 1450 + Math.random() * 160, 420, 0.025, 0.028);
+    } else if (ks === 'classic') {
+      blip('triangle', 760 + Math.random() * 60, 500, 0.032, 0.04);
+    } else {
+      blip('triangle', 920 + Math.random() * 90, 620, 0.038, 0.048);
+    }
+    if (S.streak >= 4) {
+      const sc = ACT_SCALES[actOf(S.lvl)] || ACT_SCALES[0];
+      blip('sine', sc[S.streak % sc.length], null, 0.09, 0.018 + Math.min(0.018, flowMult() * 0.005));
+    }
+  },
+  warp: () => {
+    if (!AC || !S.sound) return;
+    blip('sawtooth', 75, 420, 1.1, 0.06);
+    [220, 329.63, 440, 659.25].forEach((f, i) => blip('sine', f, f * 1.12, 0.75, 0.026, 0.1 + i * 0.08));
+    blip('triangle', 880, 1320, 0.25, 0.045, 1.18);
   },
   rail: () => { blip('sawtooth', 1650, 280, 0.14, 0.055); blip('triangle', 1240, 620, 0.12, 0.04); },
   err: () => blip('sawtooth', 140, 70, 0.16, 0.08),
@@ -1550,27 +1728,32 @@ function calmStep(step, t, e) {
   }
   if (step % 2 === 0) vox(MUS.gCalm, 'sine', ch.tones[(step / 2) % 3] * 2, t, 1.1, 0.012, 0.01);
 }
-const TENSE_BASS = [0, 0, 12, 0, 0, 0, 1, 0, 0, 0, 12, 0, 3, 0, 1, 0];
-const ARPEG_NOTES = [220, 261.63, 329.63, 392, 440, 392, 329.63, 261.63];
+const ACT_MUS = [
+  { root: 55,    bpm: 112, bass: [0,0,12,0, 0,0,7,0, 0,0,12,0, 3,0,5,0],   arp: [220,261.63,329.63,440,392,329.63,261.63,220] },
+  { root: 73.42, bpm: 120, bass: [0,0,12,0, 0,0,3,0, 5,0,12,0, 7,0,5,3],   arp: [293.66,349.23,440,523.25,587.33,523.25,440,349.23] },
+  { root: 82.41, bpm: 126, bass: [0,0,12,0, 1,0,12,0, 0,0,12,1, 3,0,1,0],  arp: [329.63,349.23,493.88,523.25,659.25,523.25,493.88,349.23] },
+  { root: 65.41, bpm: 132, bass: [0,0,12,0, 3,0,12,0, 7,0,12,7, 10,0,7,3], arp: [261.63,311.13,392,466.16,523.25,466.16,392,311.13] }
+];
 function tenseStep(step, t) {
-  const I = MUS.intensity;
-  vox(MUS.gTense, 'sawtooth', 55 * Math.pow(2, TENSE_BASS[step % 16] / 12), t, 0.13, 0.085, 0.005, 280 + I * 1600);
+  const I = MUS.intensity, fm = flowMult(), AM = ACT_MUS[actOf(S.lvl)] || ACT_MUS[1];
+  vox(MUS.gTense, 'sawtooth', AM.root * Math.pow(2, AM.bass[step % 16] / 12), t, 0.13, 0.08, 0.005, 280 + I * 1600);
   if (step % 4 === 0) {
     const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine';
     o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.12);
     g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
     o.connect(g); g.connect(MUS.gTense); o.start(t); o.stop(t + 0.18);
   }
-  if (step % 4 === 2 || (I > 0.7 && step % 2 === 1)) noiseHit(MUS.gTense, t, 0.04, 0.035, 7000);
-  if (I > 0.6 && step % 8 === 4) noiseHit(MUS.gTense, t, 0.12, 0.06, 0, 1800);
-  if (flowMult() >= 3) vox(MUS.gTense, 'triangle', ARPEG_NOTES[step % ARPEG_NOTES.length], t, 0.11, 0.024, 0.005, 2200);
-  if (step % 32 === 0) [110, 116.54, 164.81].forEach(f => vox(MUS.gTense, 'sawtooth', f, t, 0.7, 0.022, 0.01, 1000));
-  if (step % 64 === 48) vox(MUS.gTense, 'square', 880, t, 0.5, 0.012, 0.01, 2000);
+  if (step % 4 === 2 || (I > 0.7 && step % 2 === 1) || (fm >= 3 && step % 2 === 1)) noiseHit(MUS.gTense, t, 0.04, fm >= 3 ? 0.042 : 0.032, 7000);
+  if ((I > 0.6 || fm >= 2) && step % 8 === 4) noiseHit(MUS.gTense, t, 0.12, 0.058, 0, 1800);
+  if (fm >= 2) vox(MUS.gTense, 'triangle', AM.arp[step % 8], t, 0.11, fm >= 3 ? 0.028 : 0.018, 0.005, 2200);
+  if (fm >= 4 && [0, 3, 6, 10, 12].includes(step % 16)) vox(MUS.gTense, 'sawtooth', AM.arp[step % 8] * 2, t, 0.16, 0.016, 0.008, 2800);
+  if (step % 32 === 0) [AM.root * 2, AM.root * 2.5, AM.root * 3].forEach(f => vox(MUS.gTense, 'sawtooth', f, t, 0.7, 0.02, 0.01, 1000));
+  if (step % 64 === 48) vox(MUS.gTense, 'square', AM.arp[0] * 2, t, 0.5, 0.012, 0.01, 2000);
 }
 function musicMood() {
   if (!S.music || performance.now() < MUS.duckUntil) return { calm: 0, tense: 0 };
   if (S.phase === 'intro' || S.phase === 'hub') return { calm: 0.7, tense: 0 };
-  if (S.phase === 'train') { MUS.intensity = S.tr && S.tr.mode === 'gauntlet' ? Math.min(1, 0.65 + flowMult() * 0.09) : 0.55; return { calm: 0, tense: 0.8 }; }
+  if (S.phase === 'train') { MUS.intensity = isSimCombat() ? Math.min(1, 0.65 + flowMult() * 0.09) : 0.55; return { calm: 0, tense: 0.8 }; }
   if (S.phase === 'combat') {
     const r = recommended();
     const close = r ? Math.max(0, Math.min(1, 1 - danger(r) / 8)) : 0;
@@ -1602,7 +1785,7 @@ function updateMusic() {
   }
   MUS.gCalm.gain.setTargetAtTime(m.calm, at, 0.9);
   MUS.gTense.gain.setTargetAtTime(m.tense, at, m.tense > 0 ? 0.4 : 0.9);
-  const e = 60 / 66 / 2, sx = 60 / 120 / 4, ahead = at + 0.2;
+  const e = 60 / 66 / 2, sx = 60 / (ACT_MUS[actOf(S.lvl)] || ACT_MUS[1]).bpm / 4, ahead = at + 0.2;
   if (MUS.cNext < at - 1) MUS.cNext = at + 0.05;
   if (MUS.tNext < at - 1) MUS.tNext = at + 0.05;
   const calmAudible = m.calm > 0 || MUS.gCalm.gain.value > 0.002;
@@ -1874,7 +2057,7 @@ const view = { cv: null, ctx: null, w: 0, h: 0, stars: [], pw: [0.02, 0, 0, 0, 0
 function initStars() { view.stars = Array.from({ length: 70 }, () => ({ x: Math.random() * view.w, y: Math.random() * view.h, z: 0.4 + Math.random() * 1.4 })); }
 function drawBackdrop(ctx, W, H, now, maxY = H) {
   const a = actOf(S.lvl);
-  const combatWarp = (S.phase === 'combat' || (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet')) && (S.cadence > 0.55 || flowMult() >= 2);
+  const combatWarp = (S.phase === 'combat' || isSimCombat()) && (S.cadence > 0.55 || flowMult() >= 2);
   const warp = (S.phase === 'drill' && S.lvl >= ACTS[1].from) || combatWarp ? 1 + S.cadence * 12 + Math.min(12, (S.streak || 0) * 0.28) : 0;
   view.stars.forEach(st => {
     st.x -= st.z * (0.35 + S.cadence * 2.4 + (combatWarp ? 0.6 : 0));
@@ -1948,8 +2131,64 @@ const PAINT = {
     stripe: { cost: 30, en: 'Racing stripes', uk: 'Гоночні смуги' },
     flame:  { cost: 50, en: 'Nose flames', uk: 'Полум\'я на носі' },
     stars:  { cost: 70, en: 'Star tally', uk: 'Зірки перемог' }
+  },
+  trail: {
+    plasma: { cost: 0,   reqM: 0,  en: 'Standard Plasma', uk: 'Стандартна плазма' },
+    ion:    { cost: 45,  reqM: 2,  en: 'Ion Cyan',        uk: 'Іонний ціан' },
+    solar:  { cost: 80,  reqM: 5,  en: 'Solar Flare',     uk: 'Сонячний спалах' },
+    prism:  { cost: 130, reqM: 9,  en: 'Prism Pulse',     uk: 'Призма-імпульс' },
+    void:   { cost: 180, reqM: 13, en: 'Void Violet',     uk: 'Фіолет Безодні' }
   }
 };
+function trailColor(now, a = 0.85) {
+  const k = (S.paint && S.paint.trail) || 'plasma';
+  if (k === 'ion') return `rgba(80,220,255,${a})`;
+  if (k === 'solar') return `rgba(255,196,64,${a})`;
+  if (k === 'prism') return `hsla(${Math.floor((now * 0.18) % 360)},95%,65%,${a})`;
+  if (k === 'void') return `rgba(192,132,252,${a})`;
+  return HOT(a);
+}
+const MEDALS = [
+  { id: 'first_boot', icon: '⚡', en: ['First Ignition', 'Complete Sector 1 in either language.'], uk: ['Перший запуск', 'Пройди Сектор 1 будь-якою мовою.'], test: () => S.done.en[0] > 0 || S.done.uk[0] > 0 },
+  { id: 'act1_clear', icon: '🚀', en: ['Cold Boot Complete', 'Bring ARGO-7 online (finish Act 1).'], uk: ['Холодний старт', 'Запусти всі системи АРГО-7 (Дія 1).'], test: () => S.done.en[4] > 0 || S.done.uk[4] > 0 },
+  { id: 'act2_clear', icon: '☄️', en: ['Raider Bane', 'Break Commander Pumpkin in Act 2.'], uk: ['Гроза рейдерів', 'Здолай командира Гарбуза у Дії 2.'], test: () => S.done.en[9] > 0 || S.done.uk[9] > 0 },
+  { id: 'act3_clear', icon: '🔐', en: ['Cipher Breaker', 'Outsmart Vanguard AI in Act 3.'], uk: ['Зламувач шифрів', 'Перехитри ШІ Авангард у Дії 3.'], test: () => S.done.en[14] > 0 || S.done.uk[14] > 0 },
+  { id: 'act4_clear', icon: '👑', en: ['Fleet Savior', 'Defeat the Obsidian Armada (Act 4).'], uk: ['Рятівник флоту', 'Переможи Обсидіанову Армаду (Дія 4).'], test: () => S.done.en[18] > 0 || S.done.uk[18] > 0 },
+  { id: 's_rank', icon: '🏅', en: ['Precision Pilot', 'Earn your first S-Rank on any sector.'], uk: ['Пілот точності', 'Отримай перший ранг S у будь-якому секторі.'], test: () => [...S.ranks.en, ...S.ranks.uk].includes('S') },
+  { id: 'five_s', icon: '🌟', en: ['Ace Squadron', 'Earn 5 S-Ranks across the campaign.'], uk: ['Ескадрилья асів', 'Отримай 5 рангів S у кампанії.'], test: () => [...S.ranks.en, ...S.ranks.uk].filter(r => r === 'S').length >= 5 },
+  { id: 'speed_40', icon: '💨', en: ['Afterburner', 'Finish any mission at 40+ WPM.'], uk: ['Форсаж', 'Заверши місію зі швидкістю 40+ слів/хв.'], test: () => (S.lastWpm >= 40) || (S.tr && (S.tr.wpm || 0) >= 40) || Object.values(S.pb.en || {}).some(v => v.wpm >= 40) || Object.values(S.pb.uk || {}).some(v => v.wpm >= 40) },
+  { id: 'speed_65', icon: '🌠', en: ['Hypersonic', 'Finish any mission at 65+ WPM.'], uk: ['Гіперзвук', 'Заверши місію зі швидкістю 65+ слів/хв.'], test: () => (S.lastWpm >= 65) || (S.tr && (S.tr.wpm || 0) >= 65) || Object.values(S.pb.en || {}).some(v => v.wpm >= 65) || Object.values(S.pb.uk || {}).some(v => v.wpm >= 65) },
+  { id: 'streak_50', icon: '🔥', en: ['Unbroken Flow', 'Reach a 50-keystroke clean streak.'], uk: ['Неперервний потік', 'Зроби серію з 50 точних натискань.'], test: () => S.bestStreak >= 50 },
+  { id: 'flawless', icon: '💎', en: ['Zero Static', 'Clear a mission with 100% accuracy.'], uk: ['Чистий сигнал', 'Пройди місію зі 100% точністю.'], test: () => (S.levelDone && S.lastAcc === 100 && S.total >= 15) || (S.tr && S.tr.done && (S.tr.acc || 0) === 100 && S.total >= 15) },
+  { id: 'gauntlet_5', icon: '⚡', en: ['Gauntlet Survivor', 'Reach Wave 5 or score 1500+ in Gauntlet.'], uk: ['Ветеран Випробування', 'Дійди до Хвилі 5 або набери 1500+ очок.'], test: () => (S.best.gauntlet || 0) >= 1500 || (S.tr && S.tr.mode === 'gauntlet' && S.tr.wave >= 5) },
+  { id: 'daily_pilot', icon: '✦', en: ['Daily Specialist', 'Complete a Daily Seeded Gauntlet run.'], uk: ['Щоденний пілот', 'Заверши щоденний забіг.'], test: () => !!(S.dailyBest && S.dailyBest.date) },
+  { id: 'custom_ace', icon: '📜', en: ['Studio Director', 'Finish a Custom Mission Drill or Wave.'], uk: ['Режисер місій', 'Заверши власний текст чи хвилю.'], test: () => (S.best.customDrill || 0) > 0 || (S.best.customWave || 0) > 0 },
+  { id: 'archivist', icon: '📻', en: ['Black-Box Archivist', 'Restore 6 Ship Logs from static.'], uk: ['Архіваріус', 'Віднови 6 бортових журналів.'], test: () => (S.logsRead || []).length >= 6 },
+  { id: 'armada_engineer', icon: '🛡', en: ['Master Engineer', 'Install 8 Hangar upgrades on ARGO-7.'], uk: ['Головний інженер', 'Встанови 8 покращень в Ангарі.'], test: () => Object.values(S.up || {}).filter(Boolean).length >= 8 }
+];
+let medalToastTimer = 0;
+function showMedalToast(m) {
+  const el = $('#medalToast'); if (!el) return;
+  el.hidden = false;
+  el.innerHTML = `<span style="font-size:24px">${m.icon}</span><div><b>${esc(t('medalPop'))} · +10 ⚙</b><small>${esc(m[S.lang][0])}</small></div>`;
+  clearTimeout(medalToastTimer);
+  medalToastTimer = setTimeout(() => { el.hidden = true; }, 3400);
+}
+function checkMedals() {
+  if (!Array.isArray(S.medals)) S.medals = [];
+  let newly = null;
+  MEDALS.forEach(m => {
+    if (!S.medals.includes(m.id) && m.test()) {
+      S.medals.push(m.id);
+      S.parts += 10;
+      newly = m;
+    }
+  });
+  Object.entries(PAINT.trail).forEach(([k, v]) => {
+    if (v.reqM <= S.medals.length && !S.paint.owned.includes(k)) S.paint.owned.push(k);
+  });
+  if (newly) { save(); showMedalToast(newly); sfx.unlock(); }
+}
 const ACT_BIOMES = [
   { bg0: '#08200f', bg1: '#010402', rgb: '96,255,150',  hot: '255,190,90' },
   { bg0: '#221306', bg1: '#050201', rgb: '255,188,78',  hot: '255,95,78' },
@@ -2156,10 +2395,12 @@ function drawStatus(ctx, now, pw) {
   [1.45, 2.1].forEach(yy => {
     const [x, y] = P(-.55, yy); ctx.setLineDash(off(2) ? [4, 4] : []); ctx.strokeRect(x, y, .95 * s, .45 * s); ctx.setLineDash([]);
     if (pw[2] > 0.05) {
-      const len = (0.5 + S.cadence * 1.6 + Math.random() * 0.25) * s * pw[2], my = y + .225 * s;
+      const trK = (S.paint && S.paint.trail) || 'plasma';
+      const len = (0.55 + (trK !== 'plasma' ? 0.25 : 0) + S.cadence * 1.6 + Math.random() * 0.25) * s * pw[2], my = y + .225 * s;
+      ctx.save(); ctx.strokeStyle = trailColor(now, 0.9);
       line(ctx, [[x, my - .15 * s], [x - len, my], [x, my + .15 * s]]);
       line(ctx, [[x, my - .07 * s], [x - len * .55, my], [x, my + .07 * s]]);
-      ctx.save(); ctx.strokeStyle = '#eafff1'; ctx.lineWidth = 1.3;
+      ctx.strokeStyle = '#eafff1'; ctx.lineWidth = 1.3;
       line(ctx, [[x, my], [x - len * 0.38, my]]);
       ctx.restore();
     }
@@ -2201,7 +2442,10 @@ function drawStatus(ctx, now, pw) {
     }
     ctx.restore();
   }
-  const showPace = S.phase === 'drill' && S.paceWpm > 0 && !!S.lineStartT && !!dl;
+  const pbRec = (S.pb && S.pb[S.lang] && S.pb[S.lang][S.lvl]) || null;
+  const ghostWpm = S.paceWpm > 0 ? S.paceWpm : (pbRec && pbRec.wpm > 0 ? pbRec.wpm : 0);
+  const isPbGhost = S.paceWpm === 0 && ghostWpm > 0;
+  const showPace = S.phase === 'drill' && ghostWpm > 0 && !!S.lineStartT && !!dl;
   if ((dl && ['words', 'text', 'endurance'].includes(dl.kind)) || showPace) {
     const prog = Math.min(1, S.ch / Math.max(1, dl.text.length));
     const bx = W * 0.25, bw2 = W * 0.5, by = Math.max(top - 10, 42);
@@ -2216,11 +2460,12 @@ function drawStatus(ctx, now, pw) {
       vtext(ctx, 'ARGO-7', bx - 8, by, 13, 'right', G(.75));
     }
     if (showPace) {
-      const gp = Math.min(1, ((now - S.lineStartT) / 60000) * S.paceWpm * 5 / Math.max(1, dl.text.length));
+      const gp = Math.min(1, ((now - S.lineStartT) / 60000) * ghostWpm * 5 / Math.max(1, dl.text.length));
       const gx = bx + bw2 * (['words', 'text', 'endurance'].includes(dl.kind) ? gp * 0.86 : gp);
-      ctx.strokeStyle = '#50dcff'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(gx + 5, by - 4); ctx.lineTo(gx - 4, by - 8); ctx.lineTo(gx - 4, by); ctx.closePath(); ctx.stroke();
-      vtext(ctx, `${uw('paceGhost')} ${S.paceWpm}`, bx + bw2 + 8, by, 12, 'left', '#50dcff');
+      const gc = isPbGhost ? '#fde047' : '#50dcff';
+      ctx.strokeStyle = gc; ctx.fillStyle = isPbGhost ? 'rgba(253,224,71,0.22)' : 'rgba(80,220,255,0.22)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(gx + 7, by - 5); ctx.lineTo(gx - 5, by - 10); ctx.lineTo(gx - 2, by - 5); ctx.lineTo(gx - 5, by); ctx.closePath(); ctx.fill(); ctx.stroke();
+      vtext(ctx, `${isPbGhost ? t('pbGhost') : uw('paceGhost')} ${ghostWpm}`, bx + bw2 + 8, by, 12, 'left', gc);
     }
     ctx.restore();
   }
@@ -2525,9 +2770,33 @@ function drawTarget(ctx, now) {
     vtext(ctx, uw('perimeter'), perimeterX() + 6, 62, 16, 'left', HOT(.8));
   }
 
-  // flagship + Boss Bar + Attack Telegraph + Phase-Shift Shockwave
+  // flagship + Boss Bar + Bespoke Boss Arena FX + Attack Telegraph + Phase-Shift Shockwave
   if (C.boss) {
     const b = C.boss, s = bossScale();
+    if (b.variant === 'boss') {
+      ctx.save(); ctx.strokeStyle = 'rgba(255,128,48,0.42)'; ctx.lineWidth = 1.4;
+      for (let i = 0; i < 14; i++) {
+        const mx = W - ((now * (0.12 + (i % 4) * 0.03) + i * 113) % (W + 80));
+        const my = ((now * (0.04 + (i % 3) * 0.02) + i * 53) % Math.max(80, H - 60)) + 30;
+        line(ctx, [[mx, my], [mx + 14, my - 7]]);
+      }
+      ctx.restore();
+    } else if (b.variant === 'boss3') {
+      if (Math.floor(now / 180) % 4 === 0) {
+        ctx.save(); ctx.fillStyle = 'rgba(80,220,255,0.09)';
+        const gy = 50 + ((now * 0.37) % Math.max(60, H - 110));
+        ctx.fillRect(0, gy, W, 6); ctx.fillRect(0, (gy + 42) % Math.max(80, H - 60), W, 3);
+        ctx.restore();
+      }
+    } else if (b.variant === 'boss4') {
+      ctx.save();
+      for (let i = 0; i < 3; i++) {
+        const ga = now * 0.0022 + i * (Math.PI * 2 / 3);
+        ctx.strokeStyle = `rgba(255,95,135,${0.28 - i * 0.05})`; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(b.x, b.y, (86 + i * 24) * s, ga, ga + Math.PI * 0.75); ctx.stroke();
+      }
+      ctx.restore();
+    }
     const aliveC = b.parts.filter(p => p.alive).length, totC = b.parts.length;
     const bx = W * 0.5 - 110, bw = 220, by = 48;
     ctx.save(); ctx.shadowBlur = 0;
@@ -2642,8 +2911,8 @@ function drawTarget(ctx, now) {
   ctx.restore();
   ctx.strokeStyle = fighterCol; ctx.lineWidth = 2;
   [-11, 11].forEach(ox => {
-    const fl = 6 + S.cadence * 10 + (C.heat || 0) * 6 + Math.random() * 4;
-    ctx.save(); ctx.strokeStyle = C.over ? '#ffffff' : HOT(.8); ctx.lineWidth = 1.5;
+    const fl = 6 + ((S.paint && S.paint.trail !== 'plasma') ? 3 : 0) + S.cadence * 10 + (C.heat || 0) * 6 + Math.random() * 4;
+    ctx.save(); ctx.strokeStyle = C.over ? '#ffffff' : trailColor(now, 0.85); ctx.lineWidth = 1.8;
     line(ctx, [[cn.x + ox - 3, cn.y + 15 + rec], [cn.x + ox, cn.y + 15 + fl + rec], [cn.x + ox + 3, cn.y + 15 + rec]]);
     ctx.restore();
   });
@@ -2726,7 +2995,7 @@ function drawTarget(ctx, now) {
     vtext(ctx, p.text, p.x, p.y - pk * 28, 19, 'center', p.col || '#fde047');
     ctx.restore();
   });
-  if (S.phase === 'combat' || (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet')) {
+  if (S.phase === 'combat' || isSimCombat()) {
     const nv = Math.min(1, C.nova || 0), bw2 = 110, bx = W - 26 - bw2, by = H - 56;
     ctx.save(); ctx.shadowBlur = 0;
     ctx.strokeStyle = nv >= 1 ? '#fde047' : G(.45); ctx.lineWidth = 1.4; ctx.strokeRect(bx, by, bw2, 8);
@@ -3127,9 +3396,61 @@ function chipsHtml(st) {
 }
 function sparklineSvg(vals) {
   if (!vals || vals.length < 2) return '';
-  const min = Math.min(...vals, 10), max = Math.max(...vals, min + 10), W = 128, H = 28;
-  const pts = vals.map((v, i) => `${(4 + (i / (vals.length - 1)) * (W - 8)).toFixed(1)},${(H - 4 - ((v - min) / (max - min)) * (H - 8)).toFixed(1)}`).join(' ');
-  return `<svg class="sparkline" viewBox="0 0 ${W} ${H}" aria-label="WPM trend"><polyline fill="none" stroke="var(--live)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
+  const min = Math.min(...vals, 10), max = Math.max(...vals, min + 10), W = 140, H = 30;
+  const coords = vals.map((v, i) => [+(4 + (i / (vals.length - 1)) * (W - 8)).toFixed(1), +(H - 4 - ((v - min) / (max - min)) * (H - 8)).toFixed(1)]);
+  const pts = coords.map(([x, y]) => `${x},${y}`).join(' ');
+  const area = `${coords[0][0]},${H - 2} ${pts} ${coords[coords.length - 1][0]},${H - 2}`;
+  const pk = Math.max(...vals);
+  return `<svg class="sparkline" viewBox="0 0 ${W} ${H}" aria-label="WPM trend"><polygon fill="rgba(111,240,168,0.14)" points="${area}"/><polyline fill="none" stroke="var(--live)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/><text x="${W - 3}" y="10" text-anchor="end" fill="#ffdca6" font-size="8" font-family="IBM Plex Mono, monospace">MAX ${pk}</text></svg>`;
+}
+function noteBigram(ch, now, isErr = false) {
+  const c = normalizeChar(ch || '').toLowerCase();
+  if (!c || !/^\p{L}$/u.test(c)) { if (isErr) S.prevCh = ''; return; }
+  if (S.prevCh && S.prevChT) {
+    const dt = now - S.prevChT;
+    if (dt >= 25 && dt <= 1500) {
+      const pair = S.prevCh + c;
+      S.bi = S.bi || {}; S.lvlBi = S.lvlBi || {};
+      const b1 = S.bi[pair] || (S.bi[pair] = { sum: 0, n: 0, err: 0 });
+      b1.sum += dt; b1.n++; if (isErr) b1.err++;
+      const b2 = S.lvlBi[pair] || (S.lvlBi[pair] = { sum: 0, n: 0, err: 0 });
+      b2.sum += dt; b2.n++; if (isErr) b2.err++;
+    }
+  }
+  S.prevCh = isErr ? '' : c;
+  S.prevChT = now;
+}
+function slowBigrams(src, limit = 3) {
+  const map = (src && Object.keys(src).length) ? src : (S.bi || {});
+  return Object.entries(map)
+    .filter(([, v]) => v && v.n >= 1)
+    .map(([pair, v]) => ({ pair, avg: Math.round(v.sum / v.n), err: v.err || 0, score: Math.round(v.sum / v.n) + (v.err || 0) * 90 }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit);
+}
+function startWeakBigramDrill() {
+  const slow = slowBigrams(S.lvlBi, 4);
+  const pairs = slow.length ? slow.map(x => x.pair) : (S.lang === 'uk' ? ['на', 'ст', 'пр', 'ов'] : ['th', 'he', 'er', 'in']);
+  const words = [];
+  LEVELS.forEach(lv => {
+    const lt = lv[S.lang];
+    [...(lt.words || []), ...(lt.wave || []), ...(lt.text || [])].join(' ').replace(/[;:,.!?'"<>\/]/g, ' ').split(/\s+/).forEach(w => {
+      const lw = w.toLowerCase();
+      if (lw.length >= 3 && pairs.some(p => lw.includes(p)) && !words.includes(lw)) words.push(lw);
+    });
+  });
+  const lines = [
+    pairs.map(p => `${p} ${p} ${p}`).join(' '),
+    pairs.slice().reverse().map(p => `${p}${p} ${p}`).join(' ')
+  ];
+  const pickW = (from, count) => {
+    if (!words.length) return pairs.map(p => p + p).join(' ');
+    const out = [];
+    for (let i = 0; i < count; i++) out.push(words[(from + i) % words.length]);
+    return out.join(' ');
+  };
+  lines.push(pickW(0, 6), pickW(3, 6), pickW(6, 6));
+  startTraining('customDrill', 0, { customLines: lines, customRaw: 'WEAK BIGRAMS' });
 }
 function spawnCursorSparks() {
   const cur = document.querySelector('#termLine .c.cur');
@@ -3169,18 +3490,21 @@ function renderTerminal() {
   if (S.phase === 'train' && S.tr) { trainTerminal(el, prompt, chips); return; }
 
   if (S.phase === 'ending' && S.ending === 1) {
-    el.innerHTML = `<div class="done enc"><h3>${esc(t('encrypted'))}</h3><div class="waiting">${esc(t('decOff'))}</div>${cont(t('startAct2'))}</div>`;
+    el.innerHTML = `<div class="done enc"><h3>${esc(t('encrypted'))}</h3><div class="waiting">${esc(t('decOff'))}</div>${endingChoicesHtml(1)}${cont(t('startAct2'))}</div>`;
+    bindEndingChoices(1);
     return;
   }
   if (S.phase === 'ending' && S.ending === 2) {
-    el.innerHTML = `<div class="done"><h3>${esc(t('act2done'))}</h3><div class="waiting">${esc(t('act3brief'))}</div>
+    el.innerHTML = `<div class="done"><h3>${esc(t('act2done'))}</h3><div class="waiting">${esc(t('act3brief'))}</div>${endingChoicesHtml(2)}
       ${cont(t('startAct3'))}<div class="actions"><button class="btn" id="bReplay">${esc(t('replay'))}</button></div></div>`;
+    bindEndingChoices(2);
     $('#bReplay').onclick = (e) => { e.currentTarget.blur(); startLevel(ACTS[1].from); };
     return;
   }
   if (S.phase === 'ending' && S.ending === 3) {
-    el.innerHTML = `<div class="done"><h3>${esc(t('act3done'))}</h3><div class="waiting">${esc(t('act4brief'))}</div>
+    el.innerHTML = `<div class="done"><h3>${esc(t('act3done'))}</h3><div class="waiting">${esc(t('act4brief'))}</div>${endingChoicesHtml(3)}
       ${cont(t('startAct4'))}<div class="actions"><button class="btn" id="bReplay">${esc(t('replay'))}</button></div></div>`;
+    bindEndingChoices(3);
     $('#bReplay').onclick = (e) => { e.currentTarget.blur(); startLevel(ACTS[2].from); };
     return;
   }
@@ -3201,17 +3525,22 @@ function renderTerminal() {
       const r = reqOf(ch), col = r && KEY[r.code] ? FINGER_COLOR[KEY[r.code].finger] : 'var(--alert)';
       return `<kbd style="--fc:${col}">${esc(ch === ' ' ? t('space') : ch.toUpperCase())}</kbd>`;
     }).join('')}${modeOpen('clinic') ? `<button class="btn mini" id="bClinic">${esc(t('fixWeak'))}</button>` : ''}</div>` : '';
+    const slowB = slowBigrams(S.lvlBi, 3);
+    const biHtml = slowB.length ? `<div class="bi-row"><span>${esc(t('slowBi'))}:</span>${slowB.map(b => `<span class="bi-pill">${esc(b.pair.toUpperCase())} ${b.avg}ms</span>`).join('')}<button type="button" class="btn mini" id="bBiDrill">${esc(t('drillBi'))}</button></div>` : '';
+    const pbHtml = S.lastNewPb ? `<span class="pb-badge">${esc(t('newPb'))}${S.lastPbDelta > 0 ? ` (+${S.lastPbDelta})` : ''}</span>` : '';
     const rnk = S.lastRank ? `<span class="rank-badge rank-${S.lastRank}">${S.lastRank}</span>` : '';
-    const extra = (S.wpmHist.length >= 2 || weak.length) ? `<div class="done-extra">${sparklineSvg(S.wpmHist)}${weakHtml}</div>` : '';
+    const extra = (S.wpmHist.length >= 2 || weak.length || slowB.length) ? `<div class="done-extra">${sparklineSvg(S.wpmHist)}${weakHtml}${biHtml}</div>` : '';
     const pursuitBtn = (lv.type === 'encounter' && ![9, 14, 18].includes(S.lvl) && S.phase === 'complete') ? `<button class="btn mini" id="bPursuit">${esc(t('bonusPursuit'))}</button>` : '';
     el.innerHTML = `<div class="done">
       <h3>${esc(lv.sys[S.lang].toUpperCase())} · ${esc(word)}</h3>
-      <div class="row">${rnk}<span class="stars">${stars}</span><span class="label">${esc(t('acc'))}<b>${S.lastAcc}%</b></span><span class="label">${esc(t('wpm'))}<b>${S.lastWpm}</b></span><span class="label">${esc(t('bestFlow'))}<b>${S.bestStreak}</b></span><span class="label">⚙<b>+${(S.lastParts || 0) + (S.stageParts || 0)}</b></span></div>
+      <div class="row">${rnk}${pbHtml}<span class="stars">${stars}</span><span class="label">${esc(t('acc'))}<b>${S.lastAcc}%</b></span><span class="label">${esc(t('wpm'))}<b>${S.lastWpm}</b></span><span class="label">${esc(t('bestFlow'))}<b>${S.bestStreak}</b></span><span class="label">⚙<b>+${(S.lastParts || 0) + (S.stageParts || 0)}</b></span></div>
       ${extra}
       ${cont(S.phase === 'complete' ? t('nextSys') : t('cont'))}${S.phase === 'complete' ? `<div class="waiting"><kbd>H</kbd> ${esc(hg('hangar'))}${hangarNews() ? ' · <span style="color:#ffb547">' + esc(hg('newBadge')) + '</span>' : ''} &nbsp; ${pursuitBtn}</div>` : ''}
     </div>`;
     const bc = $('#bClinic');
     if (bc) bc.onclick = (e) => { e.currentTarget.blur(); initAudio(); startTraining('clinic', 0); };
+    const bbi = $('#bBiDrill');
+    if (bbi) bbi.onclick = (e) => { e.currentTarget.blur(); initAudio(); startWeakBigramDrill(); };
     const bp = $('#bPursuit');
     if (bp) bp.onclick = (e) => { e.currentTarget.blur(); initAudio(); S.afterPursuit = []; startReplay(S.lvl); };
     return;
@@ -3275,7 +3604,7 @@ function renderTerminal() {
 }
 
 function sideMode() {
-  if (S.phase === 'combat' || (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet')) return 'combat';
+  if (S.phase === 'combat' || isSimCombat()) return 'combat';
   if (S.phase === 'decrypt' || ((S.speaker === 'vex' || S.speaker === 'unknown') && (S.phase === 'dialogue' || S.levelDone || S.ending === 1))) return 'enemy';
   if (station() === 'repair') return 'repair';
   return 'list';
@@ -3328,7 +3657,7 @@ function drawCockpitHud(now) {
   const sw = (now * 0.0028) % (Math.PI * 2);
   c.strokeStyle = G(.75); c.lineWidth = 1.4;
   c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + Math.cos(sw) * rr, ry + Math.sin(sw) * rr); c.stroke();
-  if (S.phase === 'combat' || (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet')) {
+  if (S.phase === 'combat' || isSimCombat()) {
     const VW = Math.max(1, view.w), VH = Math.max(1, view.h);
     C.ships.forEach(s => {
       const bx = rx + ((s.x / VW) - 0.5) * 1.7 * rr, by = ry + ((s.y / VH) - 0.5) * 1.7 * rr;
@@ -3354,7 +3683,7 @@ function drawCockpitHud(now) {
   // Bottom telemetry strip: Nova/Heat in combat, Flow streak in drill
   const barW = W - 16, barY = H - 7;
   c.fillStyle = 'rgba(255,255,255,0.06)'; c.fillRect(8, barY, barW, 3);
-  if (S.phase === 'combat' || (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet')) {
+  if (S.phase === 'combat' || isSimCombat()) {
     const nv = Math.min(1, C.nova || 0), ht = Math.min(1, C.heat || 0);
     c.fillStyle = C.over ? '#ffffff' : HOT(.9); c.fillRect(8, barY, barW * 0.48 * ht, 3);
     c.fillStyle = nv >= 1 ? '#fde047' : G(.85); c.fillRect(8 + barW * 0.52, barY, barW * 0.48 * nv, 3);
@@ -3431,6 +3760,10 @@ function renderSystems() {
     rows += row(W2.missiles, String(C.missiles.length), C.missiles.length ? 'hot' : '');
     rows += row(W2.shields, meter(C.shields, C.maxShields, C.shields < 2 ? 'red' : 'green'));
     rows += row(W2.recharge, meter(C.streak || 0, 4, 'green'));
+    if (S.tr && S.tr.relics && Object.keys(S.tr.relics).length) {
+      const rHtml = Object.entries(S.tr.relics).map(([k, n2]) => `<span title="${esc(RELICS[k][S.lang][0])}">${RELICS[k].icon}${n2 > 1 ? n2 : ''}</span>`).join(' ');
+      rows += row(hg('relicsLbl'), rHtml);
+    }
     $('#sideInfo').innerHTML = rows;
     return;
   }
@@ -3493,6 +3826,7 @@ function renderChrome() {
   $('#deckHint').textContent = t('tabHint');
   $('#soundBtn').textContent = S.sound ? p2('soundOn') : p2('soundOff');
   $('#musicBtn').textContent = S.music ? p2('musicOn') : p2('musicOff');
+  if ($('#keySoundBtn')) $('#keySoundBtn').textContent = p2('keySounds')[S.keySound || 'scifi'];
   $('#voiceBtn').textContent = S.voice ? p2('voiceOn') : p2('voiceOff');
   $('#voiceBtn').hidden = !VO_ENABLED;
   $('#soundBtn').classList.toggle('off', !S.sound); $('#musicBtn').classList.toggle('off', !S.music); $('#voiceBtn').classList.toggle('off', !S.voice);
@@ -3590,6 +3924,7 @@ function startLevel(i) {
   S.lines = buildLines(L()); S.lineIdx = 0; S.ch = 0; S.msg = '';
   S.correct = 0; S.total = 0; S.startT = null;
   S.streak = 0; S.bestStreak = 0; S.wpmHist = []; S.lvlMiss = {}; S.lineStartT = null; S.lineErrs = 0; S.stageParts = 0;
+  S.prevCh = ''; S.prevChT = 0; S.lvlBi = {}; S.lastNewPb = false; S.lastPbDelta = 0;
   view.drillShots = []; view.pings = []; view.floats = [];
   save();
   showCard(i);
@@ -3861,7 +4196,7 @@ function loseShield(now, x, y) {
   if (!C.said.hit && S.lvl >= ACTS[1].from) { C.said.hit = 1; taunt(tw('firstHit')); }
   if (C.shields <= 0) {
     document.body.classList.remove('low-hull'); C.songUntil = 0; C.lock = null;
-    if (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet') { endTraining(); return true; }
+    if (isSimCombat()) { endTraining(); return true; }
     defeatSting(); S.phase = 'dialogue'; say([t('breach'), RT[S.lang].defeat].concat(modeOpen('range') ? [hg('defeatTip')] : []), () => startRepair(startCombat)); return true;
   }
   return false;
@@ -3955,13 +4290,24 @@ function combatKey(ch, now) {
   } else if (e.word[e.typed] !== ch) return false;
   e.typed++; e.hit = 90;
   C.recoil = 7; C.muzzleT = now;
+  if (relicCount('cryo') > 0 && e.kind === 'ship') e.cryoUntil = now + 1800;
+  if (S.tr) S.tr.shotCount = (S.tr.shotCount || 0) + 1;
+  if (relicCount('vamp') > 0 && S.tr) {
+    S.tr.vampStreak = (S.tr.vampStreak || 0) + 1;
+    const req = Math.max(8, 16 - 2 * relicCount('vamp'));
+    if (S.tr.vampStreak >= req) {
+      S.tr.vampStreak = 0;
+      if (C.shields < C.maxShields) { C.shields++; banner(uw('recharge')); sfx.recharge(); }
+    }
+  }
   const [x, y] = pos(e);
   const rq = reqOf(ch);
-  const isRail = !!(rq && rq.shift && /\p{L}/u.test(ch));
+  const railProc = relicCount('rail5') > 0 && S.tr && (S.tr.shotCount % Math.max(2, 6 - relicCount('rail5')) === 0);
+  const isRail = !!(rq && rq.shift && /\p{L}/u.test(ch)) || railProc;
   const isEmp = /[.,;:?!'"]/.test(ch);
   const isArc = /[0-9\-=\[\]\\`~@#$%^&*()_+{}|<>\/№₴]/.test(ch);
   C.lasers.push({ x, y, t: now, off: (e.typed % 2 ? -8 : 8), kind: isRail ? 'rail' : 'laser' });
-  C.nova = Math.min(1, (C.nova || 0) + 0.036 * (S.up.lance ? 1.25 : 1));
+  C.nova = Math.min(1, (C.nova || 0) + 0.036 * (S.up.lance ? 1.25 : 1) * (1 + 0.8 * relicCount('nova2')));
   if (e.jammed) e.jammed = false;
   if (isRail) {
     view.shake = Math.max(view.shake, 65); sfx.rail();
@@ -3978,7 +4324,7 @@ function combatKey(ch, now) {
     const other = targets().find(o => o !== e);
     if (other) { const [ox, oy] = pos(other); C.chains.push({ x1: x, y1: y, x2: ox, y2: oy, t: now }); sfx.chain(); addPop(x, y - 16, 'ARC', '#c084fc'); }
   }
-  C.heat = Math.min(1, C.heat + 0.045 * (S.up.twin ? 1.5 : 1) * (S.up.lance ? 1.3 : 1));
+  C.heat = Math.min(1, C.heat + 0.045 * (S.up.twin ? 1.5 : 1) * (S.up.lance ? 1.3 : 1) * (1 + 0.5 * relicCount('overclock')));
   if (C.heat >= 1 && !C.over) {
     C.over = true; banner(uw('overcharge')); sfx.charge();
     if (!C.said.over) { C.said.over = 1; remark(tw('over')); }
@@ -4009,7 +4355,7 @@ function triggerNova(now) {
     spawnDebris(sh.x, sh.y, 7, now, true);
     const pts = 200 * flowMult(); C.score = (C.score || 0) + pts;
     addPop(sh.x, sh.y - 12, '+' + pts + ' NOVA', '#fde047');
-    if (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet') S.tr.kills++;
+    if (isSimCombat()) S.tr.kills++;
   });
   if (C.boss) {
     const alivePart = C.boss.parts.find(p => p.alive);
@@ -4047,7 +4393,7 @@ function destroyTarget(e, now) {
     if (e.type === 'splitter' && !e.isMini) {
       const lv = L(), W = view.w, H = view.h;
       [-26, 26].forEach(dy => {
-        const w2 = typeof poolWord === 'function' && S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet' ? poolWord(new Set(targets().map(t2 => t2.word[0]))).slice(0, 3) : missileCode(2);
+        const w2 = typeof poolWord === 'function' && isSimCombat() ? poolWord(new Set(targets().map(t2 => t2.word[0]))).slice(0, 3) : missileCode(2);
         C.ships.push({ kind: 'ship', type: 'scout', isMini: true, word: w2, rest: [], armor: 1, typed: 0, x, y: Math.max(60, Math.min(H - 60, y + dy)),
           vx: (W * 0.85) / (lv.cross * EASE.cross) * 1.15, hit: 0, phase: Math.random() * 6, fireAt: 1e15 });
       });
@@ -4066,7 +4412,7 @@ function destroyTarget(e, now) {
     if (!C.said.partHit && S.phase === 'combat') { C.said.partHit = 1; taunt(tw('partHit')); }
   }
   const basePts = e.kind === 'part' ? 300 : (e.type === 'cruiser' ? 250 : e.kind === 'missile' ? 75 : 120);
-  const pts = basePts * flowMult();
+  const pts = basePts * flowMult() * (1 + relicCount('glass'));
   C.score = (C.score || 0) + pts;
   addPop(x, y - 12, '+' + pts + (flowMult() > 1 ? ' ×' + flowMult() : ''), e.kind === 'part' ? '#ff9b92' : '#fde047');
   C.killChain = now - (C.lastKillT || 0) < 2600 ? (C.killChain || 0) + 1 : 1;
@@ -4076,7 +4422,20 @@ function destroyTarget(e, now) {
     const chTxt = C.killChain === 2 ? uw('doubleKill') : C.killChain === 3 ? uw('tripleKill') : C.killChain === 4 ? uw('megaKill') : uw('unstoppable');
     addPop(x, y - 34, `${chTxt} +${chPts}`, C.killChain >= 4 ? '#e879f9' : '#6ff0a8');
   }
-  if (S.phase === 'train' && S.tr && S.tr.mode === 'gauntlet' && e.kind === 'ship') S.tr.kills++;
+  if (isSimCombat() && e.kind === 'ship') S.tr.kills++;
+  if (relicCount('arc') > 0 && !e.isArced) {
+    const extras = targets().filter(o => o !== e && o.type !== 'supply' && o.kind !== 'part').slice(0, relicCount('arc'));
+    extras.forEach(o => {
+      o.isArced = true;
+      const [ox, oy] = pos(o);
+      C.chains.push({ x1: x, y1: y, x2: ox, y2: oy, t: now });
+      sfx.chain();
+      if (o.kind === 'ship') { C.ships = C.ships.filter(q => q !== o); if (isSimCombat()) S.tr.kills++; }
+      else C.missiles = C.missiles.filter(q => q !== o);
+      C.booms.push({ x: ox, y: oy, t: now + 60, r: Math.random(), big: true });
+      addPop(ox, oy - 12, '⚡ ARC!', '#c084fc');
+    });
+  }
   C.streak = (C.streak || 0) + 1;
   if (C.streak >= (S.up.cap ? 3 : 4)) {
     C.streak = 0;
@@ -4108,7 +4467,9 @@ function checkBoss(now) {
     addPop(b.x, b.y - 16, '+1000 WAVE CLEAR', '#fde047');
     C.hitstopUntil = now + 55;
     C.boss = null; S.tr.wave++; S.tr.kills = 0; S.tr.waveNeed = 6 + S.tr.wave;
+    if (relicCount('nano') > 0) C.absorb = true;
     view.shake = 500; sfx.boom(); banner(`${t('wave')} ${S.tr.wave}`);
+    openRelicDraft();
     return;
   }
   if (b.phase === 1) {
@@ -4247,6 +4608,18 @@ function completeLevel() {
   C.songUntil = 0;
   document.body.classList.remove('low-hull');
   const { wpm, acc } = renderStats();
+  const elapsedMs = S.startT ? Math.round(performance.now() - S.startT) : 0;
+  S.pb = S.pb || { en: {}, uk: {} };
+  if (!S.pb[S.lang]) S.pb[S.lang] = {};
+  const prevPb = S.pb[S.lang][S.lvl];
+  if (!prevPb || wpm > prevPb.wpm || (wpm === prevPb.wpm && acc > prevPb.acc)) {
+    S.lastPbDelta = prevPb ? (wpm - prevPb.wpm) : 0;
+    S.pb[S.lang][S.lvl] = { wpm, acc, timeMs: elapsedMs };
+    S.lastNewPb = true;
+  } else {
+    S.lastNewPb = false;
+    S.lastPbDelta = wpm - prevPb.wpm;
+  }
   const stars = acc >= 97 ? 3 : acc >= 90 ? 2 : 1;
   const rank = acc >= 98 ? 'S' : stars === 3 ? 'A' : stars === 2 ? 'B' : 'C';
   S.lastParts = 8 + stars * 4; S.parts += S.lastParts;
@@ -4254,6 +4627,7 @@ function completeLevel() {
   S.done[S.lang][S.lvl] = Math.max(S.done[S.lang][S.lvl], stars);
   S.ranks[S.lang][S.lvl] = bestRank(S.ranks[S.lang][S.lvl], rank);
   S.levelDone = true;
+  checkMedals();
   save();
   S.prevAcc = acc; S.prevMiss = S.total - S.correct;
   if (L().type !== 'encounter') banner(uw('sysOnline'));
@@ -4272,9 +4646,101 @@ function nextLevel() {
   else startLevel(S.lvl + 1);
 }
 
+const ACT_CHOICES = {
+  1: {
+    en: [
+      { word: 'ask', trait: 'scout', label: 'Hail & scan frequency', reply: 'Cautious — smart call, {name}. Scanning incoming signal...' },
+      { word: 'flak', trait: 'bold', label: 'Arm weapons & charge', reply: 'Ready for a fight, {name}! Weapons hot!' }
+    ],
+    uk: [
+      { word: 'лад', trait: 'scout', label: 'Сканувати сигнал', reply: 'Обережно й мудро, {name}. Сканую частоту...' },
+      { word: 'вал', trait: 'bold', label: 'Повний хід уперед', reply: 'Сміливо, {name}! Вмикаю повну тягу!' }
+    ]
+  },
+  2: {
+    en: [
+      { word: 'scan', trait: 'scout', label: 'Analyze cipher waves', reply: 'Mapping Vanguard cipher patterns, {name}.' },
+      { word: 'fire', trait: 'bold', label: 'Breach full speed', reply: 'Full burn into the Cipher War, {name}!' }
+    ],
+    uk: [
+      { word: 'світ', trait: 'scout', label: 'Вивчити шифри', reply: 'Аналізую шифри Авангарду, {name}.' },
+      { word: 'шок', trait: 'bold', label: 'Прорив на повній тязі', reply: 'Уперед крізь Браму Шифрів, {name}!' }
+    ]
+  },
+  3: {
+    en: [
+      { word: 'trust', trait: 'calm', label: 'Hold steady with ORA', reply: 'Together to the end, {name}. Course locked on the Admiral.' },
+      { word: 'surge', trait: 'bold', label: 'Overclock cannons', reply: 'Maximum reactor output, {name}! Let us bring our crew home!' }
+    ],
+    uk: [
+      { word: 'курс', trait: 'calm', label: 'Тримати стрій з ОРА', reply: 'Разом до кінця, {name}. Курс на Адмірала.' },
+      { word: 'залп', trait: 'bold', label: 'Перевантажити гармати', reply: 'Максимальна потужність, {name}! Повернімо екіпаж!' }
+    ]
+  }
+};
+function endingChoicesHtml(n) {
+  const chs = (ACT_CHOICES[n] && ACT_CHOICES[n][S.lang]) || [];
+  if (!chs.length) return '';
+  const buf = S.choiceBuf || '';
+  return `<div class="choices">${chs.map((c, idx) => {
+    const match = buf && c.word.startsWith(buf);
+    const wordHtml = match ? `<b class="ok">${esc(c.word.slice(0, buf.length))}</b>${esc(c.word.slice(buf.length))}` : esc(c.word);
+    return `<button type="button" class="choice-btn ${match ? 'hit' : ''}" data-ci="${idx}"><span class="cw">${wordHtml}</span><small>${esc(c.label)}</small></button>`;
+  }).join('')}</div><div class="waiting" style="font-size:12px">${esc(p2('choiceHint'))}</div>`;
+}
+function pickEndingChoice(n, ch) {
+  if (!ch || S.warping) return;
+  S.trait = ch.trait; S.choiceBuf = '';
+  save(); sfx.unlock();
+  remark(fmt(ch.reply));
+  showLineToast(`★ ${ch.word.toUpperCase()}`, '#ffb547');
+  setTimeout(() => triggerWarpJump(n, () => startLevel(ACTS[n].from)), 850);
+}
+function bindEndingChoices(n) {
+  const chs = (ACT_CHOICES[n] && ACT_CHOICES[n][S.lang]) || [];
+  $('#terminal').querySelectorAll('.choice-btn').forEach(b => {
+    b.onclick = (e) => { e.currentTarget.blur(); initAudio(); pickEndingChoice(n, chs[+b.dataset.ci]); };
+  });
+}
+function triggerWarpJump(nextActIdx, onDone) {
+  if (S.warping) return;
+  const ov = $('#warpOverlay'), cv = $('#warpCv');
+  if (!ov || !cv) { onDone(); return; }
+  S.warping = true;
+  $('#warpSub').textContent = p2('warpSub');
+  $('#warpTitle').textContent = `${S.lang === 'uk' ? 'ДІЯ' : 'ACT'} ${nextActIdx + 1} · ${t('acts')[nextActIdx]}`;
+  const bm = ACT_BIOMES[nextActIdx] || ACT_BIOMES[0];
+  ov.style.setProperty('--wcol', `rgb(${bm.rgb})`);
+  ov.hidden = false;
+  requestAnimationFrame(() => ov.classList.add('on'));
+  sfx.warp();
+  const ctx = cv.getContext('2d');
+  const w = (cv.width = window.innerWidth), h = (cv.height = window.innerHeight);
+  const stars = Array.from({ length: 140 }, () => ({ a: Math.random() * Math.PI * 2, r: 8 + Math.random() * Math.max(w, h) * 0.45, v: 6 + Math.random() * 14 }));
+  const t0 = performance.now(), dur = 1450;
+  function step(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    ctx.fillStyle = 'rgba(2,5,10,0.38)'; ctx.fillRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, sp = 1 + p * 3.5;
+    ctx.strokeStyle = `rgba(${bm.rgb},${0.45 + 0.5 * p})`; ctx.lineWidth = 1.6 + p * 1.4;
+    stars.forEach(s => {
+      const r0 = s.r;
+      s.r += s.v * sp * (1 + s.r * 0.008);
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(s.a) * r0, cy + Math.sin(s.a) * r0);
+      ctx.lineTo(cx + Math.cos(s.a) * s.r, cy + Math.sin(s.a) * s.r); ctx.stroke();
+      if (s.r > Math.max(w, h)) { s.r = 4 + Math.random() * 24; s.a = Math.random() * Math.PI * 2; }
+    });
+    if (p < 1 && S.warping) requestAnimationFrame(step);
+    else {
+      ov.classList.remove('on');
+      setTimeout(() => { ov.hidden = true; S.warping = false; onDone(); }, 300);
+    }
+  }
+  requestAnimationFrame(step);
+}
 function startEnding(n) {
   clearInterval(S.typer);
-  S.ending = n; S.levelDone = false;
+  S.ending = n; S.levelDone = false; S.choiceBuf = '';
   if (n === 1) {
     sfx.glitch();
     say(ACT1_END[S.lang].map(text => ({ who: 'unknown', text })), () => { S.phase = 'ending'; renderAll(); });
@@ -4355,7 +4821,13 @@ const MODES = {
     uk: ['Пояс астероїдів', 'Набирай слова на каменях, поки вони не влучили в корпус. Скільки протримаєшся?'] },
   gauntlet: { need: -1, icon: '⚡', typing: true, th: [1500, 4500, 9000],
     en: ['Hyperdrive Gauntlet', 'Endless escalating waves, Nova Burst, mini-bosses every 5 waves, local high-score chase.'],
-    uk: ['Гіпердрайв-випробування', 'Нескінченні хвилі, Нова-імпульс, міні-боси кожні 5 хвиль і гонитва за рекордом.'] }
+    uk: ['Гіпердрайв-випробування', 'Нескінченні хвилі, Нова-імпульс, міні-боси кожні 5 хвиль і гонитва за рекордом.'] },
+  customDrill: { need: -1, hidden: true, icon: '📜', typing: true, line: true, th: [85, 92, 97],
+    en: ['Custom Drill', 'Type your own text at full cockpit precision.'],
+    uk: ['Власний тренажер', 'Друкуй власний текст з повною статистикою кабіни.'] },
+  customWave: { need: -1, hidden: true, icon: '📜', typing: true, th: [1000, 2500, 5000],
+    en: ['Custom Wave', 'Defend ARGO-7 against raiders carrying words from your text.'],
+    uk: ['Власна хвиля', 'Захищай АРГО-7 від рейдерів зі словами з твого тексту.'] }
 };
 const HG = {
   en: { title: 'HANGAR', parts: 'parts', ship: 'ARGO-7 · UPGRADES', sim: 'SIMULATOR', buy: 'Install', installed: 'Installed', need: 'Need', locked: 'Unlocks after', close: 'Esc · close',
@@ -4365,7 +4837,13 @@ const HG = {
         defeatTip: 'Later, the Target Range in the hangar will sharpen your aim.', over: 'SIMULATION OVER', newBadge: 'NEW',
         tabUp: 'Upgrade tree', tabSim: 'Simulator', stats: 'Ship stats', requires: 'Requires', replay: 'Pursuit', replayIntro: 'They are running! Take the helm, {name}. No typing now: arrows to fly, Space to fire, B for a bomb. Grab the capsules for special weapons. Your hangar upgrades are your skills.',
         replayOn: 'Pursuit! Arrows fly, Space fire, B bomb.', replayDone: 'VICTORY', escaped: 'HE GOT AWAY', cont: 'continue', skip: 'skip', inHangar: 'You can fly that kind of run any time: Raider Run, in the Hangar simulator.', escapedOra: 'He slipped away, but the sector is ours.', mother: 'Mothership', motherDown: 'MOTHERSHIP DOWN', bombs: 'BOMBS', pw: { spread: 'SPREAD SHOT', rapid: 'RAPID FIRE', homing: 'HOMING MISSILES', bomb: 'BOMB +1' },
-        tabPaint: 'Paint shop', phosT: 'Monitor phosphor', decalT: 'Hull decal', equip: 'Use', equipped: 'In use',
+        tabPaint: 'Paint shop', phosT: 'Monitor phosphor', decalT: 'Hull decal', trailT: 'Thruster trails', equip: 'Use', equipped: 'In use',
+  tabMedals: 'Medals', medalsSub: '{n} / 16 unlocked', freeAt: 'Free at {n} medals',
+        relicsLbl: 'Relics', relicTitle: 'CHOOSE A RELIC', relicSub: 'PRESS [1] [2] OR [3] — OR CLICK TO INSTALL',
+        copyCard: 'COPY FLIGHT CARD', copied: 'FLIGHT CARD COPIED ✓', dailyTag: 'DAILY RUN',
+        studioBtn: '📜 CUSTOM MISSION STUDIO', studioDesc: 'Paste any article, code, or poem — play it as a drill or combat wave.',
+        playDrill: '▶ PLAY AS DRILL', playWave: '⚡ PLAY AS STARFIGHTER WAVE',
+        customTitle: 'CUSTOM MISSION STUDIO', customSub: 'PASTE ANY EN/UA TEXT OR PICK A PACK BELOW', customErr: 'Enter at least 8 characters to launch.',
         st: { nano: 'Typo-proof recharge', lance: 'Overcharge rate', shields: 'Shields', recharge: 'Recharge', every: 'every {n} kills', absorb: 'First hit absorbed', heat: 'Heat build', chain: 'Overcharge chain', targets: '{n} target(s)', missiles: 'Missile speed', flak: 'Flak burst', decrypt: 'Decrypt time', speed: 'Battle speed', yes: 'yes', no: '—' } },
   uk: { title: 'АНГАР', parts: 'деталей', ship: 'АРГО-7 · ПОКРАЩЕННЯ', sim: 'СИМУЛЯТОР', buy: 'Встановити', installed: 'Встановлено', need: 'Треба', locked: 'Відкривається після', close: 'Esc · закрити',
         tiers: ['Кадет', 'Пілот', 'Ас'], tierLock: 'Отримай 2★ на попередньому рівні', newProg: 'Нова програма симулятора в ангарі: {m}. Тренуйся там, щоб заробити деталі на покращення.',
@@ -4374,14 +4852,20 @@ const HG = {
         defeatTip: 'Згодом тир в ангарі відточить твою точність.', over: 'СИМУЛЯЦІЮ ЗАВЕРШЕНО', newBadge: 'НОВЕ',
         tabUp: 'Дерево покращень', tabSim: 'Симулятор', stats: 'Характеристики', requires: 'Потрібно', replay: 'Погоня', replayIntro: 'Вони тікають! Бери штурвал, {name}. Тепер без друку: стрілки — політ, пробіл — вогонь, B — бомба. Хапай капсули зі спецзброєю. Твої покращення з ангара — це навички.',
         replayOn: 'Погоня! Стрілки — політ, пробіл — вогонь, B — бомба.', replayDone: 'ПЕРЕМОГА', escaped: 'ВІН ВТІК', cont: 'далі', skip: 'пропустити', inHangar: 'Такий політ можна повторити будь-коли: Рейдерський забіг у симуляторі ангара.', escapedOra: 'Він вислизнув, але сектор наш.', mother: 'Носій', motherDown: 'НОСІЙ ЗБИТО', bombs: 'БОМБИ', pw: { spread: 'РОЗКИДНИЙ ПОСТРІЛ', rapid: 'ШВИДКИЙ ВОГОНЬ', homing: 'САМОНАВІДНІ РАКЕТИ', bomb: 'БОМБА +1' },
-        tabPaint: 'Фарбування', phosT: 'Люмінофор монітора', decalT: 'Декаль корпусу', equip: 'Обрати', equipped: 'Обрано',
+        tabPaint: 'Фарбування', phosT: 'Люмінофор монітора', decalT: 'Декаль корпусу', trailT: 'Слід двигунів', equip: 'Обрати', equipped: 'Обрано',
+  tabMedals: 'Медалі', medalsSub: 'відкрито {n} / 16', freeAt: 'Безкоштовно за {n} медалей',
+        relicsLbl: 'Реліквії', relicTitle: 'ОБЕРИ РЕЛІКВІЮ', relicSub: 'НАТИСНИ [1] [2] АБО [3] — АБО ОБЕРИ МИШЕЮ',
+        copyCard: 'СКОПІЮВАТИ ЗВІТ', copied: 'ЗВІТ СКОПІЙОВАНО ✓', dailyTag: 'ЩОДЕННИЙ ЗАБІГ',
+        studioBtn: '📜 ВЛАСНА МІСІЯ', studioDesc: 'Встав будь-який текст, код або вірш — грай як тренажер чи космічний бій.',
+        playDrill: '▶ ТРЕНАЖЕР (РЯДКИ)', playWave: '⚡ ЗОРЯНИЙ БІЙ (ХВИЛЯ)',
+        customTitle: 'СТУДІЯ ВЛАСНИХ МІСІЙ', customSub: 'ВСТАВ ТЕКСТ EN/UA АБО ОБЕРИ ПАКЕТ НИЖЧЕ', customErr: 'Введи щонайменше 8 символів для запуску.',
         st: { nano: 'Підзарядка без скидання', lance: 'Швидкість перезаряду', shields: 'Щити', recharge: 'Підзарядка', every: 'кожні {n} влучання', absorb: 'Перше влучання поглинається', heat: 'Ріст заряду', chain: 'Ланцюг перезаряду', targets: '{n} ціль(і)', missiles: 'Швидкість ракет', flak: 'Зенітний залп', decrypt: 'Час дешифрування', speed: 'Швидкість бою', yes: 'так', no: '—' } }
 };
 const hg = (k) => HG[S.lang][k];
 const modeOpen = (m) => MODES[m].need < 0 || S.done[S.lang][MODES[m].need] > 0;
 const tierOpen = (m, t) => t === 0 || ((S.train[m] || [0, 0, 0])[t - 1] || 0) >= 2;
 function hangarNews() {
-  const unseenMode = Object.keys(MODES).some(m => m !== 'gauntlet' && modeOpen(m) && !S.seen.includes(m));
+  const unseenMode = Object.keys(MODES).some(m => !MODES[m].hidden && m !== 'gauntlet' && modeOpen(m) && !S.seen.includes(m));
   if (!S.played) S.played = [];
   const buyable = Object.keys(UPG).some(u => !S.up[u] && upgReady(u) && S.parts >= UPG[u].cost);
   return unseenMode || buyable;
@@ -4409,8 +4893,8 @@ function trainPool(tier) {
 }
 function poolWord(used) {
   const P = S.tr.pool;
-  for (let tries = 0; tries < 30; tries++) { const w = P[(Math.random() * P.length) | 0]; if (!used.has(w[0])) return w; }
-  return P[(Math.random() * P.length) | 0];
+  for (let tries = 0; tries < 30; tries++) { const w = P[(trRand() * P.length) | 0]; if (!used.has(w[0])) return w; }
+  return P[(trRand() * P.length) | 0];
 }
 
 /* ---------- Hangar screen ---------- */
@@ -4419,7 +4903,7 @@ function openHangar() {
   if (S.logsOpen) closeLogs();
   $('#hangarBtn').classList.remove('spot');
   S.hangarOpen = true;
-  Object.keys(MODES).forEach(m => { if (modeOpen(m) && !S.seen.includes(m)) S.seen.push(m); });
+  Object.keys(MODES).forEach(m => { if (!MODES[m].hidden && modeOpen(m) && !S.seen.includes(m)) S.seen.push(m); });
   save();
   const el = $('#hangar'); el.hidden = false; el.classList.remove('gone');
   renderHangar(); sfx.card();
@@ -4436,11 +4920,14 @@ function renderPaint() {
   const box = $('#hgPaint');
   const group = (kind, title) => `<div class="pt-group"><div class="branch-h">${esc(title)}</div><div class="pt-row">${Object.entries(PAINT[kind]).map(([k, v]) => {
     const own = S.paint.owned.includes(k), on = S.paint[kind] === k, can = S.parts >= v.cost;
-    const sw = kind === 'phos' ? `<i class="sw" style="background:rgb(${v.rgb});box-shadow:0 0 12px rgb(${v.rgb})"></i>` : `<i class="sw dec dec-${k}"></i>`;
+    const sw = kind === 'phos' ? `<i class="sw" style="background:rgb(${v.rgb});box-shadow:0 0 12px rgb(${v.rgb})"></i>`
+      : kind === 'trail' ? `<i class="sw tr tr-${k}"></i>`
+      : `<i class="sw dec dec-${k}"></i>`;
+    const freeNote = !own && kind === 'trail' && v.reqM ? `<small style="color:var(--muted);font-size:10px">${esc(hg('freeAt').replace('{n}', v.reqM))}</small>` : '';
     const act = on ? `<span class="hg-own">✓ ${esc(hg('equipped'))}</span>` : own ? `<button class="btn hg-buy pt-go" data-k="${kind}" data-v="${k}">${esc(hg('equip'))}</button>` : `<button class="btn hg-buy pt-go" data-k="${kind}" data-v="${k}" ${can ? '' : 'disabled'}>${esc(can ? hg('buy') : hg('need'))} · ${v.cost} ⚙</button>`;
-    return `<div class="node pt ${on ? 'own' : own ? '' : can ? 'can' : 'locked'}">${sw}<b>${esc(v[S.lang])}</b>${act}</div>`;
+    return `<div class="node pt ${on ? 'own' : own ? '' : can ? 'can' : 'locked'}">${sw}<b>${esc(v[S.lang])}</b>${freeNote}${act}</div>`;
   }).join('')}</div></div>`;
-  box.innerHTML = group('phos', hg('phosT')) + group('decal', hg('decalT'));
+  box.innerHTML = group('phos', hg('phosT')) + group('decal', hg('decalT')) + group('trail', hg('trailT'));
   box.querySelectorAll('.pt-go').forEach(b => b.onclick = () => {
     b.blur(); const kind = b.dataset.k, k = b.dataset.v, v = PAINT[kind][k];
     if (!S.paint.owned.includes(k)) { if (S.parts < v.cost) return; S.parts -= v.cost; S.paint.owned.push(k); sfx.assemble(); }
@@ -4449,6 +4936,15 @@ function renderPaint() {
     renderHangar(); renderChrome();
   });
 }
+function renderMedals() {
+  const box = $('#hgMedals'); if (!box) return;
+  const unlocked = (S.medals || []).length;
+  box.innerHTML = `<div class="medals-head"><span>${esc(hg('tabMedals'))}</span><span>${esc(hg('medalsSub').replace('{n}', unlocked))}</span></div>
+    <div class="medal-grid">${MEDALS.map(m => {
+      const ok = (S.medals || []).includes(m.id);
+      return `<div class="medal-card ${ok ? 'earned' : ''}"><span class="medal-ic">${m.icon}</span><div><b>${esc(m[S.lang][0])}</b><small>${esc(m[S.lang][1])}</small></div></div>`;
+    }).join('')}</div>`;
+}
 function renderHangar() {
   const st = hg('st');
   $('#hgTitle').textContent = hg('title');
@@ -4456,8 +4952,11 @@ function renderHangar() {
   $('#hgShipTag').textContent = 'ARGO-7';
   $('#hgStatsTag').textContent = hg('stats');
   $('#hgClose').textContent = hg('close');
-  const newSim = Object.keys(MODES).some(m => m !== 'gauntlet' && modeOpen(m) && !(S.played || []).includes(m));
-  $('#hgTabs').innerHTML = ['up', 'paint', 'sim'].map(tb => `<button class="hg-tab ${S.hgTab === tb ? 'on' : ''}" data-tab="${tb}">${esc(tb === 'up' ? hg('tabUp') : tb === 'paint' ? hg('tabPaint') : hg('tabSim'))}${tb === 'sim' && newSim ? `<i class="badge">${esc(hg('newBadge'))}</i>` : ''}</button>`).join('');
+  const newSim = Object.keys(MODES).some(m => !MODES[m].hidden && m !== 'gauntlet' && modeOpen(m) && !(S.played || []).includes(m));
+  $('#hgTabs').innerHTML = ['up', 'paint', 'sim', 'medals'].map(tb => {
+    const lbl = tb === 'up' ? hg('tabUp') : tb === 'paint' ? hg('tabPaint') : tb === 'sim' ? hg('tabSim') : hg('tabMedals');
+    return `<button class="hg-tab ${S.hgTab === tb ? 'on' : ''}" data-tab="${tb}">${esc(lbl)}${tb === 'sim' && newSim ? `<i class="badge">${esc(hg('newBadge'))}</i>` : ''}</button>`;
+  }).join('');
   $('#hgTabs').querySelectorAll('.hg-tab').forEach(b => b.onclick = () => { b.blur(); S.hgTab = b.dataset.tab; save(); renderHangar(); });
   // ship stats readout
   const rows = [
@@ -4477,7 +4976,9 @@ function renderHangar() {
   // upgrade tree
   const tree = $('#hgTree'), modes = $('#hgModes');
   tree.hidden = S.hgTab !== 'up'; modes.hidden = S.hgTab !== 'sim'; $('#hgPaint').hidden = S.hgTab !== 'paint';
+  if ($('#hgMedals')) $('#hgMedals').hidden = S.hgTab !== 'medals';
   renderPaint();
+  renderMedals();
   tree.innerHTML = Object.entries(BRANCHES).map(([bk, br]) => {
     const nodes = Object.entries(UPG).filter(([, u]) => u.b === bk).sort((a, b) => a[1].t - b[1].t).map(([k, u]) => {
       const own = S.up[k], ready = upgReady(k), can = ready && S.parts >= u.cost;
@@ -4493,12 +4994,13 @@ function renderHangar() {
   tree.querySelectorAll('.hg-buy').forEach(b => b.onclick = () => {
     const k = b.dataset.u, u = UPG[k];
     if (S.up[k] || !upgReady(k) || S.parts < u.cost) return;
-    S.parts -= u.cost; S.up[k] = true; save();
+    S.parts -= u.cost; S.up[k] = true; checkMedals(); save();
     sfx.assemble(); hgShip.flash = performance.now();
     renderHangar(); renderChrome();
   });
   // simulator
-  modes.innerHTML = Object.entries(MODES).map(([k, m]) => {
+  const studioHtml = `<div class="studio-banner"><div><b>${esc(hg('studioBtn'))}</b><small style="display:block;color:var(--muted);margin-top:2px">${esc(hg('studioDesc'))}</small></div><button type="button" class="btn" id="hgOpenCustom" style="border-color:rgba(80,220,255,.5);color:#80eaff">${esc(pt('customBtn'))}</button></div>`;
+  modes.innerHTML = studioHtml + Object.entries(MODES).filter(([, m]) => !m.hidden).map(([k, m]) => {
     const open = modeOpen(k);
     const stars = S.train[k] || [0, 0, 0];
     const tiersHtml = open ? hg('tiers').map((tn, t) => {
@@ -4508,6 +5010,7 @@ function renderHangar() {
     const best = S.best[k] ? `<em>${esc(hg('best'))} ${S.best[k]}</em>` : '';
     return `<div class="hg-mode ${open ? '' : 'locked'}"><span class="hg-ic">${m.icon}</span><div class="hg-mt"><b>${esc(m[S.lang][0])}${best}</b><small>${esc(m[S.lang][1])}</small><div class="hg-tiers">${tiersHtml}</div></div></div>`;
   }).join('');
+  if ($('#hgOpenCustom')) $('#hgOpenCustom').onclick = () => { initAudio(); openCustomModal(); };
   modes.querySelectorAll('.hg-tier').forEach(b => b.onclick = () => { b.blur(); startTraining(b.dataset.m, +b.dataset.t); });
 }
 const hgShip = { cv: null, ctx: null, w: 0, h: 0, flash: 0 };
@@ -4530,8 +5033,8 @@ function drawHangarShip(now) {
   [2.2, 3.6, 5.2, 6.4, 7.6].forEach(rx => line(c, [P(rx, 1.0), P(rx, 3.0)]));
   [3.0, 3.35, 3.7, 5.6, 5.95, 6.3, 6.65, 7.0].forEach(wx => { const [x, y] = P(wx, 1.4); c.fillStyle = G(.8); c.fillRect(x, y, Math.max(3, .16 * s), Math.max(3, .13 * s)); });
   vtext(c, 'ARGO-7', P(6.0, 2.42)[0], P(6.0, 2.42)[1], Math.max(14, s * 0.42), 'center', G(.75));
-  c.lineWidth = 2; c.strokeStyle = G();
-  [1.45, 2.1].forEach(yy => { const [x, y] = P(-.55, yy); c.strokeRect(x, y, .95 * s, .45 * s); const len = (0.5 + Math.random() * 0.2) * s, my = y + .225 * s; line(c, [[x, my - .13 * s], [x - len, my], [x, my + .13 * s]]); });
+  c.lineWidth = 2; c.strokeStyle = trailColor(now, 0.9);
+  [1.45, 2.1].forEach(yy => { const [x, y] = P(-.55, yy); c.strokeStyle = G(); c.strokeRect(x, y, .95 * s, .45 * s); const len = (0.5 + Math.random() * 0.25) * s, my = y + .225 * s; c.strokeStyle = trailColor(now, 0.9); line(c, [[x, my - .13 * s], [x - len, my], [x, my + .13 * s]]); });
   drawUpgrades(c, P, s, now, true);
   c.restore();
   if (now - hgShip.flash < 600) { c.fillStyle = `rgba(200,255,220,${0.35 * (1 - (now - hgShip.flash) / 600)})`; c.fillRect(0, 0, W, H); }
@@ -4594,8 +5097,9 @@ function drawUpgrades(ctx, P, s, now, big) {
 /* ---------- Training: Target Range + Asteroid Belt (typing) ---------- */
 function applySimLayout() {
   const train = S.phase === 'train' && S.tr;
-  const full = !!(train && S.tr.mode === 'arcade'), type = !!(train && S.tr.mode !== 'arcade' && S.tr.mode !== 'gauntlet');
-  const focus = S.phase === 'combat' || !!(train && S.tr.mode === 'gauntlet');
+  const simC = isSimCombat();
+  const full = !!(train && S.tr.mode === 'arcade'), type = !!(train && S.tr.mode !== 'arcade' && !simC);
+  const focus = S.phase === 'combat' || simC;
   const b = document.body, changed = b.classList.contains('sim-full') !== full || b.classList.contains('sim-type') !== type || b.classList.contains('combat-focus') !== focus;
   b.classList.toggle('sim-full', full); b.classList.toggle('sim-type', type); b.classList.toggle('combat-focus', focus);
   if (changed) requestAnimationFrame(resize);
@@ -4610,52 +5114,178 @@ function gauntletPool() {
   if (arr.length >= 8) return arr;
   return Array.from({ length: 40 }, () => { let w = ''; const n = 2 + ((Math.random() * 3) | 0); for (let i = 0; i < n; i++) w += letters[(Math.random() * letters.length) | 0]; return w; });
 }
-function startTraining(mode, tier) {
-  closeHangar(); closeStarMap();
+function openRelicDraft() {
+  const tr = S.tr; if (!tr || tr.done || tr.mode !== 'gauntlet') return;
+  const keys = Object.keys(RELICS).slice();
+  for (let i = keys.length - 1; i > 0; i--) { const j = (trRand() * (i + 1)) | 0; [keys[i], keys[j]] = [keys[j], keys[i]]; }
+  const picks = keys.slice(0, 3);
+  tr.relicPicks = picks;
+  S.relicOpen = true;
+  const rm = $('#relicModal'); if (!rm) return;
+  rm.hidden = false; rm.classList.remove('gone');
+  $('#relicTitle').textContent = hg('relicTitle');
+  $('#relicSub').textContent = hg('relicSub');
+  $('#relicWaveTag').textContent = `${t('wave')} ${tr.wave}`;
+  $('#relicGrid').innerHTML = picks.map((id, idx) => {
+    const r = RELICS[id], st = (tr.relics && tr.relics[id]) || 0;
+    return `<button type="button" class="relic-card" data-relic="${id}">
+      <div class="relic-top"><span class="relic-ic">${r.icon}</span><span class="relic-key">[${idx + 1}]</span></div>
+      <b>${esc(r[S.lang][0])}</b>
+      <small>${esc(r[S.lang][1])}</small>
+      ${st ? `<span class="relic-stack">${S.lang === 'uk' ? 'СТЕК' : 'STACK'} ×${st + 1}</span>` : ''}
+    </button>`;
+  }).join('');
+  $('#relicGrid').querySelectorAll('[data-relic]').forEach(b => {
+    b.onclick = () => { b.blur(); initAudio(); pickRelic(b.dataset.relic); };
+  });
+  sfx.card();
+}
+function pickRelic(id) {
+  const tr = S.tr; if (!tr || !RELICS[id]) return;
+  tr.relics = tr.relics || {};
+  tr.relics[id] = (tr.relics[id] || 0) + 1;
+  if (id === 'glass') { C.maxShields = 1; C.shields = Math.min(C.shields, 1); }
+  else if (id === 'vamp') { if (C.shields < C.maxShields) C.shields++; }
+  else if (id === 'nano') { C.absorb = true; }
+  S.relicOpen = false;
+  const rm = $('#relicModal'); if (rm) { rm.classList.add('gone'); setTimeout(() => { if (!S.relicOpen) rm.hidden = true; }, 220); }
+  sfx.unlock();
+  banner(`${RELICS[id].icon} ${RELICS[id][S.lang][0].toUpperCase()}`);
+  renderAll();
+}
+function buildFlightCard(tr) {
+  const rTxt = Object.entries(tr.relics || {}).map(([id, n]) => `${RELICS[id] ? RELICS[id].icon : ''}${n > 1 ? '×' + n : ''}`).join(' ') || '—';
+  const hdr = tr.daily ? `✦ KEYQUEST DAILY · ${todayKey()}` : `⚡ KEYQUEST · ${MODES[tr.mode][S.lang][0].toUpperCase()}`;
+  const stats = `${tr.rank || 'A'} | ${tr.final} PTS | ${t('wave')} ${tr.wave} | ${tr.wpm || 0} WPM | ${tr.acc || 100}%`;
+  return `${hdr}\n${stats}\nRelics: ${rTxt}`;
+}
+function copyFlightCard(tr, btn) {
+  const txt = buildFlightCard(tr);
+  const flashBtn = () => { if (btn) { const prev = btn.textContent; btn.textContent = hg('copied'); setTimeout(() => { if (btn) btn.textContent = prev; }, 1600); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(flashBtn).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); flashBtn(); } catch {} ta.remove();
+  }
+  sfx.unlock();
+}
+function openCustomModal() {
+  if (S.phase === 'intro') return;
+  closeHangar(); closeLogs(); closeProfiles(); closeStarMap();
+  S.customOpen = true;
+  const cm = $('#customModal'); if (!cm) return;
+  cm.hidden = false; cm.classList.remove('gone');
+  $('#customTitle').textContent = hg('customTitle');
+  $('#customSub').textContent = hg('customSub');
+  $('#customGoDrill').textContent = hg('playDrill');
+  $('#customGoCombat').textContent = hg('playWave');
+  $('#customClose').textContent = hg('close');
+  $('#customErr').textContent = '';
+  $('#customPacks').innerHTML = CUSTOM_PACKS.map(pk => `<button type="button" class="btn mini" data-pack="${pk.id}">${pk.lang.toUpperCase()} · ${esc(pk.title)}</button>`).join('');
+  $('#customPacks').querySelectorAll('[data-pack]').forEach(b => {
+    b.onclick = () => {
+      const pk = CUSTOM_PACKS.find(x => x.id === b.dataset.pack);
+      if (pk) { sfx.key(); $('#customText').value = pk.text; $('#customErr').textContent = ''; $('#customText').focus(); }
+    };
+  });
+  const ta = $('#customText');
+  if (!ta.value.trim()) ta.value = (CUSTOM_PACKS.find(x => x.lang === S.lang) || CUSTOM_PACKS[0]).text;
+  requestAnimationFrame(() => ta.focus());
+  sfx.card();
+}
+function closeCustomModal() {
+  S.customOpen = false;
+  const cm = $('#customModal'); if (!cm) return;
+  if (document.activeElement && cm.contains(document.activeElement)) document.activeElement.blur();
+  cm.classList.add('gone');
+  setTimeout(() => { if (!S.customOpen) cm.hidden = true; }, 220);
+}
+function startCustomMission(rawText, kind) {
+  const ta = $('#customText'); if (ta) ta.blur();
+  const clean = (rawText || '').replace(/[—–]/g, '-').replace(/[‘’]/g, "'").replace(/[“”«»]/g, '"').replace(/\u00a0/g, ' ').replace(/\r/g, '').replace(/[ \t]+/g, ' ').trim();
+  if (clean.length < 8) { if ($('#customErr')) $('#customErr').textContent = hg('customErr'); sfx.err(); return; }
+  if (kind === 'drill') {
+    const lines = [];
+    clean.split(/\n+/).forEach(para => { const p = para.trim(); if (p) splitLines(p, 52).forEach(l => lines.push(l)); });
+    closeCustomModal();
+    if (S.phase === 'hub') { const ce = $('#cinema'); ce.classList.add('gone'); setTimeout(() => { ce.hidden = true; ce.classList.remove('hub'); }, 900); S.returnLvl = firstOpen(); }
+    startTraining('customDrill', 0, { customLines: lines.slice(0, 40), customRaw: rawText });
+  } else {
+    let words = (clean.match(/[\p{L}\p{N}_\-+']{2,16}/gu) || []).map(w => w.toLowerCase());
+    if (words.length < 3) words = clean.split(/\s+/).filter(Boolean).map(w => w.slice(0, 14).toLowerCase());
+    if (!words.length) { if ($('#customErr')) $('#customErr').textContent = hg('customErr'); sfx.err(); return; }
+    closeCustomModal();
+    if (S.phase === 'hub') { const ce = $('#cinema'); ce.classList.add('gone'); setTimeout(() => { ce.hidden = true; ce.classList.remove('hub'); }, 900); S.returnLvl = firstOpen(); }
+    startTraining('customWave', 0, { customWords: words.slice(0, 40), customRaw: rawText });
+  }
+}
+function startTraining(mode, tier, opts = {}) {
+  closeHangar(); closeStarMap(); closeCustomModal();
+  S.relicOpen = false; const rm = $('#relicModal'); if (rm) rm.hidden = true;
   clearInterval(S.typer);
   if (S.phase !== 'train') S.returnLvl = S.lvl;
   resetCombat(); C.shields = C.maxShields;
   S.levelDone = false; S.ending = 0; S.dec = null; S.msg = '';
   S.correct = 0; S.total = 0; S.startT = null;
+  S.prevCh = ''; S.prevChT = 0; S.lvlBi = {};
   const now = performance.now();
   if (!S.played.includes(mode) && !S.replayPending) S.played.push(mode);
   const md = MODES[mode] || { typing: true };
-  S.tr = { replay: S.replayPending || null, mode, tier, t0: now, end: now + 60000, score: 0, hull: 3, wave: 1, kills: 0, waveNeed: 6, done: false, last: -1e9, pool: mode === 'gauntlet' ? gauntletPool() : (md.typing ? trainPool(Math.max(tier, mode === 'code' ? 2 : 0)) : []), cross: [16000, 13000, 10500][tier], gap: [3000, 2500, 2000][tier] };
+  const rng = opts.daily ? mulberry32(hashDate(todayKey())) : null;
+  const pool = mode === 'customWave' ? (opts.customWords && opts.customWords.length ? opts.customWords.slice() : ['argo'])
+    : mode === 'gauntlet' ? gauntletPool()
+    : (md.typing ? trainPool(Math.max(tier, mode === 'code' ? 2 : 0)) : []);
+  S.tr = { replay: S.replayPending || null, mode, tier, daily: !!opts.daily, rng, relics: {}, shotCount: 0, vampStreak: 0,
+    customLines: opts.customLines ? opts.customLines.slice() : null, customWords: opts.customWords ? opts.customWords.slice() : null, customRaw: opts.customRaw || '',
+    t0: now, end: now + 60000, score: 0, hull: 3, wave: 1, kills: 0, waveNeed: mode === 'customWave' ? Math.max(6, Math.min(28, pool.length)) : 6,
+    done: false, last: -1e9, pool, cross: [16000, 13000, 10500][tier], gap: [3000, 2500, 2000][tier] };
   S.phase = 'train';
   applySimLayout();
   if (mode === 'arcade') initArcade(tier);
   if (mode === 'clinic') initClinic(tier);
   if (mode === 'code') initCode();
+  if (mode === 'customDrill') {
+    const lines = S.tr.customLines && S.tr.customLines.length ? S.tr.customLines : ['KeyQuest ready'];
+    S.tr.lines = lines; S.tr.li = 0; S.tr.ch = 0;
+    S.tr.auto = lines.map(l => [...l].map(() => false));
+  }
   S.replayPending = null;
   if (mode === 'log') { /* startLog sets its own remark */ }
-  else if (mode === 'gauntlet') { banner(`${t('wave')} 1`); remark(MODES.gauntlet[S.lang][1]); }
+  else if (mode === 'gauntlet') { banner((opts.daily ? `${hg('dailyTag')} · ` : '') + `${t('wave')} 1`); remark(MODES.gauntlet[S.lang][1]); }
+  else if (mode === 'customDrill' || mode === 'customWave') { banner(MODES[mode][S.lang][0].toUpperCase()); remark(MODES[mode][S.lang][1]); }
   else if (S.tr.replay) remark(hg('replayOn')); else remark(hg('simOn').replace('{m}', MODES[mode][S.lang][0]).replace('{t}', hg('tiers')[tier]));
   renderAll();
 }
 function spawnGauntletShip(now, tr) {
   const W = view.w, H = view.h, used = new Set(targets().map(e => e.word[0]));
-  const word = poolWord(used);
-  const r = Math.random();
+  let word;
+  if (tr.mode === 'customWave' && tr.customWords && tr.customWords.length) {
+    word = tr.customWords[(tr.kills + C.ships.filter(s => s.type !== 'supply').length) % tr.customWords.length];
+  } else word = poolWord(used);
+  const r = trRand();
   let type = 'drone';
   if (tr.wave >= 2 && r > 0.65) type = 'scout';
   if (tr.wave >= 3 && r > 0.78) type = 'cruiser';
   if (tr.wave >= 4 && r > 0.86) type = 'kamikaze';
+  if (tr.mode === 'customWave' && r > 0.72) type = 'scout';
   const rest = [];
   if (type === 'cruiser') rest.push(poolWord(used));
   const spd = Math.max(0.55, 1 - (tr.wave - 1) * 0.055);
-  C.ships.push({ kind: 'ship', type, word, rest, armor: 1 + rest.length, typed: 0, x: W + 40, y: H * (0.28 + Math.random() * 0.42),
-    vx: (W * 0.85) / (12500 * spd * EASE.cross) * SHIP_SPEED[type], hit: 0, phase: Math.random() * 6, fireAt: now + Math.max(2600, 7500 - tr.wave * 350) });
+  C.ships.push({ kind: 'ship', type, word, rest, armor: 1 + rest.length, typed: 0, x: W + 40, y: H * (0.28 + trRand() * 0.42),
+    vx: (W * 0.85) / (12500 * spd * EASE.cross) * SHIP_SPEED[type], hit: 0, phase: trRand() * 6, fireAt: now + Math.max(2600, 7500 - tr.wave * 350) });
 }
 function trainTick(now, dt) {
   const tr = S.tr; if (!tr || tr.done) return;
   if (tr.mode === 'arcade') { arcadeTick(now, dt); return; }
   if (LINE_MODES.includes(tr.mode)) { if (tr.mode === 'code' && now > tr.end) endTraining(); return; }
   const W = view.w, H = view.h;
-  if (tr.mode === 'gauntlet') {
+  if (isSimCombat()) {
     C.recoil = Math.max(0, (C.recoil || 0) - dt * 0.055);
     if (now < (C.slowUntil || 0)) dt *= 0.25;
     if (S.up.chrono) dt *= 0.9;
-    const isBossWave = tr.wave % 5 === 0;
+    if (relicCount('chrono') > 0) dt *= Math.pow(0.82, relicCount('chrono'));
+    const isBossWave = tr.mode === 'gauntlet' && tr.wave % 5 === 0;
     if (isBossWave && !C.boss) {
       const variants = ['boss', 'boss3', 'boss4'];
       const words = [poolWord(new Set()), poolWord(new Set()), poolWord(new Set())];
@@ -4663,8 +5293,13 @@ function trainTick(now, dt) {
       C.ships = []; renderTerminal(); renderKeyboard();
     } else if (!isBossWave && tr.kills >= tr.waveNeed && !C.ships.some(s => s.type !== 'supply')) {
       C.ships = [];
+      if (tr.mode === 'customWave') { endTraining(true); return; }
       tr.wave++; tr.kills = 0; tr.waveNeed = 6 + tr.wave;
-      banner(`${t('wave')} ${tr.wave}`); sfx.unlock(); renderTerminal();
+      if (relicCount('nano') > 0) C.absorb = true;
+      banner(`${t('wave')} ${tr.wave}`); sfx.unlock();
+      openRelicDraft();
+      renderTerminal();
+      return;
     }
     if (C.boss) {
       const b = C.boss;
@@ -4677,11 +5312,13 @@ function trainTick(now, dt) {
       tr.last = now; spawnGauntletShip(now, tr); renderTerminal(); renderKeyboard();
     }
     if (!C.boss && now > (C.nextSupplyAt || 0) && !C.ships.some(s => s.type === 'supply')) {
-      C.nextSupplyAt = now + 18000; spawnSupply(now); renderTerminal(); renderKeyboard();
+      C.nextSupplyAt = now + (relicCount('magnet') > 0 ? 9000 : 18000);
+      spawnSupply(now); renderTerminal(); renderKeyboard();
     }
     for (const s of [...C.ships]) {
       const boost = s.type === 'kamikaze' && C.lock === s ? 2.3 : 1;
-      s.x -= s.vx * boost * dt; if (s.hit > 0) s.hit -= dt;
+      const cryoK = now < (s.cryoUntil || 0) ? Math.max(0.25, 1 - 0.25 * relicCount('cryo')) : 1;
+      s.x -= s.vx * boost * cryoK * dt; if (s.hit > 0) s.hit -= dt;
       if (s.type !== 'supply' && tr.wave >= 2 && now > s.fireAt && s.x < W * 0.9 && s.x > perimeterX() + 60 && C.missiles.length < 2) {
         fireMissile(s.x, s.y, now); s.fireAt = now + 6800;
       }
@@ -4729,21 +5366,39 @@ function trainTick(now, dt) {
     }
   }
 }
-function endTraining() {
+function endTraining(won = false) {
   const tr = S.tr; if (!tr || tr.done) return;
   tr.done = true; C.ships = []; C.lock = null;
+  S.relicOpen = false; const rm = $('#relicModal'); if (rm) rm.hidden = true;
   const acc = S.total ? Math.round(S.correct / S.total * 100) : 100;
-  const th = MODES[tr.mode].th, sc = tr.mode === 'arcade' ? S.ar.score : tr.mode === 'clinic' ? acc : tr.mode === 'gauntlet' ? (C.score || 0) : tr.score;
-  const stars = sc >= th[2] ? 3 : sc >= th[1] ? 2 : sc >= th[0] ? 1 : 0;
-  const earned = tr.mode === 'clinic' ? 6 + stars * 8 + tr.tier * 4 : tr.mode === 'gauntlet' ? Math.min(80, Math.round(sc / 120)) + stars * 5 : Math.min(45, Math.round(sc * [0.5, 0.75, 1][tr.tier])) + stars * 3;
+  const wpm = S.startT ? Math.round((S.correct / 5) / Math.max(0.05, (performance.now() - S.startT) / 60000)) : 0;
+  const th = MODES[tr.mode].th;
+  const sc = tr.mode === 'arcade' ? S.ar.score
+    : tr.mode === 'clinic' ? acc
+    : tr.mode === 'customDrill' ? Math.max(acc, Math.round(wpm * 3 + acc))
+    : isSimCombat() ? (C.score || 0)
+    : tr.score;
+  const stars = tr.mode === 'customDrill' ? (acc >= 95 ? 3 : acc >= 85 ? 2 : 1)
+    : tr.mode === 'customWave' ? (won ? (acc >= 92 ? 3 : 2) : (sc >= th[0] ? 1 : 0))
+    : (sc >= th[2] ? 3 : sc >= th[1] ? 2 : sc >= th[0] ? 1 : 0);
+  const earned = tr.mode === 'clinic' ? 6 + stars * 8 + tr.tier * 4
+    : tr.mode === 'customDrill' || tr.mode === 'customWave' ? 8 + stars * 6
+    : tr.mode === 'gauntlet' ? Math.min(80, Math.round(sc / 120)) + stars * 5
+    : Math.min(45, Math.round(sc * [0.5, 0.75, 1][tr.tier])) + stars * 3;
   if (tr.mode === 'clinic' && S.miss && S.miss.keys) tr.focus.forEach(ch => { if (S.miss.keys[ch]) S.miss.keys[ch] = Math.floor(S.miss.keys[ch] / 2); });
-  tr.stars = stars; tr.earned = earned; tr.final = sc;
+  tr.stars = stars; tr.earned = earned; tr.final = sc; tr.acc = acc; tr.wpm = wpm;
+  tr.rank = stars >= 3 && acc >= 94 ? 'S' : stars >= 2 ? 'A' : stars >= 1 ? 'B' : 'C';
   S.parts += earned;
   if (!S.train[tr.mode]) S.train[tr.mode] = [0, 0, 0];
   S.train[tr.mode][tr.tier] = Math.max(S.train[tr.mode][tr.tier], stars);
   S.best[tr.mode] = Math.max(S.best[tr.mode] || 0, sc);
+  if (tr.daily) {
+    const dk = todayKey();
+    if (!S.dailyBest || S.dailyBest.date !== dk || sc > S.dailyBest.score) S.dailyBest = { date: dk, score: sc, wave: tr.wave, wpm, acc };
+  }
+  checkMedals();
   save();
-  if (!tr.replay) { banner(hg('over'), false); if (stars) fanfare(stars >= 2); else defeatSting(); }
+  if (!tr.replay) { banner(won || tr.mode === 'customDrill' ? hg('replayDone') : hg('over'), false); if (stars) fanfare(stars >= 2); else defeatSting(); }
   renderAll();
 }
 const PT = {
@@ -5219,8 +5874,9 @@ function simHeader(ctx, now) {
   if (tr.mode === 'arcade') {
     const A = S.ar;
     header(ctx, tr.replay ? hg('replay').toUpperCase() : 'SIM', [[hg('score'), String(A ? A.score : 0)], [hg('wave'), String(A ? A.wave : 1)], [hg('lives'), '■'.repeat(Math.max(0, A ? A.lives : 0)), A && A.lives < 2]]);
-  } else if (tr.mode === 'gauntlet') {
-    header(ctx, uw('gauntlet'), [[uw('shields'), '■'.repeat(Math.max(0, C.shields)) + '□'.repeat(Math.max(0, C.maxShields - C.shields)), C.shields < 2], [hg('wave'), String(tr.wave)], [hg('score'), String(C.score || 0)], [hg('best'), String(S.best.gauntlet || 0)]]);
+  } else if (isSimCombat()) {
+    const title = tr.daily ? `${hg('dailyTag')} · ${todayKey().slice(5)}` : tr.mode === 'customWave' ? MODES.customWave[S.lang][0].toUpperCase() : uw('gauntlet');
+    header(ctx, title, [[uw('shields'), '■'.repeat(Math.max(0, C.shields)) + '□'.repeat(Math.max(0, C.maxShields - C.shields)), C.shields < 2], [hg('wave'), String(tr.wave)], [hg('score'), String(C.score || 0)], [hg('best'), String(tr.daily && S.dailyBest && S.dailyBest.date === todayKey() ? S.dailyBest.score : (S.best[tr.mode] || 0))]]);
   } else if (tr.mode === 'range') {
     const left = Math.max(0, Math.ceil((tr.end - now) / 1000));
     header(ctx, 'SIM', [[hg('time'), `${left}s`, left <= 10], [hg('score'), String(tr.score)], [hg('best'), String(S.best.range || 0)]]);
@@ -5233,11 +5889,16 @@ function trainTerminal(el, prompt, chips) {
   if (LINE_MODES.includes(tr.mode) && (!tr.done || tr.mode === 'log')) { lineTerminal(el, prompt); return; }
   if (tr.done) {
     const st = '★★★'.slice(0, tr.stars) + '☆☆☆'.slice(0, 3 - tr.stars);
+    const title = tr.replay ? esc(hg('replay').toUpperCase()) + ' · ' + esc(LEVELS[tr.replay].sys[S.lang].toUpperCase())
+      : (tr.daily ? esc(hg('dailyTag')) + ' · ' : '') + esc(m[S.lang][0].toUpperCase()) + (tr.mode === 'gauntlet' ? ` · ${esc(t('wave'))} ${tr.wave}` : tr.mode.startsWith('custom') ? '' : ' · ' + esc(hg('tiers')[tr.tier].toUpperCase()));
+    const rSum = Object.entries(tr.relics || {}).map(([id, n]) => `${RELICS[id] ? RELICS[id].icon : ''}${n > 1 ? '×' + n : ''}`).join(' ');
+    const shareHtml = isSimCombat() ? `<button type="button" class="btn mini" id="bShareRun" style="border-color:rgba(253,224,71,.5);color:#fde047">${esc(hg('copyCard'))}</button>` : '';
     el.innerHTML = `<div class="done">
-      <h3>${tr.replay ? esc(hg('replay').toUpperCase()) + ' · ' + esc(LEVELS[tr.replay].sys[S.lang].toUpperCase()) : esc(m[S.lang][0].toUpperCase()) + (tr.mode === 'gauntlet' ? ` · ${esc(t('wave'))} ${tr.wave}` : ' · ' + esc(hg('tiers')[tr.tier].toUpperCase()))}</h3>
-      <div class="row"><span class="stars">${st}</span><span class="label">${esc(hg('score'))}<b>${tr.final}</b></span><span class="label">${esc(hg('earned'))}<b>+${tr.earned} ⚙</b></span></div>
-      ${tr.replay ? `<div class="waiting"><kbd>${esc(t('spaceKey'))}</kbd> ${esc(hg('cont'))} &nbsp; <kbd>H</kbd> ${esc(hg('hangar'))}</div>` : `<div class="waiting"><kbd>${esc(t('spaceKey'))}</kbd> ${esc(hg('retry'))} &nbsp; <kbd>H</kbd> ${esc(hg('hangar'))} &nbsp; <kbd>Esc</kbd> ${esc(hg('back'))}</div>`}
+      <h3>${title}</h3>
+      <div class="row"><span class="stars">${st}</span><span class="label">${esc(hg('score'))}<b>${tr.final}</b></span><span class="label">WPM<b>${tr.wpm || 0}</b></span><span class="label">${esc(p2('acc'))}<b>${tr.acc || 100}%</b></span><span class="label">${esc(hg('earned'))}<b>+${tr.earned} ⚙</b></span>${rSum ? `<span class="label">${esc(hg('relicsLbl'))}<b>${esc(rSum)}</b></span>` : ''}</div>
+      <div class="waiting">${shareHtml}${tr.replay ? `<kbd>${esc(t('spaceKey'))}</kbd> ${esc(hg('cont'))} &nbsp; <kbd>H</kbd> ${esc(hg('hangar'))}` : `<kbd>${esc(t('spaceKey'))}</kbd> ${esc(hg('retry'))} &nbsp; <kbd>H</kbd> ${esc(hg('hangar'))} &nbsp; <kbd>Esc</kbd> ${esc(hg('back'))}`}</div>
     </div>`;
+    if ($('#bShareRun')) $('#bShareRun').onclick = (ev) => { ev.currentTarget.blur(); copyFlightCard(tr, ev.currentTarget); };
     return;
   }
   if (tr.mode === 'arcade') {
@@ -5249,10 +5910,11 @@ function trainTerminal(el, prompt, chips) {
   const locked = alive(C.lock) ? C.lock : null, rec = locked || recommended();
   const curCode = rec ? codeOf(rec.word[rec.typed]) : null;
   const curColor = curCode ? FINGER_COLOR[KEY[curCode].finger] : 'var(--live)';
-  const prog = tr.mode === 'gauntlet' ? Math.min(1, tr.kills / Math.max(1, tr.waveNeed)) : tr.mode === 'range' ? Math.max(0, (tr.end - performance.now()) / 60000) : tr.hull / 3;
-  const novaHtml = tr.mode === 'gauntlet' && (C.nova || 0) >= 1 ? `<span class="nova-pill">${esc(t('novaPill'))}</span>` : '';
+  const prog = isSimCombat() ? Math.min(1, tr.kills / Math.max(1, tr.waveNeed)) : tr.mode === 'range' ? Math.max(0, (tr.end - performance.now()) / 60000) : tr.hull / 3;
+  const novaHtml = isSimCombat() && (C.nova || 0) >= 1 ? `<span class="nova-pill">${esc(t('novaPill'))}</span>` : '';
+  const subLbl = tr.daily ? hg('dailyTag') : tr.mode === 'gauntlet' ? `${t('wave')} ${tr.wave}` : tr.mode === 'customWave' ? `${tr.kills}/${tr.waveNeed}` : hg('tiers')[tr.tier];
   el.innerHTML = `
-    <div class="term-head"><span class="label kind">${esc(m[S.lang][0])} · ${tr.mode === 'gauntlet' ? `${esc(t('wave'))} ${tr.wave}` : esc(hg('tiers')[tr.tier])}</span>${novaHtml}<span class="label">${esc(hg('typeHint'))}</span></div>
+    <div class="term-head"><span class="label kind">${esc(m[S.lang][0])} · ${esc(subLbl)}</span>${novaHtml}<span class="label">${esc(hg('typeHint'))}</span></div>
     <div class="progress"><i style="width:${(prog * 100).toFixed(1)}%"></i></div>
     ${chips}
     <div class="term-line ${locked ? '' : 'unlocked'}" id="termLine" style="--cur:${curColor}"><span class="prompt">${esc(prompt)}</span>${rec ? charsHtml(rec.word, rec.typed) : `<span class="c cur idle">…</span>`}</div>
@@ -5332,6 +5994,10 @@ function renderHub() {
     <div class="hub-chk">${esc(sum.chk)}${S.best && S.best.gauntlet ? ` · ${esc(pt('gauntletBest'))}: ${S.best.gauntlet}` : ''}</div>
     <button type="button" class="hub-primary" id="hubContinue">${esc(pt('cont').replace('{NAME}', name.toUpperCase()))}</button>
     <button type="button" class="btn gauntlet-btn" style="width:100%;padding:9px 14px;font-weight:700;letter-spacing:.14em" id="hubGauntlet">${esc(pt('gauntlet'))}${S.best && S.best.gauntlet ? ` · ${esc(t('gauntletBest'))}: ${S.best.gauntlet}` : ''}</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%">
+      <button type="button" class="btn mini" id="hubDaily" style="border-color:rgba(253,224,71,.48);color:#fde047;padding:8px">${esc(pt('dailyBtn'))}${S.dailyBest && S.dailyBest.date === todayKey() ? ` · ${S.dailyBest.score}` : ''}</button>
+      <button type="button" class="btn mini" id="hubCustom" style="border-color:rgba(80,220,255,.45);color:#80eaff;padding:8px">${esc(pt('customBtn'))}</button>
+    </div>
     <div class="hub-actions">
       <div class="row-l">
         <button type="button" class="btn mini" id="hubSwitch">${esc(pt('switchPilot'))}</button>
@@ -5349,6 +6015,14 @@ function renderHub() {
     S.returnLvl = firstOpen();
     startTraining('gauntlet', 0);
   };
+  $('#hubDaily').onclick = () => {
+    initAudio();
+    const el = $('#cinema'); el.classList.add('gone');
+    setTimeout(() => { el.hidden = true; el.classList.remove('hub'); }, 900);
+    S.returnLvl = firstOpen();
+    startTraining('gauntlet', 0, { daily: true });
+  };
+  $('#hubCustom').onclick = () => { initAudio(); openCustomModal(); };
   $('#hubSwitch').onclick = () => { initAudio(); openProfiles(); };
   $('#hubNew').onclick = () => { initAudio(); startNewPilot(); };
   $('#hubReplay').onclick = () => { initAudio(); openIntro({ isNew: false }); };
@@ -5831,6 +6505,8 @@ function openStarMap() {
   $('#mapSub').textContent = `${t('acts')[actOf(S.lvl)]} · ★ ${S.done[S.lang].reduce((a, b) => a + b, 0)}/${N * 3}`;
   $('#mapClose').textContent = t('mapHint');
   $('#mapGauntletBtn').textContent = `${t('gauntletBtn')}${S.best && S.best.gauntlet ? ` (${t('gauntletBest')}: ${S.best.gauntlet})` : ''}`;
+  $('#mapDailyBtn').textContent = `${pt('dailyBtn')}${S.dailyBest && S.dailyBest.date === todayKey() ? ` (${t('gauntletBest')}: ${S.dailyBest.score})` : ''}`;
+  $('#mapCustomBtn').textContent = pt('customBtn');
   requestAnimationFrame(() => { fit(MAP, '#mapCanvas'); updateMapTip(MAP.hover); });
   sfx.card();
 }
@@ -5912,6 +6588,11 @@ $('#introBtn').onclick = (e) => { e.currentTarget.blur(); initAudio(); openIntro
 $('#mapBtn').onclick = (e) => { e.currentTarget.blur(); initAudio(); S.mapOpen ? closeStarMap() : openStarMap(); };
 $('#mapCloseBtn').onclick = (e) => { e.currentTarget.blur(); closeStarMap(); };
 $('#mapGauntletBtn').onclick = (e) => { e.currentTarget.blur(); initAudio(); closeStarMap(); startTraining('gauntlet', 0); };
+$('#mapDailyBtn').onclick = (e) => { e.currentTarget.blur(); initAudio(); closeStarMap(); startTraining('gauntlet', 0, { daily: true }); };
+$('#mapCustomBtn').onclick = (e) => { e.currentTarget.blur(); initAudio(); openCustomModal(); };
+$('#customCloseBtn').onclick = () => closeCustomModal();
+$('#customGoDrill').onclick = (e) => { e.currentTarget.blur(); initAudio(); startCustomMission($('#customText').value, 'drill'); };
+$('#customGoCombat').onclick = (e) => { e.currentTarget.blur(); initAudio(); startCustomMission($('#customText').value, 'combat'); };
 $('#pilotBtn').onclick = (e) => { e.currentTarget.blur(); initAudio(); openProfiles(); };
 $('#prCloseBtn').onclick = (e) => { e.currentTarget.blur(); closeProfiles(); };
 $('#prNewBtn').onclick = (e) => { e.currentTarget.blur(); initAudio(); startNewPilot(); };
@@ -5939,7 +6620,13 @@ const MODS = ['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','A
 function shakeLine() { const tl = $('#termLine'); if (tl) { tl.classList.remove('shake'); void tl.offsetWidth; tl.classList.add('shake'); } }
 
 window.addEventListener('keydown', (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || S.warping) return;
+  if (S.customOpen) { if (e.code === 'Escape') { e.preventDefault(); closeCustomModal(); } return; }
+  if (S.relicOpen) {
+    const idx = e.code === 'Digit1' || e.code === 'Numpad1' ? 0 : e.code === 'Digit2' || e.code === 'Numpad2' ? 1 : e.code === 'Digit3' || e.code === 'Numpad3' ? 2 : -1;
+    if (idx >= 0 && S.tr && S.tr.relicPicks && S.tr.relicPicks[idx]) { e.preventDefault(); initAudio(); pickRelic(S.tr.relicPicks[idx]); }
+    return;
+  }
   if (S.profilesOpen) { if (e.code === 'Escape') { e.preventDefault(); closeProfiles(); } return; }
   if (S.mapOpen) { if (e.code === 'Escape' || e.code === 'KeyM') { e.preventDefault(); closeStarMap(); } return; }
   if (S.phase === 'hub') {
@@ -5971,7 +6658,14 @@ window.addEventListener('keydown', (e) => {
       return;
     }
     if (S.tr.done) {
-      if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) { initAudio(); if (S.tr.replay) endReplay(); else startTraining(S.tr.mode, S.tr.tier); } }
+      if (e.code === 'Space' || e.key === 'Enter') {
+        e.preventDefault();
+        if (!e.repeat) {
+          initAudio();
+          if (S.tr.replay) endReplay();
+          else startTraining(S.tr.mode, S.tr.tier, { daily: S.tr.daily, customLines: S.tr.customLines, customWords: S.tr.customWords, customRaw: S.tr.customRaw });
+        }
+      }
       else if (e.code === 'KeyH') { e.preventDefault(); openHangar(); }
       return;
     }
@@ -5998,9 +6692,27 @@ window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
       if (S.phase === 'dialogue') advanceDialogue();
       else if (S.phase === 'complete') nextLevel();
-      else if (S.ending === 1) startLevel(ACTS[1].from);
-      else if (S.ending === 2) startLevel(ACTS[2].from);
-      else if (S.ending === 3) startLevel(ACTS[3].from);
+      else if ([1, 2, 3].includes(S.ending)) { const nxt = S.ending; triggerWarpJump(nxt, () => startLevel(ACTS[nxt].from)); }
+      return;
+    }
+    if (S.phase === 'ending' && [1, 2, 3].includes(S.ending) && !e.repeat) {
+      const ch = normalizeChar((charOf(e.code, S.lang, false) || '').toLowerCase());
+      if (ch && /\p{L}/u.test(ch)) {
+        e.preventDefault();
+        const chs = (ACT_CHOICES[S.ending] && ACT_CHOICES[S.ending][S.lang]) || [];
+        const cand = (S.choiceBuf || '') + ch;
+        const hits = chs.filter(c => c.word.startsWith(cand));
+        if (hits.length) {
+          S.choiceBuf = cand; sfx.key();
+          const exact = hits.find(c => c.word === cand);
+          if (exact) pickEndingChoice(S.ending, exact); else renderTerminal();
+        } else {
+          const fresh = chs.filter(c => c.word.startsWith(ch));
+          if (fresh.length) { S.choiceBuf = ch; sfx.key(); renderTerminal(); }
+          else { S.choiceBuf = ''; sfx.err(); renderTerminal(); }
+        }
+      }
+      return;
     }
     return;
   }
@@ -6020,7 +6732,7 @@ window.addEventListener('keydown', (e) => {
     if (ok) {
       S.correct++; S.msg = '';
       const hk = normalizeChar(chs[0] || '').toLowerCase();
-      if (hk) S.keyHits[hk] = (S.keyHits[hk] || 0) + 1;
+      if (hk) { S.keyHits[hk] = (S.keyHits[hk] || 0) + 1; noteBigram(hk, now, false); }
       S.streak = (S.streak || 0) + 1;
       if (S.streak > S.bestStreak) S.bestStreak = S.streak;
       if (kEl) { kEl.classList.add('hit-ok'); setTimeout(() => kEl.classList.remove('hit-ok'), 140); }
@@ -6035,7 +6747,8 @@ window.addEventListener('keydown', (e) => {
       if (C.heat > 0.3) sfx.vent();
       C.heat = 0; C.over = false; if (!S.up.nano) C.streak = 0;
       const tgt = alive(C.lock) ? C.lock : recommended();
-      if (tgt) { const mc = tgt.word[tgt.typed]; noteMiss(tgt.word, mc); if (mc) S.lvlMiss[mc] = (S.lvlMiss[mc] || 0) + 1; }
+      if (S.tr) S.tr.vampStreak = 0;
+      if (tgt) { const mc = tgt.word[tgt.typed]; noteMiss(tgt.word, mc); noteBigram(mc, now, true); if (mc) S.lvlMiss[mc] = (S.lvlMiss[mc] || 0) + 1; }
       S.msg = onlineKeys().has(e.code) || !KEY[e.code] ? t('wrongKey') : t('offKey');
       if (kEl) { kEl.classList.add('wrong'); setTimeout(() => kEl.classList.remove('wrong'), 220); }
     }
@@ -6048,18 +6761,19 @@ window.addEventListener('keydown', (e) => {
 
   const mapped = charOf(e.code, S.lang, e.shiftKey);
   const ok = mapped === normalizeChar(expected) || (e.key && normalizeChar(e.key) === normalizeChar(expected));
-  if (!S.startT) S.startT = performance.now();
+  const now = performance.now();
+  if (!S.startT) S.startT = now;
   S.total++;
 
   if (ok) {
     S.correct++; S.msg = '';
     const hk = normalizeChar(expected).toLowerCase();
-    if (hk) S.keyHits[hk] = (S.keyHits[hk] || 0) + 1;
+    if (hk) { S.keyHits[hk] = (S.keyHits[hk] || 0) + 1; noteBigram(hk, now, false); }
     S.streak = (S.streak || 0) + 1;
     if (S.streak > S.bestStreak) S.bestStreak = S.streak;
     if (kEl) { kEl.classList.add('hit-ok'); setTimeout(() => kEl.classList.remove('hit-ok'), 140); }
     spawnCursorSparks();
-    const now = performance.now(), dt = now - S.lastKey; S.lastKey = now;
+    const dt = now - S.lastKey; S.lastKey = now;
     const inst = dt < 1500 ? Math.min(1.6, (1000 / dt) / 4) : 0.15;
     S.cadence = S.cadence * 0.65 + inst * 0.35;
 
@@ -6120,6 +6834,7 @@ window.addEventListener('keydown', (e) => {
     S.streak = 0;
     S.lineErrs = (S.lineErrs || 0) + 1;
     S.lvlMiss[expected] = (S.lvlMiss[expected] || 0) + 1;
+    noteBigram(expected, now, true);
     S.oraMood = 'alert'; S.oraMoodUntil = performance.now() + 650;
     const cm = $('#comms'); if (cm) { cm.classList.add('chroma-err'); setTimeout(() => cm.classList.remove('chroma-err'), 180); }
     const term = $('#terminal'); if (term) { term.classList.add('glitch-err'); setTimeout(() => term.classList.remove('glitch-err'), 190); }
@@ -6140,10 +6855,10 @@ window.addEventListener('keyup', (e) => {
 function firstOpen(from = 0, to = N - 1) { for (let i = from; i <= to; i++) if (!S.done[S.lang][i]) return i; return from; }
 $('#langEN').onclick = (e) => { e.currentTarget.blur(); if (S.phase === 'intro') { S.lang = 'en'; save(); renderChrome(); showIntroStep(); return; } if (S.lang !== 'en') { S.lang = 'en'; save(); const a = ACTS[actOf(S.lvl)]; startLevel(firstOpen(a.from, a.to)); } };
 $('#langUK').onclick = (e) => { e.currentTarget.blur(); if (S.phase === 'intro') { S.lang = 'uk'; save(); renderChrome(); showIntroStep(); return; } if (S.lang !== 'uk') { S.lang = 'uk'; save(); const a = ACTS[actOf(S.lvl)]; startLevel(firstOpen(a.from, a.to)); } };
-$('#act1').onclick = (e) => { e.currentTarget.blur(); initAudio(); startLevel(firstOpen(ACTS[0].from, ACTS[0].to)); };
-$('#act2').onclick = (e) => { e.currentTarget.blur(); initAudio(); startLevel(firstOpen(ACTS[1].from, ACTS[1].to)); };
-$('#act3').onclick = (e) => { e.currentTarget.blur(); initAudio(); startLevel(firstOpen(ACTS[2].from, ACTS[2].to)); };
-$('#act4').onclick = (e) => { e.currentTarget.blur(); initAudio(); startLevel(firstOpen(ACTS[3].from, ACTS[3].to)); };
+$('#act1').onclick = (e) => { e.currentTarget.blur(); initAudio(); const l = firstOpen(ACTS[0].from, ACTS[0].to); if (actOf(S.lvl) !== 0) triggerWarpJump(0, () => startLevel(l)); else startLevel(l); };
+$('#act2').onclick = (e) => { e.currentTarget.blur(); initAudio(); const l = firstOpen(ACTS[1].from, ACTS[1].to); if (actOf(S.lvl) !== 1) triggerWarpJump(1, () => startLevel(l)); else startLevel(l); };
+$('#act3').onclick = (e) => { e.currentTarget.blur(); initAudio(); const l = firstOpen(ACTS[2].from, ACTS[2].to); if (actOf(S.lvl) !== 2) triggerWarpJump(2, () => startLevel(l)); else startLevel(l); };
+$('#act4').onclick = (e) => { e.currentTarget.blur(); initAudio(); const l = firstOpen(ACTS[3].from, ACTS[3].to); if (actOf(S.lvl) !== 3) triggerWarpJump(3, () => startLevel(l)); else startLevel(l); };
 $('#hangarBtn').onclick = (e) => { e.currentTarget.blur(); initAudio(); if (S.phase === 'train' && S.tr && !S.tr.done) return; S.hangarOpen ? closeHangar() : openHangar(); };
 $('#hgCloseBtn').onclick = (e) => { e.currentTarget.blur(); closeHangar(); };
 $('#logsBtn').onclick = (e) => { e.currentTarget.blur(); initAudio(); if (S.phase === 'train' && S.tr && !S.tr.done) return; S.logsOpen ? closeLogs() : openLogs(); };
@@ -6184,6 +6899,13 @@ $('#soundBtn').onclick = (e) => {
   e.currentTarget.blur(); initAudio();
   S.sound = !S.sound; if (master) master.gain.value = S.sound ? 0.9 : 0; if (!S.sound) voStop(); renderChrome();
 };
+$('#keySoundBtn').onclick = (e) => {
+  e.currentTarget.blur(); initAudio();
+  const ks = ['scifi', 'mech', 'typewriter', 'classic'];
+  S.keySound = ks[(ks.indexOf(S.keySound || 'scifi') + 1) % ks.length];
+  save(); renderChrome(); sfx.key();
+  showLineToast(`${S.lang === 'uk' ? 'ЗВУК КЛАВІШ' : 'KEY SWITCH'}: ${p2('keySounds')[S.keySound]}`, '#50dcff');
+};
 
 /* ======================================================================
    PHASE 2: voice-over, pop-ups, ship's logs, line-typing programs
@@ -6192,6 +6914,8 @@ const P2 = {
   en: { logs: 'LOGS', logsTitle: "SHIP'S LOGS", logsSub: 'Recovered crew logs. Type a damaged log to restore it.', damaged: 'Damaged · type to restore', restore: 'Restore', retype: 'Type again',
         lockedAfter: 'Recovered after', restored: 'LOG RESTORED', logReward: 'parts for restoring it', back: 'back to the logs', newT: 'NEW',
         voiceOn: 'VO', voiceOff: 'VO', musicOn: '♪', musicOff: '♪', soundOn: 'SFX', soundOff: 'SFX',
+        keySounds: { scifi: 'SCIFI', mech: 'MECH', typewriter: 'TYPE', classic: 'CLSC' },
+        warpSub: 'HYPERSPACE JUMP', choiceHint: 'Type a choice above or click · Space skips',
         popHint: 'Space to continue', unlocked: 'UNLOCKED', newProgram: 'NEW SIMULATOR PROGRAM',
         popHangar: "I've powered up the hangar, {name}. Look up top, the new button. Spend the parts ⚙ you earn on ship upgrades and paint, and practise in the simulator whenever you like.",
         popLogs: "{name}, while the systems warmed up I found the crew's logs. They are badly damaged. Type them out and I can restore them. Maybe we finally learn where everyone went.",
@@ -6201,6 +6925,8 @@ const P2 = {
   uk: { logs: 'ЖУРНАЛИ', logsTitle: 'БОРТОВІ ЖУРНАЛИ', logsSub: 'Знайдені записи екіпажу. Надрукуй пошкоджений запис, щоб відновити його.', damaged: 'Пошкоджено · надрукуй, щоб відновити', restore: 'Відновити', retype: 'Надрукувати знову',
         lockedAfter: 'Відкриється після', restored: 'ЗАПИС ВІДНОВЛЕНО', logReward: 'деталей за відновлення', back: 'назад до журналів', newT: 'НОВЕ',
         voiceOn: 'VO', voiceOff: 'VO', musicOn: '♪', musicOff: '♪', soundOn: 'SFX', soundOff: 'SFX',
+        keySounds: { scifi: 'СІНТ', mech: 'МЕХ', typewriter: 'ДРУК', classic: 'КЛАС' },
+        warpSub: 'ГІПЕРПРОСТОРОВИЙ СТРИБОК', choiceHint: 'Набери варіант вище або натисни · Пробіл далі',
         popHint: 'Пробіл — далі', unlocked: 'ВІДКРИТО', newProgram: 'НОВА ПРОГРАМА СИМУЛЯТОРА',
         popHangar: 'Я увімкнула ангар, {name}. Глянь угору — там нова кнопка. Витрачай зароблені деталі ⚙ на покращення і фарбу та тренуйся в симуляторі, коли захочеш.',
         popLogs: '{name}, поки системи прогрівались, я знайшла журнали екіпажу. Вони сильно пошкоджені. Надрукуй їх, і я зможу їх відновити. Може, нарешті дізнаємось, куди всі зникли.',
@@ -6376,7 +7102,7 @@ function flushUnlocks() {
   if (modeOpen('range') && !S.pops.includes('hangar')) popup({ title: hg('title'), text: p2('popHangar'), target: '#hangarBtn', reveal: () => mark('hangar') });
   if (anyLog() && !S.pops.includes('logs')) popup({ title: p2('logsTitle'), text: p2('popLogs'), target: '#logsBtn', reveal: () => mark('logs') });
   Object.keys(MODES).sort((a, b) => MODES[a].need - MODES[b].need).forEach(m => {
-    if (m === 'range' || m === 'gauntlet' || !modeOpen(m) || S.pops.includes('m:' + m)) return;
+    if (m === 'range' || m === 'gauntlet' || MODES[m].hidden || !modeOpen(m) || S.pops.includes('m:' + m)) return;
     popup({ eyebrow: p2('newProgram'), title: MODES[m][S.lang][0], text: p2('popMode').replace('{m}', MODES[m][S.lang][0]).replace('{d}', MODES[m][S.lang][1]), target: '#hangarBtn', reveal: () => mark('m:' + m) });
   });
 }
@@ -6413,7 +7139,7 @@ function renderLogs() {
 function scramble(text, k) { return [...text].map(c => c !== ' ' && Math.random() < k ? NOISE[(Math.random() * NOISE.length) | 0] : c).join(''); }
 
 /* ---------- line-typing programs: log restore, clinic, code breaker ---------- */
-const LINE_MODES = ['log', 'clinic', 'code'];
+const LINE_MODES = ['log', 'clinic', 'code', 'customDrill'];
 const isLineMode = () => S.phase === 'train' && S.tr && LINE_MODES.includes(S.tr.mode);
 function splitLines(text, max) {
   const out = []; let cur = '';
@@ -6478,7 +7204,8 @@ function skipAuto() {
 }
 function lineExpected() {
   const tr = S.tr; if (!tr || !tr.lines || tr.li >= tr.lines.length) return null;
-  const c = tr.lines[tr.li][tr.ch]; return c == null ? null : c.toLowerCase();
+  const c = tr.lines[tr.li][tr.ch];
+  return c == null ? null : (tr.mode === 'customDrill' ? c : c.toLowerCase());
 }
 function lineAdvance(now) {
   const tr = S.tr;
@@ -6491,19 +7218,23 @@ function lineAdvance(now) {
     tr.li++; tr.ch = 0; sfx.weld();
   }
   skipAuto();
-  if (tr.li >= tr.lines.length) { if (tr.mode === 'log') logDone(); else endTraining(); }
+  if (tr.li >= tr.lines.length) { if (tr.mode === 'log') logDone(); else endTraining(true); }
 }
 function lineKey(e, kEl) {
   const exp = lineExpected(); if (exp == null) return;
-  const ok = charOf(e.code) === exp || (e.key && e.key.toLowerCase() === exp);
+  const tr = S.tr;
+  const ok = tr.mode === 'customDrill'
+    ? (charOf(e.code, S.lang, e.shiftKey) === normalizeChar(exp) || (e.key && normalizeChar(e.key) === normalizeChar(exp)))
+    : (charOf(e.code) === exp || (e.key && e.key.toLowerCase() === exp));
   const now = performance.now(); if (!S.startT) S.startT = now; S.total++;
   if (ok) {
     S.correct++; S.msg = '';
+    noteBigram(exp, now, false);
     const dt = now - S.lastKey; S.lastKey = now;
     S.cadence = S.cadence * 0.65 + (dt < 1500 ? Math.min(1.6, (1000 / dt) / 4) : 0.15) * 0.35;
     sfx.key(); lineAdvance(now);
   } else {
-    sfx.err(); S.cadence *= 0.5; noteMiss(null, exp);
+    sfx.err(); S.cadence *= 0.5; noteMiss(null, exp); noteBigram(exp, now, true);
     S.msg = onlineKeys().has(e.code) || !KEY[e.code] ? t('wrongKey') : t('offKey');
     if (kEl) { kEl.classList.add('wrong'); setTimeout(() => kEl.classList.remove('wrong'), 220); }
   }
@@ -6516,6 +7247,7 @@ function logDone() {
   const first = !S.logsRead.includes(tr.log);
   tr.earned = first ? 15 : 0;
   if (first) { S.logsRead.push(tr.log); S.parts += 15; }
+  checkMedals();
   save(); banner(p2('restored'), false); fanfare(false);
   setTimeout(() => { if (S.tr && S.tr.done && S.tr.mode === 'log') speak(LOGS[tr.log][S.lang].x, 'crew'); }, 900);
   renderAll();
@@ -6536,6 +7268,7 @@ function lineTerminal(el, prompt) {
   const curColor = curCode && KEY[curCode] ? FINGER_COLOR[KEY[curCode].finger] : 'var(--live)';
   let label, hint, prog;
   if (tr.mode === 'log') { label = `${p2('logTyping')} · ${LOGS[tr.log][S.lang].t}`; hint = p2('lineOf').replace('{a}', Math.min(tr.li + 1, tr.lines.length)).replace('{b}', tr.lines.length); prog = (tr.li + tr.ch / Math.max(1, line.length)) / tr.lines.length; }
+  else if (tr.mode === 'customDrill') { label = MODES.customDrill[S.lang][0]; hint = p2('lineOf').replace('{a}', Math.min(tr.li + 1, tr.lines.length)).replace('{b}', tr.lines.length); prog = (tr.li + tr.ch / Math.max(1, line.length)) / tr.lines.length; }
   else if (tr.mode === 'clinic') { label = `${MODES.clinic[S.lang][0]} · ${hg('tiers')[tr.tier]}`; hint = `${p2('focus')}: ${tr.focus.join(' ').toUpperCase()}`; prog = (tr.li + tr.ch / Math.max(1, line.length)) / tr.lines.length; }
   else { label = `${MODES.code[S.lang][0]} · ${hg('tiers')[tr.tier]}`; hint = `${tr.score} ${p2('decoded')}`; prog = Math.max(0, (tr.end - performance.now()) / 60000); }
   const chars = [...line].map((c, i) => {
@@ -6597,6 +7330,25 @@ function drawLineMode(ctx, now) {
         if (m && lit) vtext(ctx, String(m), x + kw - 6, y + 14, 14, 'right', HOT(.9));
       });
     });
+  } else if (tr.mode === 'customDrill') {
+    const acc = S.total ? Math.round(S.correct / S.total * 100) : 100;
+    header(ctx, 'CUSTOM', [[p2('acc'), acc + '%', acc < 85], [hg('score'), `${Math.min(tr.li + 1, tr.lines.length)}/${tr.lines.length}`]]);
+    const size = Math.max(15, Math.min(22, Math.round(W / 44)));
+    const startLi = Math.max(0, tr.li - 1);
+    const vis = tr.lines.slice(startLi, startLi + 6);
+    const y0 = Math.max(96, H * 0.25);
+    vtext(ctx, MODES.customDrill[S.lang][0].toUpperCase(), W / 2, y0 - 28, 18, 'center', G(.75));
+    vis.forEach((ln, k) => {
+      const idx = startLi + k, y = y0 + k * (size * 1.65);
+      const col = idx < tr.li ? G(.45) : idx === tr.li ? '#eafff3' : G(.3);
+      vtext(ctx, ln, W / 2, y, size, 'center', col);
+      if (idx === tr.li) {
+        ctx.font = `${size}px ${MONO}`;
+        const fullW = ctx.measureText(ln).width, doneW = ctx.measureText(ln.slice(0, tr.ch)).width, curW = Math.max(8, ctx.measureText(ln[tr.ch] || ' ').width);
+        ctx.fillStyle = 'rgba(255,181,71,0.85)';
+        ctx.fillRect(W / 2 - fullW / 2 + doneW, y + 6, curW, 3);
+      }
+    });
   } else {
     const left = Math.max(0, Math.ceil((tr.end - now) / 1000));
     header(ctx, 'SIM', [[hg('time'), `${left}s`, left <= 10], [p2('decoded'), String(tr.score)], [hg('best'), String(S.best.code || 0)]]);
@@ -6639,7 +7391,7 @@ function loop(now) {
   if (now - S.lastKey > 900) S.cadence *= 0.985;
   if (view.shake > 0) view.shake -= dt;
 
-  const paused = switching() || S.hangarOpen || !!S.popOpen || S.logsOpen || S.profilesOpen || S.mapOpen;
+  const paused = switching() || S.hangarOpen || !!S.popOpen || S.logsOpen || S.profilesOpen || S.mapOpen || S.relicOpen || S.customOpen;
   if (S.phase === 'decrypt' && S.dec) {
     if (!paused) S.dec.left -= dt;
     if (now - lastNoise > 110) { lastNoise = now; renderCrtText(); }
@@ -6672,11 +7424,13 @@ function loop(now) {
     if (sm === 'repair') { if (sideFace.ctx) drawShipIcon(sideFace, now); }
     else drawFace(sideFace, now, sm === 'enemy' && (S.phase === 'decrypt' || S.lvl < ACTS[1].from) ? 'unknown' : enemyMode(), S.speaking && S.speaker !== 'ora', true);
   }
-  if ((S.phase === 'combat' || S.phase === 'decrypt') && now - (S.sideAt || 0) > 300) { S.sideAt = now; renderSystems(); }
-  if (S.phase === 'drill' && S.paceWpm > 0 && S.lineStartT) {
+  if ((S.phase === 'combat' || S.phase === 'decrypt' || isSimCombat()) && now - (S.sideAt || 0) > 300) { S.sideAt = now; renderSystems(); }
+  if (S.phase === 'drill' && S.lineStartT) {
+    const pbRec = (S.pb && S.pb[S.lang] && S.pb[S.lang][S.lvl]) || null;
+    const gWpm = S.paceWpm > 0 ? S.paceWpm : (pbRec && pbRec.wpm > 0 ? pbRec.wpm : 0);
     const line = curLine();
-    if (line) {
-      const pi = Math.floor(((now - S.lineStartT) / 60000) * S.paceWpm * 5);
+    if (gWpm > 0 && line) {
+      const pi = Math.floor(((now - S.lineStartT) / 60000) * gWpm * 5);
       document.querySelectorAll('#termLine .c').forEach((sp, i) => sp.classList.toggle('pacer', i === pi && pi < line.text.length));
     }
   }
